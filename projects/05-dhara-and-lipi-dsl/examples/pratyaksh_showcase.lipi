@@ -1,0 +1,36 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  .lipi (LiPi-DSL) — Standalone Example for the Pratyaksh Project
+# ═══════════════════════════════════════════════════════════════════════
+#  Demonstrates the INI-style declarative format used by Dhara without
+#  exposing any private Dhara source code or repository internals.
+# ═══════════════════════════════════════════════════════════════════════
+
+[META]
+ID=pratyaksh_showcase
+NAME=The Pratyaksh Framework — Global Research Node
+DOMAIN=Computational Physics
+VERSION=2
+DESCRIPTION=Declarative .lipi example showcasing how external datasets, solvers, and map overlays are described in a single readable file.
+
+[SOURCE]
+PROVIDER=REST
+API=https://zenodo.org/api/records/23012055
+METHOD=GET
+
+[PHYSICS]
+SOLVER=PRATYAKSH_II_EXPLICIT_RK4
+ALPHA=0.1
+BETA=2.0
+COMPLEXITY=O(N)_MATRIX_FREE
+DOI=10.5281/zenodo.23012055
+
+[MAPPING]
+TITLE_PATH=metadata.title
+ID_PATH=id
+VERSION_PATH=metadata.version
+
+[RENDER]
+TYPE=MARKER
+COLOR=#d8a85c
+OPACITY=0.95
+PICKABLE=true

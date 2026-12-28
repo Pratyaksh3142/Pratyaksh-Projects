@@ -25,10 +25,19 @@
 | Math & AI | **Project Buddha** | 137 Lie algebras (`‖J‖₁ = 0`), 8.56× lossless compression, `n=480` N3IL witness |
 | Optics | **PRADYUT 3×3** | **9,771,632 / 9,771,632 optical bits (0 errors)** over bare Red LED + 100 kΩ (393.20 kbps) |
 | Silicon | **PRADYUT-SoC ASIC** | 12 SystemVerilog modules, `121/121` Verilator/Icarus PASS, `17,474` Full / `13,957` Tiny Yosys cells |
-| Geospatial & DSL | **Dhara / `.lipi` DSL** | 482 commits, 260 `.lipi` plugins + 201 mission scripts reused across Dhara, CHAKRA & OmniSim |
+| Geospatial & DSL | **Dhara / `.lipi` DSL** | Overview only (source repo private); standalone `.lipi` examples in [`projects/05-dhara-and-lipi-dsl/examples/`](./projects/05-dhara-and-lipi-dsl/examples/) |
 | Audio DSP | **Dhun / SonicLink** | Dual-Tone 16-MFSK near-ultrasonic modem (`4/4` profiles PASS at 44.1 & 48 kHz) |
 | 3D Engine | **ApexHorizon** | Custom Swift 6 + Metal 3 ray-traced driving engine (`7,726` LOC) linked to Pratyaksh C++20 ODEs |
 | Cinema | **LET THERE / Bihar Chronicles / Nature Explorer / Saya no Ha** | WebGPU 1080p60, Blender Cycles 90s, 11 Remotion MP4s, pure Canvas 2D Sumi-e |
+
+## Project Folders (`projects/`)
+
+Every documented build has its own dedicated folder under [`projects/`](./projects/README.md) (`01-the-pratyaksh-framework/` through `27-mayday-abhigyan-agents/`).
+
+- **Dhara privacy & `.lipi` examples:** [`projects/05-dhara-and-lipi-dsl/`](./projects/05-dhara-and-lipi-dsl/) keeps Dhara intentionally high-level (no link to Dhara's actual repository) and includes standalone `.lipi` example files:
+  - [`wildfire_vectors.lipi`](./projects/05-dhara-and-lipi-dsl/examples/wildfire_vectors.lipi)
+  - [`pratyaksh_showcase.lipi`](./projects/05-dhara-and-lipi-dsl/examples/pratyaksh_showcase.lipi)
+- **OmniSim `.lipi` physics example:** [`projects/13-omnisim/examples/rocket_reentry.lipi`](./projects/13-omnisim/examples/rocket_reentry.lipi)
 
 ## Run Locally
 

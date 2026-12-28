@@ -1,0 +1,39 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  OmniSim — Benchmark 2: Starship Hypersonic Atmospheric Re-entry
+# ═══════════════════════════════════════════════════════════════════════
+#  Solves 2D Compressible Aerothermodynamics around a blunt-body spacecraft
+#  entering planetary atmosphere at hypersonic speed (Mach 15).
+#  Computes the detached curved bow shock wave, stagnation temperature
+#  (T_max) on the heatshield, aerodynamic drag, and speed loss (Δv).
+# ═══════════════════════════════════════════════════════════════════════
+
+[simulation]
+name = Starship Hypersonic Reentry
+regime = hypersonic_reentry
+duration = 0.02s
+output_interval = 0.0005s
+cfl = 0.45
+
+[domain]
+size = 36.0m, 18.0m
+resolution = 180, 90
+
+[atmosphere]
+gas = air
+ambient_temperature = 220.0K
+ambient_pressure = 120.0Pa
+inflow_velocity = 4500.0, 0.0
+gamma = 1.4
+
+[vehicle]
+type = capsule
+geometry = blunt_body
+radius = 2.4m
+nose_radius = 1.2m
+position = 12.0m, 9.0m
+mass = 120000.0
+heatshield = pica_x
+
+[outputs]
+metrics = stagnation_temperature, speed, speed_loss, drag_force, bow_shock_standoff
+render = plot, ascii

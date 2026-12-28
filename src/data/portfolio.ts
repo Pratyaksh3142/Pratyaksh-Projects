@@ -176,37 +176,56 @@ y_next = y + (k1 + 2.0*k2 + 2.0*k3 + k4) / (6.0 + D)`,
   },
   {
     id: 'dhara-lipi',
-    name: 'Dhara / Dharaa & .lipi DSL',
-    tagline: 'Planetary geospatial intelligence engine powered by an invented language',
+    name: 'Dhara & .lipi DSL',
+    tagline: 'Planetary geospatial intelligence powered by an invented declarative language',
     category: 'Geospatial & DSL',
     tier: 'LIVE ENGINE',
     date: 'Apr – Jun 2026',
-    headlineMetric: '461 .lipi',
-    headlineLabel: 'Plugins & Mission Scripts (3 Systems)',
+    headlineMetric: '.lipi DSL',
+    headlineLabel: 'Shared Across 3 Independent Systems',
     summary:
-      'Next.js 16 + CesiumJS + Deck.gl + H3 + Google Earth Engine platform (482 commits) powered by .lipi (LiPi-DSL, Sanskrit lipi = "script") — Pratyaksh\'s invented INI-style declarative language reused across Dhara (geospatial compiler), CHAKRA (Zero-Knowledge multi-agent blackboard cutting JSON tokens ~80%), and OmniSim (SI-unit physics simulation specs).',
+      'Dhara is a geospatial multi-sensor intelligence platform built around .lipi (LiPi-DSL, Sanskrit lipi = "script") — an invented INI-style declarative language that unifies satellite data layers, vector overlays, and simulation specs in one human-auditable format. Reused across Dhara, CHAKRA (zero-knowledge blackboard), and OmniSim (SI-unit physics configs). Source repository is kept private; standalone .lipi examples live in projects/05-dhara-and-lipi-dsl/examples/.',
     architecture: [
-      '1,168-line TypeScript AST compiler (parser.ts, fetcher.ts, resolver.ts) routing GEE, REST, GraphQL, Overpass & static blocks',
-      'SSE autonomous ReAct agent with 9 tools (JS math sandbox, GEE verifier, H3 resolver, .lipi plugin execution, globe control)',
-      '260 public .lipi plugins + 201 mission files (173 GEE) + 69 final intelligence reports stored local-edge with zero cloud DB',
-      'Proxy-sandboxed Earth Engine evaluator blocking constructor/__proto__ escapes',
+      'Declarative .lipi sections ([META], [SOURCE], [MAPPING], [RENDER]) keep data pipelines readable and compact',
+      'Fuses satellite imagery, radar, elevation, and live REST event feeds onto an interactive 3D globe',
+      'Same .lipi grammar extends cleanly to CHAKRA multi-agent blackboards and OmniSim physics simulations',
+      'Example files included in this repo: wildfire_vectors.lipi and pratyaksh_showcase.lipi (no Dhara source code)',
     ],
     metrics: [
-      { label: 'Patna AFRI Flood Risk', value: '893 km² High-Extreme' },
-      { label: 'Luzon Subsea DC Audit', value: '38.2/100 NO-GO' },
-      { label: 'Malacca Dark Fleet', value: '4 Tankers Flagged (SAR)' },
-      { label: 'Git History', value: '482 Commits' },
-      { label: '.lipi Ecosystem', value: '260 Plugins · 201 Runs' },
+      { label: 'Core Language', value: '.lipi (LiPi-DSL)' },
+      { label: 'Systems Powered', value: 'Dhara · CHAKRA · OmniSim' },
+      { label: 'Patna Flood Study', value: 'AFRI Multi-Layer Index' },
+      { label: 'Live Example', value: 'wildfire_vectors.lipi' },
       { label: 'CHAKRA Token Savings', value: '~80% vs Nested JSON' },
+      { label: 'Source Repo', value: 'Private (overview only)' },
     ],
     images: [
       './assets/dhara_phantom.jpg',
       './assets/dhara_wildfire.jpg',
       './assets/dhara_hud.jpg',
     ],
+    codeSnippet: {
+      title: 'Example — projects/05-dhara-and-lipi-dsl/examples/wildfire_vectors.lipi',
+      lang: 'ini',
+      body: `[META]
+ID=wildfire_vectors
+NAME=Active Wildfires (EONET)
+DOMAIN=Environment
+VERSION=2
+
+[SOURCE]
+PROVIDER=REST
+API=https://eonet.gsfc.nasa.gov/api/v3/events?status=open
+METHOD=GET
+
+[RENDER]
+TYPE=POLYLINE
+COLOR=#ff4500
+OPACITY=0.7
+PICKABLE=true`,
+    },
     caveat:
-      'Dhara IEEE report explicitly notes earlier pinn_gnn.ts is a physics-informed systems architecture (hand-authored coupling matrix), not a trained PyTorch PINN/GNN. dhara_hud.jpg is a visual HUD concept render.',
-    repoUrl: 'https://github.com/Pratyaksh3142/dharaa',
+      'High-level overview only — Dhara\'s actual repository and internals are intentionally kept private. dhara_hud.jpg is a visual HUD concept render.',
     videoTimestamp: 41.5,
     featured: true,
   },

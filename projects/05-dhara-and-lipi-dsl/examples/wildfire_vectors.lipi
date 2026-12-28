@@ -1,0 +1,27 @@
+[META]
+ID=wildfire_vectors
+NAME=Active Wildfires (EONET)
+ICON=🔥
+DOMAIN=Environment
+VERSION=2
+DESCRIPTION=Displays active wildfire perimeters from NASA EONET as vector outlines.
+
+[SOURCE]
+PROVIDER=REST
+API=https://eonet.gsfc.nasa.gov/api/v3/events?status=open
+METHOD=GET
+
+[MAPPING]
+ARRAY_PATH=events
+GEOMETRY_PATH=geometry
+TITLE_PATH=title
+ID_PATH=id
+
+[RENDER]
+TYPE=POLYLINE
+COLOR=#ff4500
+RADIUS=0
+ELEVATION_SCALE=0
+OPACITY=0.7
+EXTRUDED=false
+PICKABLE=true

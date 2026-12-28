@@ -630,8 +630,8 @@ y_new = y + (k1 + 2*k2 + 2*k3 + k4) / (6.0 + D)</pre>
         Declared in Dhara's LICENSE as <em>“.lipi Data Integration Language (Domain Specific Language)”</em> (Sanskrit <em>lipi</em> = “script”; pronounced <strong>LiPi-DSL</strong>). Instead of bloated nested JSON, <span class="mono">.lipi</span> uses clean INI-style typed sections with preserved raw code blocks — cutting LLM token overhead by ~80% while remaining human-auditable.
       </p>
       <div class="card">
-        <div class="mono accent" style="font-size:6.5pt;">1 · DHARA / DHARAA (GEOSPATIAL COMPILER)</div>
-        <p style="font-size:7.3pt; margin-top:1mm;">1,168-line AST compiler (<span class="mono">parser.ts</span>, <span class="mono">fetcher.ts</span>, <span class="mono">resolver.ts</span>) dispatching GEE scripts, REST, GraphQL, Overpass &amp; telemetry into CesiumJS layers. <strong>260 plugins + 201 mission files</strong>.</p>
+        <div class="mono accent" style="font-size:6.5pt;">1 · DHARA (GEOSPATIAL PLATFORM)</div>
+        <p style="font-size:7.3pt; margin-top:1mm;">High-level overview only — uses declarative <span class="mono">.lipi</span> files to describe satellite data layers, REST feeds, and 3D map overlays in a compact, human-auditable format. <em>Source repository kept private.</em></p>
       </div>
       <div class="card">
         <div class="mono cyan" style="font-size:6.5pt;">2 · CHAKRA (ZERO-KNOWLEDGE SWARM PROTOCOL)</div>
@@ -676,54 +676,54 @@ catboost_v10_prob = 0.9814 | auroc = 0.9985 | auprc = 0.9588
   <div class="footer"><span>.lipi DSL (LiPi-DSL) · PROPRIETARY LANGUAGE SPEC</span><span>PAGE 09 / 18</span></div>
 </section>
 
-<!-- PAGE 10: DHARA / DHARAA INTELLIGENCE MISSIONS -->
+<!-- PAGE 10: DHARA OVERVIEW -->
 <section class="page light">
   <div class="topbar">
-    <div class="left"><span class="accent mono">05</span><strong>Dhara / Dharaa — Planetary Geospatial Intelligence Platform</strong></div>
-    <span class="badge badge-brass">NEXT.JS 16 · CESIUMJS · GEE · 482 COMMITS</span>
+    <div class="left"><span class="accent mono">05</span><strong>Dhara — High-Level Platform Overview (Private Repo)</strong></div>
+    <span class="badge badge-brass">CONCEPT SUMMARY · .LIPI EXAMPLES INCLUDED</span>
   </div>
   <div class="grid-2" style="margin-bottom:4mm;">
     <div>
       <div class="frame" style="height:78mm;"><img src="{img_uri('dhara_phantom.jpg')}" /></div>
-      <div class="caption">REAL APP: Operation Phantom Canopy — multi-sensor fusion auditing $12M blue-carbon mangrove claims (Sentinel-2 NDVI 0.82 vs ALOS-2 L-band HV low woody biomass).</div>
+      <div class="caption">Multi-sensor fusion example comparing optical vegetation indices against radar structural density over restoration zones.</div>
     </div>
     <div>
       <div class="frame" style="height:78mm;"><img src="{img_uri('dhara_wildfire.jpg')}" /></div>
-      <div class="caption">REAL APP: Autonomous .lipi agent ingesting live NASA EONET wildfire vectors onto the CesiumJS orbital globe with pickable GeoJSON perimeters.</div>
+      <div class="caption">Live NASA EONET wildfire vectors defined with the standalone <span class="mono">wildfire_vectors.lipi</span> example included in this portfolio repo.</div>
     </div>
   </div>
   <div class="grid-4" style="margin-bottom:3.5mm;">
     <div class="card">
-      <div class="mono accent" style="font-size:6.2pt;">PATNA, BIHAR</div>
-      <h3>10-Layer AFRI Flood Risk</h3>
-      <p style="font-size:7pt;">~1,985 km² cropland (62%). <strong>~893 km² (45%)</strong> at high-to-extreme risk (AFRI ≥ 0.40). 235 Sentinel-1 SAR scenes.</p>
+      <div class="mono accent" style="font-size:6.2pt;">FLOOD RISK</div>
+      <h3>Multi-Layer Hydrology</h3>
+      <p style="font-size:7pt;">Combines terrain, rainfall, soil capacity, surface water history, and cropland imagery into regional risk overlays.</p>
     </div>
     <div class="card">
-      <div class="mono cyan" style="font-size:6.2pt;">LUZON STRAIT</div>
-      <h3>Subsea AI DC Risk Audit</h3>
-      <p style="font-size:7pt;">$1.2B / 1-GW audit via ETOPO1, NOAA OISST v2.1 (2005–24: +0.496°C/dec), HYCOM → <strong>38.2/100 NO-GO</strong>.</p>
+      <div class="mono cyan" style="font-size:6.2pt;">INFRASTRUCTURE</div>
+      <h3>Subsea &amp; Coastal Audits</h3>
+      <p style="font-size:7pt;">Evaluates physical hazard signals like bathymetry and long-term ocean temperature trends for critical siting studies.</p>
     </div>
     <div class="card">
-      <div class="mono green" style="font-size:6.2pt;">STRAIT OF MALACCA</div>
-      <h3>Dark Fleet SAR Fusion</h3>
-      <p style="font-size:7pt;">Sentinel-1 C-band CFAR + S2 MSI + AIS + SRTM mask flagging 4 dark/spoofed tankers (&gt;100k DWT).</p>
+      <div class="mono green" style="font-size:6.2pt;">MARITIME</div>
+      <h3>SAR &amp; Optical Fusion</h3>
+      <p style="font-size:7pt;">Cross-references synthetic aperture radar detections with optical imagery and vessel location feeds.</p>
     </div>
     <div class="card">
-      <div class="mono accent" style="font-size:6.2pt;">NEPAL &amp; KATINGAN</div>
-      <h3>GLOF &amp; Peatland Risk</h3>
-      <p style="font-size:7pt;">Trishuli-Bhotekoshi hydro-kinetic surge modeling &amp; Katingan Peatland carbon-insurance reversal engine.</p>
+      <div class="mono accent" style="font-size:6.2pt;">ECOLOGY</div>
+      <h3>Carbon &amp; Basin Monitoring</h3>
+      <p style="font-size:7pt;">Tracks watershed dynamics and land-cover reversal risk from public Earth-observation satellites.</p>
     </div>
   </div>
   <div class="card" style="display:flex; justify-content:space-between; gap:6mm; align-items:center;">
     <div style="flex:1;">
-      <h3>Architecture Stack (Local-Edge “Ultimate Simplicity”)</h3>
-      <p style="font-size:7.3pt;">Next.js 16.2.1 · React 19.2.4 · CesiumJS 1.141 + Deck.gl 9.3 + MapLibre 5.24 · <span class="mono">h3-js</span> 4.4 · SSE autonomous ReAct agent (9 tools incl. sandboxed JS math &amp; GEE verifier) · Proxy-sandboxed Earth Engine bridge · Local mission memory graph (zero cloud DB required; 69 intelligence reports).</p>
+      <h3>What Dhara Actually Is</h3>
+      <p style="font-size:7.3pt;">Dhara is a planetary geospatial intelligence interface built around <span class="mono">.lipi</span> (LiPi-DSL) — allowing satellite layers, live APIs, and map styling to be expressed cleanly without verbose JSON boilerplate. Only a concise overview and standalone <span class="mono">.lipi</span> example files are shared publicly.</p>
     </div>
     <div style="max-width:85mm; font-size:6.8pt; padding-left:4mm; border-left:0.6mm solid #0B7A8C;">
-      <strong>Honest Report Note:</strong> IEEE report explicitly states the earlier <span class="mono">pinn_gnn.ts</span> module is a <em>physics-informed systems architecture</em> (hand-authored coupling matrix), not a trained PyTorch PINN/GNN. Disclaims earthquake prediction.
+      <strong>Privacy Note:</strong> Dhara's actual repository and implementation internals are intentionally omitted. See <span class="mono">projects/05-dhara-and-lipi-dsl/examples/</span> for standalone <span class="mono">.lipi</span> specs.
     </div>
   </div>
-  <div class="footer"><span>DHARA / DHARAA · github.com/Pratyaksh3142/dharaa</span><span>PAGE 10 / 18</span></div>
+  <div class="footer"><span>DHARA · OVERVIEW ONLY (SOURCE REPOSITORY PRIVATE)</span><span>PAGE 10 / 18</span></div>
 </section>
 
 <!-- PAGE 11: DHUN & ACOUSTIC / SENSING LAB -->
@@ -1020,7 +1020,7 @@ catboost_v10_prob = 0.9814 | auroc = 0.9985 | auprc = 0.9588
         Abhigyan   · github.com/Pratyaksh3142/Abhigyan<br/>
         Aplace     · github.com/Pratyaksh3142/Aplace<br/>
         DOI Paper  · doi.org/10.5281/zenodo.23012055<br/>
-        <span class="muted">Private source repos: Pradyut · dharaa · Buddha · paarth-ai</span>
+        <span class="muted">Dhara repo &amp; select builds kept private (overviews + .lipi examples included)</span>
       </p>
     </div>
     <div class="card" style="background:#0E1117; color:#F4F1EA; border-color:#D8A85C; display:flex; flex-direction:column; justify-content:space-between;">
