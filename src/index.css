@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #050608;
+  --surface: #0B0E14;
+  --surface-2: #121620;
+  --paper: #F0ECE3;
+  --paper-ink: #111318;
+  --brass: #D8A85C;
+  --cyan: #56CEE0;
+  --green: #38C985;
+  --ink: #F0ECE3;
+  --muted: #9AA0AD;
+  --line: rgba(255, 255, 255, 0.09);
+}
+
+html {
+  font-family: 'Space Grotesk', 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  scroll-behavior: auto; /* Managed cleanly by Lenis */
+}
+
+.font-serif-editorial {
+  font-family: 'Instrument Serif', 'New York', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural datum grid (restrained, never busy) */
+.atelier-dark {
+  background-color: #050608;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.paper-grid {
+  background-color: var(--paper);
+  color: var(--paper-ink);
+  background-image:
+    linear-gradient(rgba(17, 19, 24, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 19, 24, 0.032) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 42s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  .scroll-progress-bar {
+    transform: scaleX(1) !important;
+  }
+}
+
+/* Visible accessible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid #D8A85C;
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #050608;
+}
+::-webkit-scrollbar-thumb {
+  background: #232938;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D8A85C;
+}
+
+/* Range inputs */
+input[type="range"].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  outline: none;
+}
+input[type="range"].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #D8A85C;
+  border: 2px solid #050608;
+  cursor: pointer;
+}
