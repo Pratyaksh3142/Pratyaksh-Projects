@@ -31,13 +31,14 @@ entity_alias = [ENT_0419]
 pii_exposed_to_llm = false
 
 [PREDICTION_MATRIX]
-model = CatBoost_V10_Ordered
-auroc = 0.9985
-auprc = 0.9588
+model = CatBoost_v10_DualMode
+oof_auroc = 0.9982
+oof_auprc = 0.9481
+efficiency_fp = 2
 
 [SHAP_ATTENTION_WEIGHTS]
-top_driver = velocity_burst_ratio
-secondary = fan_in_entropy_delta
+top_driver = F3811_TOT_TXNAMT_L7D
+secondary = F3805_TOT_TXNAMT_L14D
 
 [REGULATORY_APPROVAL]
 status = ESCALATE_SAR`,

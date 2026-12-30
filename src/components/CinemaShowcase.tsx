@@ -116,14 +116,37 @@ export const CinemaShowcase: React.FC<{ onJumpVideo: (t: number) => void }> = ({
           },
         });
 
-        // Subtle inner image parallax driven by containerAnimation
+        // 3D depth parallax + subtle tilt focus driven by containerAnimation
+        track.querySelectorAll('.cinema-plate-card').forEach((card) => {
+          gsap.fromTo(
+            card,
+            { rotationY: -5.5, scale: 0.94, transformPerspective: 1100 },
+            {
+              keyframes: [
+                { rotationY: -5.5, scale: 0.94, duration: 0.5, ease: 'none' },
+                { rotationY: 0, scale: 1.0, duration: 0.5, ease: 'none' },
+                { rotationY: 5.5, scale: 0.94, duration: 0.5, ease: 'none' },
+              ],
+              ease: 'none',
+              scrollTrigger: {
+                containerAnimation: hTween,
+                trigger: card,
+                start: 'left right',
+                end: 'right left',
+                scrub: true,
+              },
+            }
+          );
+        });
+
+        // Inner image counter-parallax driven by containerAnimation
         track.querySelectorAll('.cinema-plate-img').forEach((img) => {
           gsap.fromTo(
             img,
-            { xPercent: -4, scale: 1.08 },
+            { xPercent: -6, scale: 1.1 },
             {
-              xPercent: 4,
-              scale: 1.02,
+              xPercent: 6,
+              scale: 1.04,
               ease: 'none',
               scrollTrigger: {
                 containerAnimation: hTween,
@@ -145,13 +168,13 @@ export const CinemaShowcase: React.FC<{ onJumpVideo: (t: number) => void }> = ({
   }, []);
 
   return (
-    <section id="cinema" className="relative border-t border-white/10 bg-[#050608]">
+    <section id="cinema" className="atelier-dark relative z-10 border-t border-white/10">
       {/* Desktop pinned horizontal gallery wrapper */}
       <div ref={outerRef} className="overflow-hidden py-16 md:flex md:min-h-screen md:flex-col md:justify-center md:py-0">
         <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-end justify-between gap-4 px-5 pb-8 md:px-12 md:pb-10">
           <div>
-            <p className="font-mono-tech text-[11px] text-[#D8A85C]">
-              Code-generated cinema &amp; procedural film studio
+            <p className="font-mono-tech text-[11px] text-[#9AA0AD]">
+              Other projects · code-generated cinema &amp; procedural film studio
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#F0ECE3] md:text-5xl">
               Shaders, Cycles, and brush ink
@@ -178,7 +201,7 @@ export const CinemaShowcase: React.FC<{ onJumpVideo: (t: number) => void }> = ({
           {CINEMA_PLATES.map((plate, i) => (
             <article
               key={plate.id}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0B0E14] md:h-[58vh] md:min-h-[420px] md:max-h-[540px] md:w-[66vw] md:max-w-[780px] md:shrink-0"
+              className="cinema-plate-card glass-rim group relative flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0B0E14]/92 md:h-[58vh] md:min-h-[420px] md:max-h-[540px] md:w-[66vw] md:max-w-[780px] md:shrink-0"
             >
               <div className="relative flex-1 overflow-hidden bg-[#07080B]">
                 <img

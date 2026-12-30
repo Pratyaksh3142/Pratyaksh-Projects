@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Download, ExternalLink, FileText } from 'lucide-react';
+import { DepthCard3D } from './DepthCard3D';
 
 const SPREADS = [
   { page: '01', label: 'Cover', src: './assets/pdf_preview_01.jpg' },
-  { page: '03', label: 'Pratyaksh Framework', src: './assets/pdf_preview_03.jpg' },
-  { page: '06', label: 'PRADYUT 3×3 CAD', src: './assets/pdf_preview_06.jpg' },
-  { page: '07', label: '4K Optical Proof', src: './assets/pdf_preview_07.jpg' },
-  { page: '09', label: '.lipi DSL Grammar', src: './assets/pdf_preview_09.jpg' },
-  { page: '12', label: 'ApexHorizon Engine', src: './assets/pdf_preview_12.jpg' },
-  { page: '15', label: 'Code Cinema', src: './assets/pdf_preview_15.jpg' },
-  { page: '18', label: 'Timeline & Index', src: './assets/pdf_preview_18.jpg' },
+  { page: '02', label: '3-Tier Index', src: './assets/pdf_preview_02.jpg' },
+  { page: '04', label: 'PRADYUT 4K Proof', src: './assets/pdf_preview_04.jpg' },
+  { page: '05', label: 'PRADYUT-SoC RTL', src: './assets/pdf_preview_05.jpg' },
+  { page: '06', label: 'Pratyaksh Framework', src: './assets/pdf_preview_06.jpg' },
+  { page: '08', label: 'CHAKRA v10 Audit', src: './assets/pdf_preview_08.jpg' },
+  { page: '09', label: 'Dhun 16-MFSK', src: './assets/pdf_preview_09.jpg' },
+  { page: '10', label: 'Dhara & Samvaad', src: './assets/pdf_preview_10.jpg' },
 ];
 
 export const PdfSection: React.FC = () => {
@@ -17,7 +19,7 @@ export const PdfSection: React.FC = () => {
   const current = SPREADS[idx];
 
   return (
-    <section id="dossier" className="paper-grid border-t border-black/10 py-24 md:py-32">
+    <section id="dossier" className="paper-grid relative z-10 border-t border-black/10 py-24 md:py-32">
       <div className="mx-auto max-w-[1400px] px-5 md:px-12">
         <div className="section-reveal grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -25,22 +27,23 @@ export const PdfSection: React.FC = () => {
               <FileText className="h-3.5 w-3.5" /> Archival print monograph · A4 landscape
             </div>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111318] md:text-5xl">
-              Eighteen-page engineering dossier
+              Twelve-page focused dossier
             </h2>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#2F3542]">
-              Alternating darkroom plates and cotton-paper technical spreads: equations, Lean 4 theorem listings,
-              4K optical link proofs, Yosys synthesis breakdowns, <span className="font-mono-tech text-[13px]">.lipi</span> grammar
-              across three engines, rendering pipelines, and honest caveats.
+              Built around the exact portfolio hierarchy: <strong>PRADYUT 3×3 &amp; SoC</strong>,{' '}
+              <strong>The Pratyaksh Framework</strong>, <strong>CHAKRA</strong>, and <strong>Dhun</strong> upfront,
+              concise secondary spreads for <strong>Dhara</strong> (no repo link) and <strong>Samvaad</strong>,
+              plus a compact archive of all 21 other projects.
             </p>
 
             <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-y border-black/12 py-5 font-mono-tech text-xs">
               <div>
                 <dt className="text-[10px] text-[#5C6370]">Format</dt>
-                <dd className="mt-1 font-semibold tabular-nums text-[#111318]">297 × 210 mm · 18 pages</dd>
+                <dd className="mt-1 font-semibold tabular-nums text-[#111318]">297 × 210 mm · 12 pages</dd>
               </div>
               <div>
-                <dt className="text-[10px] text-[#5C6370]">File size</dt>
-                <dd className="mt-1 font-semibold tabular-nums text-[#111318]">10.7 MB PDF</dd>
+                <dt className="text-[10px] text-[#5C6370]">Structure</dt>
+                <dd className="mt-1 font-semibold text-[#111318]">5 Main · 2 Second · 21 Other</dd>
               </div>
               <div>
                 <dt className="text-[10px] text-[#5C6370]">Typesetting</dt>
@@ -48,7 +51,7 @@ export const PdfSection: React.FC = () => {
               </div>
               <div>
                 <dt className="text-[10px] text-[#5C6370]">Status</dt>
-                <dd className="mt-1 font-semibold text-[#136B42]">Visually audited 18/18</dd>
+                <dd className="mt-1 font-semibold text-[#136B42]">Visually audited 12/12</dd>
               </div>
             </dl>
 
@@ -71,38 +74,54 @@ export const PdfSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-black/15 bg-[#0D1016] shadow-[0_32px_80px_rgba(17,19,24,0.2)]">
-              <div className="relative aspect-[297/210] w-full overflow-hidden bg-[#07080B]">
-                <img
-                  key={current.page}
-                  src={current.src}
-                  alt={`PDF Page ${current.page} — ${current.label}`}
-                  className="h-full w-full object-contain"
-                />
+          <div className="depth-perspective lg:col-span-7">
+            <div className="relative overflow-hidden rounded-2xl border border-black/18 bg-[#0D1016] shadow-[0_34px_86px_rgba(17,19,24,0.28)]">
+              <div className="relative aspect-[297/210] w-full bg-[#07080B]">
+                <DepthCard3D
+                  maxTilt={3.2}
+                  glareOpacity={0.12}
+                  glareColor="rgba(216,168,92,0.45)"
+                  className="h-full w-full"
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={current.page}
+                      src={current.src}
+                      alt={`PDF Page ${current.page} — ${current.label}`}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.22, ease: 'easeOut' }}
+                      className="h-full w-full object-contain"
+                    />
+                  </AnimatePresence>
+                </DepthCard3D>
                 <button
+                  type="button"
                   onClick={() => setIdx((i) => (i - 1 + SPREADS.length) % SPREADS.length)}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-[#050608]/80 p-2 text-[#F0ECE3] backdrop-blur-md transition hover:border-[#D8A85C] hover:text-[#D8A85C]"
+                  className="absolute left-3 top-1/2 z-30 -translate-y-1/2 rounded-full border border-white/20 bg-[#050608]/85 p-2 text-[#F0ECE3] backdrop-blur-md transition hover:border-[#D8A85C] hover:text-[#D8A85C]"
                   aria-label="Previous spread"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
                 <button
+                  type="button"
                   onClick={() => setIdx((i) => (i + 1) % SPREADS.length)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-[#050608]/80 p-2 text-[#F0ECE3] backdrop-blur-md transition hover:border-[#D8A85C] hover:text-[#D8A85C]"
+                  className="absolute right-3 top-1/2 z-30 -translate-y-1/2 rounded-full border border-white/20 bg-[#050608]/85 p-2 text-[#F0ECE3] backdrop-blur-md transition hover:border-[#D8A85C] hover:text-[#D8A85C]"
                   aria-label="Next spread"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#090B10] px-4 py-3">
+              <div className="relative z-30 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#090B10] px-4 py-3">
                 <span className="font-mono-tech text-[11px] text-[#F0ECE3]">
-                  <span className="text-[#D8A85C]">Page {current.page} / 18</span> · {current.label}
+                  <span className="text-[#D8A85C]">Page {current.page} / 12</span> · {current.label}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {SPREADS.map((sp, i) => (
                     <button
+                      type="button"
                       key={sp.page}
                       onClick={() => setIdx(i)}
                       className={`rounded px-2 py-1 font-mono-tech text-[10px] tabular-nums transition ${

@@ -32,7 +32,7 @@ export const VideoTheater: React.FC<Props> = ({ videoRef }) => {
   };
 
   return (
-    <section id="reel" className="relative border-t border-white/10 bg-[#07090D] py-24 md:py-32">
+    <section id="reel" className="atelier-deep relative z-10 border-t border-white/10 py-24 md:py-32">
       <div className="mx-auto max-w-[1400px] px-5 md:px-12">
         <div className="section-reveal mb-10 flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">

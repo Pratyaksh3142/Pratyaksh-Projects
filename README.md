@@ -30,14 +30,16 @@
 | 3D Engine | **ApexHorizon** | Custom Swift 6 + Metal 3 ray-traced driving engine (`7,726` LOC) linked to Pratyaksh C++20 ODEs |
 | Cinema | **LET THERE / Bihar Chronicles / Nature Explorer / Saya no Ha** | WebGPU 1080p60, Blender Cycles 90s, 11 Remotion MP4s, pure Canvas 2D Sumi-e |
 
-## Project Folders (`projects/`)
+## Tier Structure
 
-Every documented build has its own dedicated folder under [`projects/`](./projects/README.md) (`01-the-pratyaksh-framework/` through `27-mayday-abhigyan-agents/`).
+1. **Main Projects (`projects/main/`)**: **PRADYUT 3×3**, **PRADYUT-SoC ASIC**, **The Pratyaksh Framework**, **CHAKRA**, and **Dhun / SonicLink**.
+2. **Secondary Highlights (`projects/secondary/`)**: **Dhara & `.lipi` DSL** *(overview only, no Dhara repo linked — includes standalone `.lipi` examples)* and **Samvaad** *(`v1.0.16`, private repo)*.
+3. **Other Projects (`projects/other/`)**: All remaining **21 builds** (Project Buddha, ApexHorizon, cinema films, OmniSim, sensing apps, agents, etc.), neatly separated from the main showcase.
 
-- **Dhara privacy & `.lipi` examples:** [`projects/05-dhara-and-lipi-dsl/`](./projects/05-dhara-and-lipi-dsl/) keeps Dhara intentionally high-level (no link to Dhara's actual repository) and includes standalone `.lipi` example files:
-  - [`wildfire_vectors.lipi`](./projects/05-dhara-and-lipi-dsl/examples/wildfire_vectors.lipi)
-  - [`pratyaksh_showcase.lipi`](./projects/05-dhara-and-lipi-dsl/examples/pratyaksh_showcase.lipi)
-- **OmniSim `.lipi` physics example:** [`projects/13-omnisim/examples/rocket_reentry.lipi`](./projects/13-omnisim/examples/rocket_reentry.lipi)
+- **Standalone `.lipi` examples:**
+  - [`wildfire_vectors.lipi`](./projects/secondary/dhara-and-lipi-dsl/examples/wildfire_vectors.lipi)
+  - [`pratyaksh_showcase.lipi`](./projects/secondary/dhara-and-lipi-dsl/examples/pratyaksh_showcase.lipi)
+  - [`rocket_reentry.lipi`](./projects/other/omnisim/examples/rocket_reentry.lipi)
 
 ## Run Locally
 

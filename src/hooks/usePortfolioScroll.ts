@@ -60,35 +60,65 @@ export function usePortfolioScroll() {
           0.14
         );
 
-      // 3. Hero subtle scroll-linked parallax out
+      // 3. Hero multi-depth scroll parallax split
       gsap.to('.hero-copy-parallax', {
-        y: -48,
+        y: -58,
         ease: 'none',
         scrollTrigger: {
           trigger: '#top',
           start: 'top top',
           end: 'bottom top',
-          scrub: 0.7,
+          scrub: 0.65,
+        },
+      });
+      gsap.to('.hero-stage-parallax', {
+        y: 34,
+        scale: 0.96,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#top',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.8,
         },
       });
 
-      // 4. Flagship sections: clean curtain reveal + secondary parallax
+      // 4. Flagship sections: 3-plane parallax (watermark + 3D plate settle + opposing tile drift)
       gsap.utils.toArray<HTMLElement>('.flagship-band').forEach((band) => {
         const copyItems = band.querySelectorAll('.reveal-item');
         const mainPlate = band.querySelector('.plate-curtain');
+        const watermark = band.querySelector('.depth-watermark');
         const parallaxImgs = band.querySelectorAll('.parallax-img');
+        const floatChips = band.querySelectorAll('.depth-chip');
+
+        if (watermark) {
+          gsap.fromTo(
+            watermark,
+            { yPercent: -24 },
+            {
+              yPercent: 24,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: band,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1,
+              },
+            }
+          );
+        }
 
         if (copyItems.length > 0) {
           gsap.from(copyItems, {
-            y: 24,
+            y: 28,
             opacity: 0,
-            duration: 0.7,
-            stagger: 0.07,
+            duration: 0.72,
+            stagger: 0.065,
             ease: 'power3.out',
             clearProps: 'transform',
             scrollTrigger: {
               trigger: band,
-              start: 'top 78%',
+              start: 'top 80%',
               once: true,
             },
           });
@@ -97,34 +127,53 @@ export function usePortfolioScroll() {
         if (mainPlate) {
           gsap.fromTo(
             mainPlate,
-            { clipPath: 'inset(7% 0% 0% 0%)', scale: 1.04 },
+            { clipPath: 'inset(8% 0% 0% 0%)', scale: 1.05, rotationX: 5 },
             {
               clipPath: 'inset(0% 0% 0% 0%)',
               scale: 1,
-              duration: 0.95,
+              rotationX: 0,
+              duration: 1.0,
               ease: 'power3.out',
               clearProps: 'transform,clipPath',
               scrollTrigger: {
                 trigger: mainPlate,
-                start: 'top 82%',
+                start: 'top 84%',
                 once: true,
               },
             }
           );
         }
 
-        parallaxImgs.forEach((el) => {
+        parallaxImgs.forEach((el, idx) => {
+          const dir = idx % 2 === 0 ? -7 : 7;
           gsap.fromTo(
             el,
-            { yPercent: -5 },
+            { yPercent: dir },
             {
-              yPercent: 5,
+              yPercent: -dir,
               ease: 'none',
               scrollTrigger: {
-                trigger: el.parentElement || el,
+                trigger: band,
                 start: 'top bottom',
                 end: 'bottom top',
                 scrub: 0.9,
+              },
+            }
+          );
+        });
+
+        floatChips.forEach((chip) => {
+          gsap.fromTo(
+            chip,
+            { y: 18 },
+            {
+              y: -22,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: band,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.75,
               },
             }
           );
@@ -141,30 +190,63 @@ export function usePortfolioScroll() {
           clearProps: 'transform',
           scrollTrigger: {
             trigger: el,
-            start: 'top 84%',
+            start: 'top 85%',
             once: true,
           },
         });
       });
 
-      // 6. Monumental statement line-by-line scrub progression
-      gsap.utils.toArray<HTMLElement>('.statement-line').forEach((line, idx) => {
+      // 5b. Secondary cards opposing subtle glide parallax
+      gsap.utils.toArray<HTMLElement>('.secondary-float').forEach((card, i) => {
         gsap.fromTo(
-          line,
-          { opacity: 0.16, y: 18 },
+          card,
+          { y: i % 2 === 0 ? 18 : -10 },
           {
-            opacity: 1,
-            y: 0,
-            ease: 'power2.out',
+            y: i % 2 === 0 ? -18 : 10,
+            ease: 'none',
             scrollTrigger: {
-              trigger: '#manifesto',
-              start: `top ${78 - idx * 8}%`,
-              end: `top ${45 - idx * 8}%`,
-              scrub: 0.6,
+              trigger: '#secondary',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.85,
             },
           }
         );
       });
+
+      // 6. Monumental statement line-by-line 3D scrub progression
+      gsap.utils.toArray<HTMLElement>('.statement-line').forEach((line, idx) => {
+        gsap.fromTo(
+          line,
+          { opacity: 0.14, y: 26, rotationX: -18, transformPerspective: 900 },
+          {
+            opacity: 1,
+            y: 0,
+            rotationX: 0,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#manifesto',
+              start: `top ${82 - idx * 8}%`,
+              end: `top ${46 - idx * 8}%`,
+              scrub: 0.65,
+            },
+          }
+        );
+      });
+      gsap.fromTo(
+        '.manifesto-rule',
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#manifesto',
+            start: 'top 80%',
+            end: 'center center',
+            scrub: 0.6,
+          },
+        }
+      );
 
       // 7. Batched Timeline cards
       const timelineCards = gsap.utils.toArray<HTMLElement>('.timeline-card');

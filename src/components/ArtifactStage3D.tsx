@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame, useLoader } from '@react-three/fiber';
-import { ContactShadows, Environment, Lightformer, OrbitControls, useGLTF } from '@react-three/drei';
+import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
+import { ContactShadows, Environment, Lightformer, OrbitControls, Sparkles, useGLTF } from '@react-three/drei';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 import * as THREE from 'three';
 import { Layers, RotateCcw, Box, Cpu, Flame, Grid3X3 } from 'lucide-react';
@@ -36,6 +36,106 @@ const MODEL_META: Record<
     note: 'Structural topology optimization output from Project Buddha Floor-557 bridge series.',
   },
 };
+
+const CAMERA_TARGETS: Record<ModelKey, [number, number, number]> = {
+  pradyut_v3: [3.2, 2.35, 3.6],
+  soc_floorplan: [2.2, 3.6, 2.75],
+  rocket_nozzle: [3.4, 1.4, 3.2],
+  bridge_shell: [3.8, 2.0, 3.9],
+};
+
+function CalibrationRig({ activeModel, exploded }: { activeModel: ModelKey; exploded: boolean }) {
+  const outerRing = useRef<THREE.Group>(null);
+  const innerRing = useRef<THREE.Mesh>(null);
+  const pulseRing = useRef<THREE.Mesh>(null);
+  const pulseMat = useRef<THREE.MeshBasicMaterial>(null);
+
+  const ticks = useMemo(() => {
+    const pts: number[] = [];
+    const n = 48;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const major = i % 6 === 0;
+      const r1 = 2.05;
+      const r2 = major ? 2.24 : 2.13;
+      pts.push(Math.cos(a) * r1, 0, Math.sin(a) * r1, Math.cos(a) * r2, 0, Math.sin(a) * r2);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    return geo;
+  }, []);
+
+  useEffect(() => () => ticks.dispose(), [ticks]);
+
+  useFrame((state, delta) => {
+    const t = state.clock.getElapsedTime();
+    if (outerRing.current) outerRing.current.rotation.y += delta * 0.14;
+    if (innerRing.current) innerRing.current.rotation.z -= delta * 0.18;
+    if (pulseRing.current && pulseMat.current) {
+      const sweep = (Math.sin(t * 1.15) + 1) * 0.5;
+      const yMin = activeModel === 'pradyut_v3' && exploded ? -0.9 : -0.65;
+      const yMax = activeModel === 'pradyut_v3' && exploded ? 1.1 : 0.72;
+      pulseRing.current.position.y = yMin + sweep * (yMax - yMin);
+      pulseMat.current.opacity = 0.08 + Math.sin(sweep * Math.PI) * 0.22;
+    }
+  });
+
+  const accent = activeModel === 'soc_floorplan' || activeModel === 'bridge_shell' ? '#56CEE0' : '#D8A85C';
+
+  return (
+    <group>
+      {/* Floating datum base reticle */}
+      <group ref={outerRing} position={[0, -1.16, 0]}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[1.98, 2.01, 96]} />
+          <meshBasicMaterial color="#D8A85C" transparent opacity={0.34} side={THREE.DoubleSide} />
+        </mesh>
+        <lineSegments geometry={ticks}>
+          <lineBasicMaterial color="#D8A85C" transparent opacity={0.32} />
+        </lineSegments>
+      </group>
+
+      {/* Tilted counter-rotating harmonic orbit ring */}
+      <mesh ref={innerRing} rotation={[Math.PI * 0.36, 0.28, 0]}>
+        <torusGeometry args={[2.28, 0.008, 8, 96]} />
+        <meshBasicMaterial color={accent} transparent opacity={0.28} />
+      </mesh>
+
+      {/* Subtle volumetric optical scan ring */}
+      <mesh ref={pulseRing} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[1.48, 1.54, 72]} />
+        <meshBasicMaterial ref={pulseMat} color={accent} transparent opacity={0.14} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} />
+      </mesh>
+
+      {/* Subtle volumetric studio dust motes */}
+      <Sparkles count={36} scale={[5.6, 3.8, 5.6]} size={1.8} speed={0.28} opacity={0.42} color={accent} />
+    </group>
+  );
+}
+
+function CameraTransition({ model, controlsRef }: { model: ModelKey; controlsRef: React.RefObject<any> }) {
+  const { camera } = useThree();
+  const goalRef = useRef<THREE.Vector3 | null>(null);
+
+  useEffect(() => {
+    const [x, y, z] = CAMERA_TARGETS[model];
+    goalRef.current = new THREE.Vector3(x, y, z);
+  }, [model]);
+
+  useFrame(() => {
+    if (!goalRef.current) return;
+    camera.position.lerp(goalRef.current, 0.075);
+    if (controlsRef.current) {
+      controlsRef.current.target.lerp(new THREE.Vector3(0, 0, 0), 0.1);
+      controlsRef.current.update();
+    }
+    if (camera.position.distanceTo(goalRef.current) < 0.04) {
+      goalRef.current = null;
+    }
+  });
+
+  return null;
+}
 
 function NormalizedGLB({ url, wireframe, autoRotate }: { url: string; wireframe: boolean; autoRotate: boolean }) {
   const { scene } = useGLTF(url);
@@ -179,6 +279,7 @@ export const ArtifactStage3D: React.FC = () => {
   const [wireframe, setWireframe] = useState(false);
   const [autoRotate, setAutoRotate] = useState(true);
   const [webglOk, setWebglOk] = useState(true);
+  const controlsRef = useRef<any>(null);
 
   useEffect(() => {
     try {
@@ -196,7 +297,9 @@ export const ArtifactStage3D: React.FC = () => {
     : './models/pradyut_v3_assembled.glb';
 
   return (
-    <div className="relative flex h-[500px] w-full flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0B0E14]/90 shadow-[0_30px_90px_rgba(0,0,0,0.65)] lg:h-[580px]">
+    <div className="glass-rim relative flex h-[500px] w-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#090C12]/90 backdrop-blur-md lg:h-[590px]">
+      {/* Subtle top brass hairline accent */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[1px] bg-gradient-to-r from-transparent via-[#D8A85C]/70 to-transparent" />
       {/* Top HUD */}
       <div className="pointer-events-none relative z-10 flex items-center justify-between border-b border-white/10 px-4 py-3">
         <div className="flex items-center gap-2.5">
@@ -284,9 +387,12 @@ export const ArtifactStage3D: React.FC = () => {
                   />
                 )}
                 <ContactShadows position={[0, -1.25, 0]} opacity={0.45} scale={7} blur={2.4} far={4} color="#000000" />
+                <CalibrationRig activeModel={model} exploded={exploded} />
               </Suspense>
 
+              <CameraTransition model={model} controlsRef={controlsRef} />
               <OrbitControls
+                ref={controlsRef}
                 enablePan={false}
                 minDistance={2.1}
                 maxDistance={6.8}
@@ -354,9 +460,9 @@ export const ArtifactStage3D: React.FC = () => {
         {(
           [
             ['pradyut_v3', 'PRADYUT V3', Box],
-            ['soc_floorplan', 'SoC Die', Cpu],
-            ['rocket_nozzle', 'Nozzle OBJ', Flame],
-            ['bridge_shell', 'Bridge OBJ', Layers],
+            ['soc_floorplan', 'PRADYUT-SoC', Cpu],
+            ['rocket_nozzle', 'Other · Nozzle', Flame],
+            ['bridge_shell', 'Other · Bridge', Layers],
           ] as const
         ).map(([key, label, Icon]) => {
           const active = model === key;

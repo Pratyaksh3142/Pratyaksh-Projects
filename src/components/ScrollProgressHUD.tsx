@@ -2,12 +2,11 @@ import React, { useEffect, useState } from 'react';
 
 const NAV_SECTIONS = [
   { id: 'top', label: 'Stage' },
-  { id: 'reel', label: 'Reel' },
-  { id: 'flagships', label: 'Works' },
-  { id: 'manifesto', label: 'Ethos' },
+  { id: 'main-works', label: 'Main' },
   { id: 'labs', label: 'Labs' },
-  { id: 'cinema', label: 'Cinema' },
-  { id: 'archive', label: 'Archive' },
+  { id: 'secondary', label: 'Also' },
+  { id: 'reel', label: 'Reel' },
+  { id: 'other-projects', label: 'Other' },
   { id: 'timeline', label: 'Log' },
   { id: 'dossier', label: 'PDF' },
 ];
@@ -36,15 +35,13 @@ export const ScrollProgressHUD: React.FC<{ onNavigate: (id: string) => void }> =
 
   return (
     <>
-      {/* Top 2px GPU-composited reading progress hairline */}
       <div className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[2px] bg-white/5">
         <div className="scroll-progress-bar h-full w-full origin-left scale-x-0 bg-[#D8A85C]" />
       </div>
 
-      {/* Discreet right-edge chapter rail (xl+ desktop only) */}
       <aside
         aria-label="Section index"
-        className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-2.5 xl:flex"
+        className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-2.5 2xl:flex"
       >
         {NAV_SECTIONS.map(({ id, label }) => {
           const isActive = active === id;
