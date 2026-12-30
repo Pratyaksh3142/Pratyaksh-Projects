@@ -26,9 +26,9 @@ export const AmbientField3D: React.FC = () => {
       return;
     }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.4);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.15);
     renderer.setPixelRatio(dpr);
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(host.clientWidth || window.innerWidth, host.clientHeight || window.innerHeight);
     renderer.setClearColor(0xffffff, 0);
     host.appendChild(renderer.domElement);
 
@@ -37,7 +37,7 @@ export const AmbientField3D: React.FC = () => {
 
     const camera = new THREE.PerspectiveCamera(
       48,
-      window.innerWidth / window.innerHeight,
+      (host.clientWidth || window.innerWidth) / (host.clientHeight || window.innerHeight),
       0.1,
       80
     );
@@ -211,9 +211,11 @@ export const AmbientField3D: React.FC = () => {
       targetScroll = window.scrollY / max;
     };
     const onResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+      const w = host.clientWidth || window.innerWidth;
+      const h = host.clientHeight || window.innerHeight;
+      camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setSize(w, h);
     };
 
     window.addEventListener('pointermove', onMove, { passive: true });
@@ -223,18 +225,34 @@ export const AmbientField3D: React.FC = () => {
 
     let raf = 0;
     let hidden = document.hidden;
+    let inView = true;
     const clock = new THREE.Clock();
-    const onVis = () => {
-      hidden = document.hidden;
-      if (!hidden) {
+    const shouldRun = () => !hidden && inView;
+    const startLoop = () => {
+      if (!raf && shouldRun()) {
         clock.getDelta();
         raf = requestAnimationFrame(render);
       }
     };
+    const onVis = () => {
+      hidden = document.hidden;
+      if (shouldRun()) startLoop();
+      else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    };
     document.addEventListener('visibilitychange', onVis);
 
+    const obs = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          if (shouldRun()) startLoop();
+          else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        }, { rootMargin: '80px 0px' })
+      : null;
+    obs?.observe(host);
+
     const render = () => {
-      if (hidden) return;
+      raf = 0;
+      if (!shouldRun()) return;
       const t = clock.getElapsedTime();
 
       curMouseX += (targetMouseX - curMouseX) * 0.04;
@@ -281,7 +299,8 @@ export const AmbientField3D: React.FC = () => {
     raf = requestAnimationFrame(render);
 
     return () => {
-      cancelAnimationFrame(raf);
+      if (raf) cancelAnimationFrame(raf);
+      obs?.disconnect();
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('scroll', onScroll);
@@ -299,7 +318,7 @@ export const AmbientField3D: React.FC = () => {
     <div
       ref={hostRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#ffffff]"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#ffffff]"
     />
   );
 };

@@ -79,9 +79,9 @@ export const DepthCard3D: React.FC<DepthCard3DProps> = ({
       >
         <div
           ref={glareRef}
-          className="absolute inset-[-35%] rounded-full opacity-0 blur-2xl"
+          className="absolute inset-[-35%] rounded-full opacity-0"
           style={{
-            background: `radial-gradient(circle, ${glareColor} 0%, rgba(255,255,255,0) 60%)`,
+            background: `radial-gradient(circle, ${glareColor} 0%, rgba(255,255,255,0) 58%)`,
           }}
         />
       </div>

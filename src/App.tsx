@@ -99,9 +99,6 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#ffffff] text-[#0a0a0a]">
-      {/* Full-viewport drafted 3D optical field (graphite + single Signal Red reticle) */}
-      <AmbientField3D />
-
       <div className="relative z-10">
         <ScrollProgressHUD onNavigate={(id) => scrollTo(id, -60)} />
 
@@ -150,12 +147,14 @@ export function App() {
           </div>
         </header>
 
-        {/* HERO — Gallery white ground + dark framed PRADYUT 3D viewport + single Signal Red accent */}
+        {/* HERO — Scoped drafted 3D optical field only inside Hero so scroll is locked 60-120fps! */}
         <section
           id="top"
-          className="surface-white relative overflow-hidden pb-16 pt-12 md:pb-24 md:pt-16"
+          className="relative overflow-hidden bg-[#ffffff] pb-16 pt-12 md:pb-24 md:pt-16"
         >
-          <div className="relative mx-auto grid max-w-[1400px] items-center gap-12 px-5 md:px-12 lg:grid-cols-12">
+          <AmbientField3D />
+          <div className="surface-white-hero pointer-events-none absolute inset-0 z-[1]" aria-hidden="true" />
+          <div className="relative z-10 mx-auto grid max-w-[1400px] items-center gap-12 px-5 md:px-12 lg:grid-cols-12">
             <div className="hero-copy-parallax lg:col-span-5">
               <p className="hero-stagger inline-flex items-center gap-2 font-mono-tech text-[12px] text-[#595959]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#d92b21]" />
@@ -226,7 +225,7 @@ export function App() {
 
           <button
             onClick={() => scrollTo('#main-works', -56)}
-            className="scroll-cue mx-auto mt-10 hidden items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#595959] transition hover:text-[#0a0a0a] md:flex"
+            className="scroll-cue relative z-10 mx-auto mt-10 hidden items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#595959] transition hover:text-[#0a0a0a] md:flex"
           >
             Scroll to explore in depth <ChevronDown className="h-3.5 w-3.5" />
           </button>

@@ -9,6 +9,8 @@ import { Play, Pause, RotateCcw, Zap } from 'lucide-react';
  */
 export const PratyakshOdeLab: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
   const [mu, setMu] = useState(40);
   const [h, setH] = useState(0.06);
   const [running, setRunning] = useState(true);
@@ -57,10 +59,25 @@ export const PratyakshOdeLab: React.FC = () => {
   };
 
   useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: '120px 0px' }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
     reset();
   }, [mu, h]);
 
   useEffect(() => {
+    if (!inView) return;
     let raf = 0;
     let tick = 0;
     const f = (y: [number, number], curMu: number): [number, number] => [
@@ -210,10 +227,10 @@ export const PratyakshOdeLab: React.FC = () => {
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [mu, h, running]);
+  }, [mu, h, running, inView]);
 
   return (
-    <div className="rounded-2xl border border-[#0a0a0a]/14 bg-[#0f0f0f] p-5 text-[#ffffff] md:p-6">
+    <div ref={rootRef} className="rounded-2xl border border-[#0a0a0a]/14 bg-[#0f0f0f] p-5 text-[#ffffff] md:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/12 pb-4">
         <div>
           <div className="font-mono-tech text-[11px] text-[#a3a3a3]">

@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
-import { ContactShadows, Environment, Lightformer, OrbitControls, Sparkles, useGLTF } from '@react-three/drei';
+import { ContactShadows, Environment, Lightformer, OrbitControls, useGLTF } from '@react-three/drei';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 import * as THREE from 'three';
 import { Layers, RotateCcw, Box, Cpu, Flame, Grid3X3 } from 'lucide-react';
@@ -103,12 +103,9 @@ function CalibrationRig({ activeModel, exploded }: { activeModel: ModelKey; expl
 
       {/* Subtle volumetric optical scan ring */}
       <mesh ref={pulseRing} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[1.48, 1.54, 72]} />
+        <ringGeometry args={[1.48, 1.54, 64]} />
         <meshBasicMaterial ref={pulseMat} color={accent} transparent opacity={0.14} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
-
-      {/* Subtle neutral studio dust motes */}
-      <Sparkles count={30} scale={[5.6, 3.8, 5.6]} size={1.6} speed={0.24} opacity={0.36} color="#d4d4d4" />
     </group>
   );
 }
@@ -153,8 +150,6 @@ function NormalizedGLB({ url, wireframe, autoRotate }: { url: string; wireframe:
     c.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
         if (mesh.material) {
           const mat = (mesh.material as THREE.MeshStandardMaterial).clone();
           mat.wireframe = wireframe;
@@ -214,8 +209,6 @@ function NormalizedOBJ({
           mesh.geometry.computeVertexNormals();
         }
         mesh.material = mat;
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
       }
     });
     const box = new THREE.Box3().setFromObject(c);
@@ -279,7 +272,20 @@ export const ArtifactStage3D: React.FC = () => {
   const [wireframe, setWireframe] = useState(false);
   const [autoRotate, setAutoRotate] = useState(true);
   const [webglOk, setWebglOk] = useState(true);
+  const [inView, setInView] = useState(true);
+  const stageRef = useRef<HTMLDivElement>(null);
   const controlsRef = useRef<any>(null);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: '120px 0px' }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     try {
@@ -297,7 +303,7 @@ export const ArtifactStage3D: React.FC = () => {
     : './models/pradyut_v3_assembled.glb';
 
   return (
-    <div className="plate-shadow relative flex h-[500px] w-full flex-col overflow-hidden rounded-2xl border border-[#0a0a0a]/16 bg-[#0f0f0f] lg:h-[580px]">
+    <div ref={stageRef} className="plate-shadow relative flex h-[500px] w-full flex-col overflow-hidden rounded-2xl border border-[#0a0a0a]/16 bg-[#0f0f0f] lg:h-[580px]">
       {/* Top HUD */}
       <div className="pointer-events-none relative z-10 flex items-center justify-between border-b border-white/10 px-4 py-3">
         <div className="flex items-center gap-2.5">
@@ -316,15 +322,15 @@ export const ArtifactStage3D: React.FC = () => {
         {webglOk ? (
           <CanvasErrorBoundary>
             <Canvas
-              shadows
-              dpr={[1, 1.75]}
+              frameloop={inView ? 'always' : 'demand'}
+              dpr={[1, 1.5]}
               camera={{ position: [3.2, 2.35, 3.6], fov: 36 }}
               gl={{ antialias: true, powerPreference: 'high-performance' }}
             >
               <color attach="background" args={['#0f0f0f']} />
               <fog attach="fog" args={['#0f0f0f', 7, 16]} />
-              <ambientLight intensity={0.48} />
-              <directionalLight position={[5, 7, 4]} intensity={1.95} color="#ffffff" castShadow />
+              <ambientLight intensity={0.55} />
+              <directionalLight position={[5, 7, 4]} intensity={2.05} color="#ffffff" />
               <directionalLight position={[-5, 3, -4]} intensity={0.95} color="#d4d4d4" />
               <pointLight position={[0, -2, 3]} intensity={0.45} color="#f5f5f5" />
 
@@ -384,7 +390,7 @@ export const ArtifactStage3D: React.FC = () => {
                     autoRotate={autoRotate}
                   />
                 )}
-                <ContactShadows position={[0, -1.25, 0]} opacity={0.45} scale={7} blur={2.4} far={4} color="#000000" />
+                <ContactShadows key={model + (exploded ? 'e' : 'a')} frames={1} resolution={256} position={[0, -1.25, 0]} opacity={0.45} scale={7} blur={2} far={4} color="#000000" />
                 <CalibrationRig activeModel={model} exploded={exploded} />
               </Suspense>
 
@@ -406,15 +412,15 @@ export const ArtifactStage3D: React.FC = () => {
           />
         )}
 
-        {/* Quick Toggles Overlay */}
+        {/* Quick Toggles Overlay (solid translucent — zero live backdrop-blur readback over WebGL!) */}
         <div className="absolute right-3 top-3 flex flex-col gap-2">
           {model === 'pradyut_v3' && (
             <button
               onClick={() => setExploded((v) => !v)}
-              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-wider backdrop-blur-md transition ${
+              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-wider transition ${
                 exploded
                   ? 'border-[#d92b21] bg-[#d92b21] text-[#ffffff]'
-                  : 'border-white/20 bg-[#0a0a0a]/75 text-[#ffffff] hover:border-white/45'
+                  : 'border-white/20 bg-[#0a0a0a]/88 text-[#ffffff] hover:border-white/45'
               }`}
             >
               <Layers className="h-3.5 w-3.5" />
@@ -423,10 +429,10 @@ export const ArtifactStage3D: React.FC = () => {
           )}
           <button
             onClick={() => setWireframe((v) => !v)}
-            className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-wider backdrop-blur-md transition ${
+            className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-wider transition ${
               wireframe
                 ? 'border-[#ffffff] bg-[#ffffff] text-[#0a0a0a]'
-                : 'border-white/20 bg-[#0a0a0a]/75 text-[#ffffff] hover:border-white/45'
+                : 'border-white/20 bg-[#0a0a0a]/88 text-[#ffffff] hover:border-white/45'
             }`}
           >
             <Grid3X3 className="h-3.5 w-3.5" />
@@ -434,7 +440,7 @@ export const ArtifactStage3D: React.FC = () => {
           </button>
           <button
             onClick={() => setAutoRotate((v) => !v)}
-            className="flex items-center gap-1.5 rounded-lg border border-white/20 bg-[#0a0a0a]/75 px-2.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-wider text-[#ffffff] backdrop-blur-md transition hover:border-white/45"
+            className="flex items-center gap-1.5 rounded-lg border border-white/20 bg-[#0a0a0a]/88 px-2.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-wider text-[#ffffff] transition hover:border-white/45"
           >
             <RotateCcw className={`h-3.5 w-3.5 ${autoRotate ? 'text-[#ff594f]' : 'text-[#a3a3a3]'}`} />
             Spin
@@ -443,11 +449,11 @@ export const ArtifactStage3D: React.FC = () => {
 
         {/* Bottom info hint */}
         <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
-          <div className="rounded-lg border border-white/12 bg-[#0a0a0a]/80 px-3 py-2 backdrop-blur-md">
+          <div className="rounded-lg border border-white/12 bg-[#0a0a0a]/90 px-3 py-2">
             <div className="font-mono-tech text-[10px] text-[#ffffff]">{meta.spec}</div>
             <div className="mt-0.5 text-[11px] text-[#a3a3a3]">{meta.note}</div>
           </div>
-          <span className="hidden rounded border border-white/12 bg-[#0a0a0a]/75 px-2 py-1 font-mono-tech text-[9px] tracking-wider text-[#a3a3a3] backdrop-blur-md sm:inline">
+          <span className="hidden rounded border border-white/12 bg-[#0a0a0a]/88 px-2 py-1 font-mono-tech text-[9px] tracking-wider text-[#a3a3a3] sm:inline">
             Drag to orbit · Scroll to zoom
           </span>
         </div>
