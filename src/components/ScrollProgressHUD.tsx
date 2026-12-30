@@ -6,7 +6,7 @@ const NAV_SECTIONS = [
   { id: 'labs', label: 'Labs' },
   { id: 'secondary', label: 'Also' },
   { id: 'reel', label: 'Reel' },
-  { id: 'other-projects', 'label': 'Other' },
+  { id: 'other-projects', label: 'Other' },
   { id: 'timeline', label: 'Log' },
   { id: 'dossier', label: 'PDF' },
 ];
@@ -35,8 +35,8 @@ export const ScrollProgressHUD: React.FC<{ onNavigate: (id: string) => void }> =
 
   return (
     <>
-      <div className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[2px] bg-[#94B8FF]/10">
-        <div className="scroll-progress-bar h-full w-full origin-left scale-x-0 bg-gradient-to-r from-[#38BDF8] via-[#7DD3FC] to-[#818CF8]" />
+      <div className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[2px] bg-[#0a0a0a]/8">
+        <div className="scroll-progress-bar h-full w-full origin-left scale-x-0 bg-[#d92b21]" />
       </div>
 
       <aside
@@ -52,10 +52,10 @@ export const ScrollProgressHUD: React.FC<{ onNavigate: (id: string) => void }> =
               className="group flex items-center gap-2 focus:outline-none"
             >
               <span
-                className={`font-mono-tech text-[9px] tracking-[0.14em] uppercase transition ${
+                className={`rounded bg-[#ffffff]/90 px-1.5 py-0.5 font-mono-tech text-[9px] uppercase tracking-[0.12em] backdrop-blur-sm transition ${
                   isActive
-                    ? 'translate-x-0 text-[#7DD3FC] opacity-100'
-                    : 'translate-x-1 text-[#94A3B8] opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                    ? 'translate-x-0 text-[#d92b21] opacity-100'
+                    : 'translate-x-1 text-[#595959] opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
                 }`}
               >
                 {label}
@@ -63,8 +63,8 @@ export const ScrollProgressHUD: React.FC<{ onNavigate: (id: string) => void }> =
               <span
                 className={`block h-[2px] rounded-full transition-all duration-300 ${
                   isActive
-                    ? 'w-6 bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]'
-                    : 'w-2 bg-[#94B8FF]/28 group-hover:w-4 group-hover:bg-[#7DD3FC]/70'
+                    ? 'w-6 bg-[#d92b21]'
+                    : 'w-2 bg-[#0a0a0a]/25 group-hover:w-4 group-hover:bg-[#0a0a0a]/60'
                 }`}
               />
             </button>

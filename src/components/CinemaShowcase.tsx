@@ -168,25 +168,25 @@ export const CinemaShowcase: React.FC<{ onJumpVideo: (t: number) => void }> = ({
   }, []);
 
   return (
-    <section id="cinema" className="atelier-dark relative z-10 border-t border-[#94B8FF]/12">
+    <section id="cinema" className="surface-dark relative z-10 border-t border-white/10">
       {/* Desktop pinned horizontal gallery wrapper */}
       <div ref={outerRef} className="overflow-hidden py-16 md:flex md:min-h-screen md:flex-col md:justify-center md:py-0">
         <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-end justify-between gap-4 px-5 pb-8 md:px-12 md:pb-10">
           <div>
-            <p className="font-mono-tech text-[11px] text-[#7DD3FC]">
+            <p className="font-mono-tech text-[12px] text-[#a3a3a3]">
               Other projects · code-generated cinema &amp; procedural film studio
             </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#F1F5F9] md:text-5xl">
+            <h2 className="mt-2 text-3xl font-medium tracking-tight text-[#ffffff] md:text-5xl">
               Shaders, Cycles, and brush ink
             </h2>
           </div>
           <div className="flex items-center gap-4">
-            <span className="hidden font-mono-tech text-xs tabular-nums text-[#94A3B8] md:inline">
+            <span className="hidden font-mono-tech text-xs tabular-nums text-[#a3a3a3] md:inline">
               {idxLabel}
             </span>
             <button
               onClick={() => onJumpVideo(67.8)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#94B8FF]/22 bg-[#0B1325]/70 px-4 py-2 font-mono-tech text-[11px] text-[#F1F5F9] transition hover:border-[#38BDF8] hover:text-[#7DD3FC]"
+              className="inline-flex items-center gap-2 rounded-full border border-white/22 bg-white/[0.05] px-4 py-2 font-mono-tech text-[11px] text-[#ffffff] transition hover:border-[#d92b21] hover:bg-[#d92b21]"
             >
               <Play className="h-3 w-3 fill-current" /> Watch montage
             </button>
@@ -201,37 +201,37 @@ export const CinemaShowcase: React.FC<{ onJumpVideo: (t: number) => void }> = ({
           {CINEMA_PLATES.map((plate, i) => (
             <article
               key={plate.id}
-              className="cinema-plate-card glass-rim group relative flex flex-col overflow-hidden rounded-2xl border border-[#94B8FF]/18 bg-[#091224]/92 md:h-[58vh] md:min-h-[420px] md:max-h-[540px] md:w-[66vw] md:max-w-[780px] md:shrink-0"
+              className="cinema-plate-card plate-shadow-dark group relative flex flex-col overflow-hidden rounded-2xl border border-white/14 bg-[#141414] md:h-[58vh] md:min-h-[420px] md:max-h-[540px] md:w-[66vw] md:max-w-[780px] md:shrink-0"
             >
-              <div className="relative flex-1 overflow-hidden bg-[#050B18]">
+              <div className="relative flex-1 overflow-hidden bg-[#0a0a0a]">
                 <img
                   src={plate.image}
                   alt={plate.title}
                   loading="lazy"
                   className="cinema-plate-img h-64 w-full object-cover md:h-full"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#091224] via-transparent to-[#040711]/30" />
-                <span className="absolute left-5 top-4 rounded-full border border-[#38BDF8]/35 bg-[#040711]/85 px-3 py-1 font-mono-tech text-[10px] tabular-nums text-[#7DD3FC] backdrop-blur-md">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-black/20" />
+                <span className="absolute left-5 top-4 rounded-full border border-white/20 bg-[#0a0a0a]/85 px-3 py-1 font-mono-tech text-[10px] tabular-nums text-[#ffffff] backdrop-blur-md">
                   0{i + 1}
                 </span>
                 {plate.videoAt !== undefined && (
                   <button
                     onClick={() => onJumpVideo(plate.videoAt!)}
-                    className="absolute right-5 top-4 flex items-center gap-1.5 rounded-full border border-[#94B8FF]/25 bg-[#040711]/82 px-3 py-1 font-mono-tech text-[10px] text-[#F1F5F9] backdrop-blur-md transition hover:border-[#38BDF8] hover:text-[#7DD3FC]"
+                    className="absolute right-5 top-4 flex items-center gap-1.5 rounded-full border border-white/22 bg-[#0a0a0a]/85 px-3 py-1 font-mono-tech text-[10px] text-[#ffffff] backdrop-blur-md transition hover:border-[#d92b21] hover:bg-[#d92b21]"
                   >
                     <Play className="h-2.5 w-2.5 fill-current" /> Jump
                   </button>
                 )}
               </div>
-              <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#94B8FF]/12 px-6 py-5">
+              <div className="flex flex-wrap items-end justify-between gap-4 border-t border-white/10 px-6 py-5">
                 <div className="max-w-lg">
-                  <div className="font-mono-tech text-[10px] text-[#7DD3FC]">{plate.tech}</div>
-                  <h3 className="mt-1 text-2xl font-semibold tracking-tight text-[#F1F5F9]">
+                  <div className="font-mono-tech text-[10px] text-[#a3a3a3]">{plate.tech}</div>
+                  <h3 className="mt-1 text-2xl font-medium tracking-tight text-[#ffffff]">
                     {plate.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">{plate.subtitle}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#a3a3a3]">{plate.subtitle}</p>
                 </div>
-                <span className="font-mono-tech text-[11px] tabular-nums text-[#A5B4FC]">
+                <span className="font-mono-tech text-[11px] tabular-nums text-[#ff594f]">
                   {plate.metric}
                 </span>
               </div>
@@ -241,10 +241,10 @@ export const CinemaShowcase: React.FC<{ onJumpVideo: (t: number) => void }> = ({
 
         {/* Desktop scrub rail */}
         <div className="mx-auto mt-8 hidden w-full max-w-[1400px] px-12 md:block">
-          <div className="h-[2px] w-full overflow-hidden rounded-full bg-[#94B8FF]/16">
-            <div ref={barRef} className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
+          <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/12">
+            <div ref={barRef} className="h-full w-full origin-left scale-x-0 bg-[#d92b21]" />
           </div>
-          <div className="mt-2.5 flex justify-between font-mono-tech text-[10px] text-[#64748B]">
+          <div className="mt-2.5 flex justify-between font-mono-tech text-[10px] text-[#a3a3a3]">
             <span>Scroll vertically to scrub horizontally</span>
             <span>All stills rendered directly by code or Blender Cycles</span>
           </div>

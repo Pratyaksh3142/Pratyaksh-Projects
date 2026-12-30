@@ -1,92 +1,85 @@
 @import "tailwindcss";
 
+/* tasteskill 2.5 dealt palette: white-signal-red + Chivo / Chivo Mono (hardware, tech) */
 :root {
-  --bg: #040711;
-  --surface: #091224;
-  --surface-2: #0F1A33;
-  --bay: #081020;
-  --bay-alt: #0C162C;
-  --paper: #EEF3FA;
-  --paper-ink: #0F172A;
-  --accent: #38BDF8;
-  --accent-soft: #7DD3FC;
-  --indigo: #818CF8;
-  --violet: #A5B4FC;
-  --teal: #2DD4BF;
-  --ink: #F1F5F9;
-  --muted: #94A3B8;
-  --line: rgba(148, 184, 255, 0.13);
+  --p-bg: #ffffff;
+  --p-surface: #f2f2f2;
+  --p-ink: #0a0a0a;
+  --p-muted: #595959;
+  --p-accent: #d92b21;
+  --p-accent-ink: #ffffff;
+  --p-action: #d92b21;
+  --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a;
+  --p-inv-surface: #141414;
+  --p-inv-ink: #ffffff;
+  --p-inv-muted: #a3a3a3;
+  --p-inv-accent: #d92b21;
+  --p-inv-accent-ink: #ffffff;
+  --line: rgba(10, 10, 10, 0.12);
+  --line-strong: rgba(10, 10, 10, 0.22);
+  --line-inv: rgba(255, 255, 255, 0.14);
+  --font-display: "Chivo", system-ui, -apple-system, sans-serif;
+  --font-text: "Chivo", system-ui, -apple-system, sans-serif;
+  --font-mono: "Chivo Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 html {
-  font-family: 'Space Grotesk', 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--bg);
-  color: var(--ink);
+  font-family: var(--font-text);
+  background-color: var(--p-bg);
+  color: var(--p-ink);
   scroll-behavior: auto; /* Managed cleanly by Lenis */
 }
 
-.font-serif-editorial {
-  font-family: 'Instrument Serif', 'New York', Georgia, serif;
+.font-editorial {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
 .font-mono-tech {
-  font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-/* Continuous atmospheric midnight-cobalt optical bays (translucent over living 3D field!) */
-.atelier-dark {
-  background-color: rgba(4, 7, 17, 0.56);
+/* Clean architectural light grounds — translucent so drafted 3D field shows delicately behind */
+.surface-white {
+  background-color: rgba(255, 255, 255, 0.84);
   background-image:
-    radial-gradient(ellipse 68% 52% at 15% 18%, rgba(56, 189, 248, 0.085), transparent 62%),
-    radial-gradient(ellipse 60% 48% at 86% 72%, rgba(129, 140, 248, 0.075), transparent 62%),
-    linear-gradient(rgba(148, 184, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 184, 255, 0.028) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 96px 96px, 96px 96px;
+    linear-gradient(rgba(10, 10, 10, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.032) 1px, transparent 1px);
+  background-size: 96px 96px;
 }
 
-.atelier-deep {
-  background-color: rgba(7, 13, 27, 0.66);
+.surface-stone {
+  background-color: rgba(242, 242, 242, 0.94);
   background-image:
-    radial-gradient(ellipse 64% 50% at 82% 20%, rgba(129, 140, 248, 0.09), transparent 62%),
-    radial-gradient(ellipse 56% 44% at 16% 80%, rgba(56, 189, 248, 0.07), transparent 62%),
-    linear-gradient(rgba(148, 184, 255, 0.024) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 184, 255, 0.024) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 96px 96px, 96px 96px;
+    linear-gradient(rgba(10, 10, 10, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.032) 1px, transparent 1px);
+  background-size: 96px 96px;
 }
 
-/* Lifted sapphire slate optical bay — replaces jarring cream flips while keeping clear section rhythm */
-.paper-grid {
-  background-color: rgba(11, 20, 39, 0.72);
-  color: var(--ink);
+/* Opaque dark band for cinema / reel / manifesto / footer */
+.surface-dark {
+  background-color: #0a0a0a;
+  color: #ffffff;
   background-image:
-    radial-gradient(ellipse 66% 52% at 22% 16%, rgba(56, 189, 248, 0.11), transparent 60%),
-    radial-gradient(ellipse 58% 48% at 84% 78%, rgba(129, 140, 248, 0.11), transparent 60%),
-    linear-gradient(rgba(148, 184, 255, 0.036) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 184, 255, 0.036) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 96px 96px, 96px 96px;
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 96px 96px;
 }
 
-/* Clean cool optical mat solely for white-background scientific charts */
-.chart-mat {
-  background: linear-gradient(180deg, #F8FAFC 0%, #EEF4FB 100%);
-  border: 1px solid rgba(148, 184, 255, 0.34);
-  box-shadow:
-    0 24px 64px rgba(2, 6, 23, 0.55),
-    0 0 0 1px rgba(56, 189, 248, 0.08);
+/* Subtle elevation rim (clean industrial hardware aesthetic, zero neon glow) */
+.plate-shadow {
+  box-shadow: 0 18px 48px rgba(10, 10, 10, 0.09);
 }
 
-/* Living optical glow breathing & equalizer animations (pure GPU transform/opacity) */
-@keyframes auraDrift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
-  50% { transform: translate3d(18px, -16px, 0) scale(1.08); opacity: 1; }
-}
-.animate-aura {
-  animation: auraDrift 11s ease-in-out infinite;
+.plate-shadow-dark {
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
 }
 
+/* Living GPU-composited motion (transform/opacity only) */
 @keyframes eqPulse {
-  0%, 100% { transform: scaleY(0.24); }
+  0%, 100% { transform: scaleY(0.22); }
   50% { transform: scaleY(1); }
 }
 .eq-bar {
@@ -114,15 +107,6 @@ html {
 
 .depth-perspective {
   perspective: 1200px;
-  transform-style: preserve-3d;
-}
-
-/* Crisp sapphire frosted-glass rim highlights */
-.glass-rim {
-  box-shadow:
-    inset 0 1px 0 rgba(186, 230, 253, 0.16),
-    inset 0 -1px 0 rgba(148, 184, 255, 0.05),
-    0 28px 72px rgba(2, 6, 23, 0.62);
 }
 
 /* Marquee */
@@ -137,10 +121,8 @@ html {
   animation-play-state: paused;
 }
 
-/* Reduced motion safety */
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-aura,
   .eq-bar,
   .signal-dot,
   .scroll-cue {
@@ -151,34 +133,34 @@ html {
   }
 }
 
-/* Visible accessible keyboard focus ring */
+/* Accessible keyboard focus ring in Signal Red */
 :focus-visible {
-  outline: 2px solid #38BDF8;
+  outline: 2px solid #d92b21;
   outline-offset: 2px;
 }
 
-/* Custom scrollbar */
+/* Minimal monochrome scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #040711;
+  background: #f2f2f2;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E2E4A;
+  background: #b8b8b8;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #38BDF8;
+  background: #0a0a0a;
 }
 
-/* Range inputs */
+/* Range inputs (labs) */
 input[type="range"].studio-range {
   -webkit-appearance: none;
   appearance: none;
   height: 3px;
-  background: rgba(148, 184, 255, 0.22);
+  background: rgba(255, 255, 255, 0.22);
   border-radius: 999px;
   outline: none;
 }
@@ -188,8 +170,7 @@ input[type="range"].studio-range::-webkit-slider-thumb {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: #38BDF8;
-  border: 2px solid #040711;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+  background: #d92b21;
+  border: 2px solid #ffffff;
   cursor: pointer;
 }

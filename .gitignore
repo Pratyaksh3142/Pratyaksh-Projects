@@ -4,3 +4,5 @@ dist/
 *.log
 docs/Pratyaksh_Raj_Maker_Portfolio_Master.mp4
 __pycache__/
+
+.taste-skill/

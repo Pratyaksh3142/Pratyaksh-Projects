@@ -93,16 +93,16 @@ export const LipiDslLab: React.FC = () => {
   const ast = useMemo(() => parseLipi(source), [source]);
 
   return (
-    <div className="rounded-2xl border border-[#94B8FF]/16 bg-[#091224]/88 p-5 md:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#94B8FF]/12 pb-4">
+    <div className="rounded-2xl border border-[#0a0a0a]/14 bg-[#0f0f0f] p-5 text-[#ffffff] md:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/12 pb-4">
         <div>
-          <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#A5B4FC]">
-            Live Lab 03 · Invented Language Compiler (Sanskrit lipi = “script”)
+          <div className="font-mono-tech text-[11px] text-[#a3a3a3]">
+            Live Lab 03 · Invented language compiler (Sanskrit lipi = “script”)
           </div>
-          <h3 className="mt-1 text-xl font-bold text-[#F1F5F9]">
+          <h3 className="mt-1 text-xl font-medium text-[#ffffff]">
             .lipi DSL (LiPi-DSL) — Edit Live &amp; Inspect Parsed AST
           </h3>
-          <p className="mt-1 text-xs text-[#94A3B8]">
+          <p className="mt-1 text-xs text-[#a3a3a3]">
             One clean INI-style grammar shared across Dhara, CHAKRA, and OmniSim. Edit below to watch the live AST update.
           </p>
         </div>
@@ -114,10 +114,10 @@ export const LipiDslLab: React.FC = () => {
                 setDomain(k);
                 setSource(LIPI_SAMPLES[k].src);
               }}
-              className={`rounded-lg border px-2.5 py-1.5 font-mono-tech text-[10px] uppercase tracking-wider transition ${
+              className={`rounded-lg border px-2.5 py-1.5 font-mono-tech text-[10px] tracking-wider transition ${
                 domain === k
-                  ? 'border-[#38BDF8] bg-[#38BDF8]/16 text-[#7DD3FC]'
-                  : 'border-[#94B8FF]/16 text-[#94A3B8] hover:text-white'
+                  ? 'border-[#d92b21] bg-[#d92b21] text-[#ffffff]'
+                  : 'border-white/16 text-[#a3a3a3] hover:text-white'
               }`}
             >
               {LIPI_SAMPLES[k].label}
@@ -128,23 +128,23 @@ export const LipiDslLab: React.FC = () => {
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         <div>
-          <div className="mb-1.5 flex items-center justify-between font-mono-tech text-[10px] text-[#94A3B8]">
-            <span className="flex items-center gap-1.5"><Code2 className="h-3.5 w-3.5 text-[#7DD3FC]" /> INPUT.LIPI</span>
-            <span className="text-[#A5B4FC]">{LIPI_SAMPLES[domain].badge}</span>
+          <div className="mb-1.5 flex items-center justify-between font-mono-tech text-[10px] text-[#a3a3a3]">
+            <span className="flex items-center gap-1.5"><Code2 className="h-3.5 w-3.5 text-[#ff594f]" /> INPUT.LIPI</span>
+            <span className="text-[#e5e5e5]">{LIPI_SAMPLES[domain].badge}</span>
           </div>
           <textarea
             value={source}
             onChange={(e) => setSource(e.target.value)}
             rows={14}
             spellCheck={false}
-            className="w-full rounded-xl border border-[#94B8FF]/16 bg-[#060D1C] p-3.5 font-mono-tech text-[12px] leading-relaxed text-[#E2E8F0] outline-none focus:border-[#38BDF8]"
+            className="w-full rounded-xl border border-white/14 bg-[#090909] p-3.5 font-mono-tech text-[12px] leading-relaxed text-[#f2f2f2] outline-none focus:border-[#d92b21]"
           />
         </div>
         <div>
-          <div className="mb-1.5 font-mono-tech text-[10px] text-[#94A3B8]">
+          <div className="mb-1.5 font-mono-tech text-[10px] text-[#a3a3a3]">
             PARSED AST ({Object.keys(ast).length} SECTIONS)
           </div>
-          <pre className="h-[292px] overflow-auto rounded-xl border border-[#38BDF8]/25 bg-[#060D1C] p-3.5 font-mono-tech text-[11px] leading-relaxed text-[#BAE6FD]">
+          <pre className="h-[292px] overflow-auto rounded-xl border border-white/14 bg-[#090909] p-3.5 font-mono-tech text-[11px] leading-relaxed text-[#e5e5e5]">
             {JSON.stringify(ast, null, 2)}
           </pre>
         </div>
