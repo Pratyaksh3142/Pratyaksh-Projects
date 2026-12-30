@@ -137,14 +137,14 @@ export const DhunModemLab: React.FC = () => {
         if (c) {
           const g = c.getContext('2d');
           if (g) {
-            g.fillStyle = '#090C12';
+            g.fillStyle = '#060D1C';
             g.fillRect(0, 0, c.width, c.height);
             const barW = c.width / 80;
             for (let i = 0; i < 80; i++) {
               const idx = mode === 'audible' ? i + 10 : Math.min(bins.length - 1, 300 + i * 2);
               const val = bins[idx] / 255;
               const h = val * (c.height - 16);
-              g.fillStyle = i % 2 === 0 ? '#4DD4E8' : '#D8A85C';
+              g.fillStyle = i % 2 === 0 ? '#38BDF8' : '#818CF8';
               g.fillRect(i * barW + 1, c.height - h - 4, barW - 2, Math.max(2, h));
             }
           }
@@ -163,17 +163,17 @@ export const DhunModemLab: React.FC = () => {
   };
 
   return (
-    <div className="rounded-2xl border border-white/12 bg-[#0E1117] p-5 md:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-4">
+    <div className="rounded-2xl border border-[#94B8FF]/16 bg-[#091224]/88 p-5 md:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#94B8FF]/12 pb-4">
         <div>
-          <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#4DD4E8]">
+          <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#7DD3FC]">
             Live Lab 02 · Genuine Web Audio 16-MFSK Synthesizer
           </div>
-          <h3 className="mt-1 text-xl font-bold text-[#F4F1EA]">
+          <h3 className="mt-1 text-xl font-bold text-[#F1F5F9]">
             Dhun / SonicLink — Transmit Real Data Over Sound
           </h3>
-          <p className="mt-1 text-xs text-[#9AA0AD]">
-            Uses exact <span className="font-mono-tech text-[#D8A85C]">modem-config.js</span> Hann-windowed dual-tone frequencies &amp; CRC-16-CCITT (<span className="font-mono-tech">0x1021</span>).
+          <p className="mt-1 text-xs text-[#94A3B8]">
+            Uses exact <span className="font-mono-tech text-[#A5B4FC]">modem-config.js</span> Hann-windowed dual-tone frequencies &amp; CRC-16-CCITT (<span className="font-mono-tech">0x1021</span>).
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -181,8 +181,8 @@ export const DhunModemLab: React.FC = () => {
             onClick={() => setMode('audible')}
             className={`rounded-lg border px-2.5 py-1.5 font-mono-tech text-[10px] uppercase tracking-wider transition ${
               mode === 'audible'
-                ? 'border-[#D8A85C] bg-[#D8A85C]/15 text-[#D8A85C]'
-                : 'border-white/12 text-[#9AA0AD] hover:text-white'
+                ? 'border-[#38BDF8] bg-[#38BDF8]/16 text-[#7DD3FC]'
+                : 'border-[#94B8FF]/16 text-[#94A3B8] hover:text-white'
             }`}
           >
             Audible
@@ -191,8 +191,8 @@ export const DhunModemLab: React.FC = () => {
             onClick={() => setMode('ultrasonic')}
             className={`rounded-lg border px-2.5 py-1.5 font-mono-tech text-[10px] uppercase tracking-wider transition ${
               mode === 'ultrasonic'
-                ? 'border-[#4DD4E8] bg-[#4DD4E8]/15 text-[#4DD4E8]'
-                : 'border-white/12 text-[#9AA0AD] hover:text-white'
+                ? 'border-[#818CF8] bg-[#818CF8]/18 text-[#C7D2FE]'
+                : 'border-[#94B8FF]/16 text-[#94A3B8] hover:text-white'
             }`}
           >
             Ultrasonic
@@ -206,12 +206,12 @@ export const DhunModemLab: React.FC = () => {
           onChange={(e) => setText(e.target.value)}
           maxLength={48}
           placeholder="Type UTF-8 message to encode..."
-          className="flex-1 rounded-lg border border-white/15 bg-[#090C12] px-3.5 py-2.5 font-mono-tech text-sm text-[#F4F1EA] outline-none focus:border-[#D8A85C]"
+          className="flex-1 rounded-lg border border-[#94B8FF]/18 bg-[#060D1C] px-3.5 py-2.5 font-mono-tech text-sm text-[#F1F5F9] outline-none focus:border-[#38BDF8]"
         />
         <button
           onClick={transmit}
           disabled={playing || !text.trim()}
-          className="flex items-center justify-center gap-2 rounded-lg bg-[#D8A85C] px-5 py-2.5 font-mono-tech text-xs font-bold uppercase tracking-wider text-[#07080B] transition hover:bg-[#e7bd79] disabled:opacity-50"
+          className="flex items-center justify-center gap-2 rounded-lg bg-[#38BDF8] px-5 py-2.5 font-mono-tech text-xs font-bold uppercase tracking-wider text-[#040711] transition hover:bg-[#7DD3FC] disabled:opacity-50"
         >
           {playing ? <Radio className="h-4 w-4 animate-pulse" /> : <Volume2 className="h-4 w-4" />}
           {playing ? 'Transmitting...' : 'Play Acoustic Frame'}
@@ -222,20 +222,20 @@ export const DhunModemLab: React.FC = () => {
         ref={canvasRef}
         width={900}
         height={110}
-        className="mt-4 h-[100px] w-full rounded-xl border border-white/10 bg-[#090C12]"
+        className="mt-4 h-[100px] w-full rounded-xl border border-[#94B8FF]/14 bg-[#060D1C]"
       />
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[11px]">
-        <span className="text-[#9AA0AD]">
-          Frame: <strong className="text-[#F4F1EA]">{packet.frame.length} B</strong> · Magic{' '}
-          <strong className="text-[#38C985]">0x53</strong> · Len <strong className="text-[#F4F1EA]">{packet.payloadLen}</strong> · Duration{' '}
-          <strong className="text-[#4DD4E8]">{(packet.durMs / 1000).toFixed(2)}s</strong>
+        <span className="text-[#94A3B8]">
+          Frame: <strong className="text-[#F1F5F9]">{packet.frame.length} B</strong> · Magic{' '}
+          <strong className="text-[#5EEAD4]">0x53</strong> · Len <strong className="text-[#F1F5F9]">{packet.payloadLen}</strong> · Duration{' '}
+          <strong className="text-[#7DD3FC]">{(packet.durMs / 1000).toFixed(2)}s</strong>
         </span>
-        <span className="rounded border border-[#D8A85C]/40 bg-[#D8A85C]/10 px-2.5 py-0.5 text-[#D8A85C]">
+        <span className="rounded border border-[#818CF8]/40 bg-[#818CF8]/12 px-2.5 py-0.5 text-[#C7D2FE]">
           CRC-16: 0x{packet.crc.toString(16).toUpperCase().padStart(4, '0')}
         </span>
       </div>
-      <div className="mt-2 overflow-x-auto rounded-lg border border-white/8 bg-[#090C12] px-3 py-2 font-mono-tech text-[10px] text-[#9AA0AD]">
+      <div className="mt-2 overflow-x-auto rounded-lg border border-[#94B8FF]/12 bg-[#060D1C] px-3 py-2 font-mono-tech text-[10px] text-[#94A3B8]">
         HEX: {Array.from(packet.frame).map((b) => b.toString(16).toUpperCase().padStart(2, '0')).join(' ')}
       </div>
     </div>

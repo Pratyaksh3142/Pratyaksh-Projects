@@ -22,7 +22,7 @@ export const DepthCard3D: React.FC<DepthCard3DProps> = ({
   className = '',
   maxTilt = 5.5,
   glareOpacity = 0.16,
-  glareColor = 'rgba(216, 168, 92, 0.55)',
+  glareColor = 'rgba(56, 189, 248, 0.42)',
   as = 'div',
   onClick,
 }) => {

@@ -145,11 +145,11 @@ export const PratyakshOdeLab: React.FC = () => {
         if (ctx) {
           const w = c.width;
           const ht = c.height;
-          ctx.fillStyle = '#090C12';
+          ctx.fillStyle = '#060D1C';
           ctx.fillRect(0, 0, w, ht);
 
           // Grid lines
-          ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+          ctx.strokeStyle = 'rgba(148,184,255,0.08)';
           ctx.lineWidth = 1;
           for (let gx = 0; gx < w; gx += 64) {
             ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, ht); ctx.stroke();
@@ -158,14 +158,14 @@ export const PratyakshOdeLab: React.FC = () => {
             ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
           }
           // Zero axis
-          ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+          ctx.strokeStyle = 'rgba(148,184,255,0.22)';
           ctx.beginPath(); ctx.moveTo(0, ht / 2); ctx.lineTo(w, ht / 2); ctx.stroke();
 
           const mapY = (v: number) => ht / 2 - Math.max(-3.6, Math.min(3.6, v)) * (ht / 8.2);
           const dx = w / 220;
 
-          // RK4 Trace (red/coral)
-          ctx.strokeStyle = '#ef6461';
+          // RK4 Trace (coral danger semantic)
+          ctx.strokeStyle = '#F87171';
           ctx.lineWidth = 2.2;
           ctx.setLineDash([6, 4]);
           ctx.beginPath();
@@ -180,8 +180,8 @@ export const PratyakshOdeLab: React.FC = () => {
           ctx.stroke();
           ctx.setLineDash([]);
 
-          // Pratyaksh-II Trace (emerald/green)
-          ctx.strokeStyle = '#38C985';
+          // Pratyaksh-II Trace (optical teal-sky)
+          ctx.strokeStyle = '#2DD4BF';
           ctx.lineWidth = 2.8;
           ctx.beginPath();
           s.prkHist.forEach((v, idx) => {
@@ -213,35 +213,35 @@ export const PratyakshOdeLab: React.FC = () => {
   }, [mu, h, running]);
 
   return (
-    <div className="rounded-2xl border border-white/12 bg-[#0E1117] p-5 md:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-4">
+    <div className="rounded-2xl border border-[#94B8FF]/16 bg-[#091224]/88 p-5 md:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#94B8FF]/12 pb-4">
         <div>
-          <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#38C985]">
+          <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#5EEAD4]">
             Live Lab 01 · Real-Time In-Browser Integration
           </div>
-          <h3 className="mt-1 text-xl font-bold text-[#F4F1EA]">
+          <h3 className="mt-1 text-xl font-bold text-[#F1F5F9]">
             Pratyaksh-II vs Classical RK4 — Stiff Van der Pol Arena
           </h3>
-          <p className="mt-1 text-xs text-[#9AA0AD]">
-            Actual equations executed every frame: <span className="font-mono-tech text-[#D8A85C]">den = 6 + (0.1 · ‖C‖ / (‖y‖ + ‖k₁‖ + ε))²</span>
+          <p className="mt-1 text-xs text-[#94A3B8]">
+            Actual equations executed every frame: <span className="font-mono-tech text-[#7DD3FC]">den = 6 + (0.1 · ‖C‖ / (‖y‖ + ‖k₁‖ + ε))²</span>
           </p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={shock}
-            className="flex items-center gap-1.5 rounded-lg border border-[#D8A85C]/60 bg-[#D8A85C]/15 px-3 py-1.5 font-mono-tech text-[11px] font-semibold text-[#D8A85C] transition hover:bg-[#D8A85C]/25"
+            className="flex items-center gap-1.5 rounded-lg border border-[#38BDF8]/50 bg-[#38BDF8]/15 px-3 py-1.5 font-mono-tech text-[11px] font-semibold text-[#7DD3FC] transition hover:bg-[#38BDF8]/25"
           >
             <Zap className="h-3.5 w-3.5" /> Impulse Shock
           </button>
           <button
             onClick={() => setRunning((r) => !r)}
-            className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono-tech text-[11px] text-[#F4F1EA] hover:bg-white/10"
+            className="flex items-center gap-1.5 rounded-lg border border-[#94B8FF]/18 bg-white/5 px-3 py-1.5 font-mono-tech text-[11px] text-[#F1F5F9] hover:bg-white/10"
           >
             {running ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
           </button>
           <button
             onClick={reset}
-            className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono-tech text-[11px] text-[#F4F1EA] hover:bg-white/10"
+            className="flex items-center gap-1.5 rounded-lg border border-[#94B8FF]/18 bg-white/5 px-3 py-1.5 font-mono-tech text-[11px] text-[#F1F5F9] hover:bg-white/10"
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
@@ -252,36 +252,36 @@ export const PratyakshOdeLab: React.FC = () => {
         ref={canvasRef}
         width={900}
         height={240}
-        className="mt-4 h-[210px] w-full rounded-xl border border-white/10 bg-[#090C12]"
+        className="mt-4 h-[210px] w-full rounded-xl border border-[#94B8FF]/14 bg-[#060D1C]"
       />
 
       {/* Legend & Telemetry */}
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-lg border border-white/8 bg-[#090C12] p-3">
-          <div className="flex items-center gap-1.5 font-mono-tech text-[10px] text-[#9AA0AD]">
-            <span className="h-2 w-2 rounded-full bg-[#38C985]" /> PRATYAKSH-II x(t)
+        <div className="rounded-lg border border-[#94B8FF]/12 bg-[#060D1C] p-3">
+          <div className="flex items-center gap-1.5 font-mono-tech text-[10px] text-[#94A3B8]">
+            <span className="h-2 w-2 rounded-full bg-[#2DD4BF]" /> PRATYAKSH-II x(t)
           </div>
-          <div className="mt-1 font-mono-tech text-base font-bold text-[#38C985]">
+          <div className="mt-1 font-mono-tech text-base font-bold text-[#5EEAD4]">
             {stats.pratyakshVal.toFixed(3)}
           </div>
         </div>
-        <div className="rounded-lg border border-white/8 bg-[#090C12] p-3">
-          <div className="flex items-center gap-1.5 font-mono-tech text-[10px] text-[#9AA0AD]">
-            <span className="h-2 w-2 rounded-full bg-[#ef6461]" /> CLASSICAL RK4
+        <div className="rounded-lg border border-[#94B8FF]/12 bg-[#060D1C] p-3">
+          <div className="flex items-center gap-1.5 font-mono-tech text-[10px] text-[#94A3B8]">
+            <span className="h-2 w-2 rounded-full bg-[#F87171]" /> CLASSICAL RK4
           </div>
-          <div className={`mt-1 font-mono-tech text-sm font-bold ${stats.rk4StepBlowup !== null ? 'text-[#ef6461]' : 'text-[#F4F1EA]'}`}>
+          <div className={`mt-1 font-mono-tech text-sm font-bold ${stats.rk4StepBlowup !== null ? 'text-[#F87171]' : 'text-[#F1F5F9]'}`}>
             {stats.rk4State}
           </div>
         </div>
-        <div className="rounded-lg border border-white/8 bg-[#090C12] p-3">
-          <div className="font-mono-tech text-[10px] text-[#9AA0AD]">DENOMINATOR (6 + D)</div>
-          <div className="mt-1 font-mono-tech text-base font-bold text-[#D8A85C]">
+        <div className="rounded-lg border border-[#94B8FF]/12 bg-[#060D1C] p-3">
+          <div className="font-mono-tech text-[10px] text-[#94A3B8]">DENOMINATOR (6 + D)</div>
+          <div className="mt-1 font-mono-tech text-base font-bold text-[#7DD3FC]">
             {stats.pratyakshDen.toFixed(4)}
           </div>
         </div>
-        <div className="rounded-lg border border-white/8 bg-[#090C12] p-3">
-          <div className="font-mono-tech text-[10px] text-[#9AA0AD]">INTEGRATED STEPS</div>
-          <div className="mt-1 font-mono-tech text-base font-bold text-[#F4F1EA]">
+        <div className="rounded-lg border border-[#94B8FF]/12 bg-[#060D1C] p-3">
+          <div className="font-mono-tech text-[10px] text-[#94A3B8]">INTEGRATED STEPS</div>
+          <div className="mt-1 font-mono-tech text-base font-bold text-[#F1F5F9]">
             {stats.step}
           </div>
         </div>
@@ -291,8 +291,8 @@ export const PratyakshOdeLab: React.FC = () => {
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <label className="block">
           <div className="mb-1.5 flex justify-between font-mono-tech text-[11px]">
-            <span className="text-[#9AA0AD]">STIFFNESS μ</span>
-            <span className="text-[#D8A85C]">{mu}</span>
+            <span className="text-[#94A3B8]">STIFFNESS μ</span>
+            <span className="text-[#7DD3FC]">{mu}</span>
           </div>
           <input
             type="range"
@@ -306,8 +306,8 @@ export const PratyakshOdeLab: React.FC = () => {
         </label>
         <label className="block">
           <div className="mb-1.5 flex justify-between font-mono-tech text-[11px]">
-            <span className="text-[#9AA0AD]">TIMESTEP h</span>
-            <span className="text-[#4DD4E8]">{h.toFixed(3)} s</span>
+            <span className="text-[#94A3B8]">TIMESTEP h</span>
+            <span className="text-[#A5B4FC]">{h.toFixed(3)} s</span>
           </div>
           <input
             type="range"

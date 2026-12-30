@@ -3,10 +3,8 @@ import * as THREE from 'three';
 
 /**
  * Full-viewport fixed living 3D optical field (1 single lightweight WebGL context).
- * Renders depth-layered photonic particles, precision orbital calibration rings,
- * drifting geometric optical prisms, and faint constellation filaments whose
- * camera parallax responds smoothly to BOTH scroll depth and pointer motion.
- * Automatically pauses when tab is hidden or prefers-reduced-motion is enabled.
+ * Unified sapphire / ice-blue / indigo palette synced seamlessly with the dark
+ * midnight-cobalt site surfaces so depth stays luminous and cohesive top-to-bottom.
  */
 export const AmbientField3D: React.FC = () => {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -27,14 +25,14 @@ export const AmbientField3D: React.FC = () => {
       return;
     }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.4);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.45);
     renderer.setPixelRatio(dpr);
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0x000000, 0);
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x050608, 0.032);
+    scene.fog = new THREE.FogExp2(0x040711, 0.024);
 
     const camera = new THREE.PerspectiveCamera(
       48,
@@ -47,7 +45,7 @@ export const AmbientField3D: React.FC = () => {
     const root = new THREE.Group();
     scene.add(root);
 
-    // ─── Helper: soft radial dot sprite (zero external textures!) ───
+    // Soft radial dot sprite (zero external assets)
     const dotCanvas = document.createElement('canvas');
     dotCanvas.width = 64;
     dotCanvas.height = 64;
@@ -55,15 +53,15 @@ export const AmbientField3D: React.FC = () => {
     if (dctx) {
       const grad = dctx.createRadialGradient(32, 32, 2, 32, 32, 30);
       grad.addColorStop(0, 'rgba(255,255,255,1)');
-      grad.addColorStop(0.28, 'rgba(255,255,255,0.68)');
-      grad.addColorStop(0.65, 'rgba(255,255,255,0.12)');
-      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      grad.addColorStop(0.28, 'rgba(224,242,254,0.82)');
+      grad.addColorStop(0.65, 'rgba(56,189,248,0.18)');
+      grad.addColorStop(1, 'rgba(56,189,248,0)');
       dctx.fillStyle = grad;
       dctx.fillRect(0, 0, 64, 64);
     }
     const dotTex = new THREE.CanvasTexture(dotCanvas);
 
-    // ─── Layer 1: Multi-strata Photonic Particle Field ───
+    // Layer 1: Luminous photonic particle strata
     const makeStars = (
       count: number,
       spreadX: number,
@@ -93,86 +91,84 @@ export const AmbientField3D: React.FC = () => {
       return new THREE.Points(geo, mat);
     };
 
-    const brassStars = makeStars(180, 42, 34, 24, 0xd8a85c, 0.42, 0.72);
-    const cyanStars = makeStars(150, 46, 36, 28, 0x56cee0, 0.34, 0.58);
-    const dustStars = makeStars(260, 56, 44, 34, 0xf0ece3, 0.22, 0.34);
-    root.add(brassStars, cyanStars, dustStars);
+    const skyStars = makeStars(210, 42, 34, 24, 0x38bdf8, 0.46, 0.85);
+    const indigoStars = makeStars(170, 46, 36, 28, 0x818cf8, 0.42, 0.72);
+    const starlight = makeStars(260, 56, 44, 34, 0xe2e8f0, 0.24, 0.48);
+    root.add(skyStars, indigoStars, starlight);
 
-    // ─── Layer 2: Precision Optical Astrolabe Rings (Off-axis 3D depth) ───
+    // Layer 2: Luminous Sapphire & Indigo Optical Orbital Rings
     const ringsGroup = new THREE.Group();
-    const ringMatBrass = new THREE.MeshBasicMaterial({
-      color: 0xd8a85c,
+    const ringMatSky = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
       transparent: true,
-      opacity: 0.14,
-      wireframe: false,
+      opacity: 0.22,
     });
-    const ringMatCyan = new THREE.MeshBasicMaterial({
-      color: 0x56cee0,
+    const ringMatIndigo = new THREE.MeshBasicMaterial({
+      color: 0x818cf8,
       transparent: true,
-      opacity: 0.11,
-      wireframe: false,
+      opacity: 0.19,
     });
 
-    const ringA = new THREE.Mesh(new THREE.TorusGeometry(9.2, 0.022, 12, 128), ringMatBrass);
+    const ringA = new THREE.Mesh(new THREE.TorusGeometry(9.2, 0.028, 12, 128), ringMatSky);
     ringA.position.set(5.4, 1.2, -7.5);
     ringA.rotation.set(1.05, 0.38, 0.2);
 
-    const ringB = new THREE.Mesh(new THREE.TorusGeometry(7.4, 0.018, 12, 128), ringMatCyan);
+    const ringB = new THREE.Mesh(new THREE.TorusGeometry(7.4, 0.024, 12, 128), ringMatIndigo);
     ringB.position.set(-6.8, -1.8, -9.2);
     ringB.rotation.set(0.82, -0.55, 0.35);
 
-    const ringC = new THREE.Mesh(new THREE.TorusGeometry(12.6, 0.016, 12, 144), ringMatBrass);
+    const ringC = new THREE.Mesh(new THREE.TorusGeometry(12.6, 0.022, 12, 144), ringMatSky);
     ringC.position.set(0, -0.5, -13.5);
     ringC.rotation.set(1.25, 0.12, -0.18);
 
     ringsGroup.add(ringA, ringB, ringC);
     root.add(ringsGroup);
 
-    // ─── Layer 3: Floating Wireframe Optical Prisms / Lattice Polyhedra ───
-    const wireBrass = new THREE.LineBasicMaterial({
-      color: 0xd8a85c,
+    // Layer 3: Precision Wireframe Optical Prisms (restrained & coherent)
+    const wireSky = new THREE.LineBasicMaterial({
+      color: 0x7dd3fc,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.22,
     });
-    const wireCyan = new THREE.LineBasicMaterial({
-      color: 0x56cee0,
+    const wireIndigo = new THREE.LineBasicMaterial({
+      color: 0xa5b4fc,
       transparent: true,
-      opacity: 0.12,
+      opacity: 0.2,
     });
 
     const prism1 = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.OctahedronGeometry(2.1, 0)),
-      wireBrass
+      wireSky
     );
     prism1.position.set(-8.6, 3.8, -4.8);
 
     const prism2 = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.5, 0)),
-      wireCyan
+      wireIndigo
     );
     prism2.position.set(9.2, -3.5, -6.2);
 
     const prism3 = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.DodecahedronGeometry(1.75, 0)),
-      wireBrass
+      wireSky
     );
     prism3.position.set(7.8, 5.4, -10.5);
 
     const prism4 = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.OctahedronGeometry(1.5, 1)),
-      wireCyan
+      wireIndigo
     );
     prism4.position.set(-9.4, -4.6, -8.5);
 
     root.add(prism1, prism2, prism3, prism4);
 
-    // ─── Layer 4: Subtle Optical Ray Filaments ───
+    // Layer 4: Subtle Sapphire Optical Waveguide Rays
     const rayPts: number[] = [];
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 28; i++) {
       const z = -14 + Math.random() * 14;
       const x1 = (Math.random() - 0.5) * 32;
       const y1 = (Math.random() - 0.5) * 20;
-      const len = 3 + Math.random() * 5;
+      const len = 3 + Math.random() * 5.5;
       const angle = (Math.random() - 0.5) * 0.45;
       rayPts.push(
         x1, y1, z,
@@ -182,15 +178,15 @@ export const AmbientField3D: React.FC = () => {
     const rayGeo = new THREE.BufferGeometry();
     rayGeo.setAttribute('position', new THREE.Float32BufferAttribute(rayPts, 3));
     const rayMat = new THREE.LineBasicMaterial({
-      color: 0x56cee0,
+      color: 0x38bdf8,
       transparent: true,
-      opacity: 0.085,
+      opacity: 0.14,
       blending: THREE.AdditiveBlending,
     });
     const rays = new THREE.LineSegments(rayGeo, rayMat);
     root.add(rays);
 
-    // ─── Pointer & Scroll State (zero React re-renders!) ───
+    // Pointer & scroll state (zero React re-renders)
     let targetMouseX = 0;
     let targetMouseY = 0;
     let curMouseX = 0;
@@ -219,6 +215,7 @@ export const AmbientField3D: React.FC = () => {
 
     let raf = 0;
     let hidden = document.hidden;
+    const clock = new THREE.Clock();
     const onVis = () => {
       hidden = document.hidden;
       if (!hidden) {
@@ -228,35 +225,30 @@ export const AmbientField3D: React.FC = () => {
     };
     document.addEventListener('visibilitychange', onVis);
 
-    const clock = new THREE.Clock();
     const render = () => {
       if (hidden) return;
       const t = clock.getElapsedTime();
 
-      curMouseX += (targetMouseX - curMouseX) * 0.04;
-      curMouseY += (targetMouseY - curMouseY) * 0.04;
+      curMouseX += (targetMouseX - curMouseX) * 0.045;
+      curMouseY += (targetMouseY - curMouseY) * 0.045;
       curScroll += (targetScroll - curScroll) * 0.06;
 
-      // Global camera tilt & depth drift
-      camera.position.x = curMouseX * 1.45;
+      camera.position.x = curMouseX * 1.5;
       camera.position.y = -curMouseY * 0.95 - curScroll * 2.2;
-      camera.position.z = 16 - Math.sin(curScroll * Math.PI) * 1.9;
+      camera.position.z = 16 - Math.sin(curScroll * Math.PI) * 2.0;
       camera.lookAt(0, -curScroll * 1.1, -6);
 
-      // Slow living drift on strata
-      brassStars.rotation.y = t * 0.018 + curScroll * 0.55;
-      brassStars.rotation.x = curMouseY * 0.06;
-      cyanStars.rotation.y = -t * 0.015 - curScroll * 0.42;
-      dustStars.rotation.z = t * 0.008;
+      skyStars.rotation.y = t * 0.018 + curScroll * 0.55;
+      skyStars.rotation.x = curMouseY * 0.06;
+      indigoStars.rotation.y = -t * 0.015 - curScroll * 0.42;
+      starlight.rotation.z = t * 0.008;
 
-      // Orbital astrolabe rings react strongly to scroll depth
       ringA.rotation.z = t * 0.07 + curScroll * 2.4;
       ringA.rotation.x = 1.05 + curMouseY * 0.14;
       ringB.rotation.z = -t * 0.055 - curScroll * 2.1;
       ringB.rotation.y = -0.55 + curMouseX * 0.16;
       ringC.rotation.z = t * 0.03 + curScroll * 1.25;
 
-      // Floating optical polyhedra bob & rotate
       prism1.rotation.x = t * 0.22 + curScroll * 3.0;
       prism1.rotation.y = t * 0.18;
       prism1.position.y = 3.8 + Math.sin(t * 0.6) * 0.55 + curScroll * 3.2;

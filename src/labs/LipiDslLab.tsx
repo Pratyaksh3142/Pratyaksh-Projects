@@ -93,16 +93,16 @@ export const LipiDslLab: React.FC = () => {
   const ast = useMemo(() => parseLipi(source), [source]);
 
   return (
-    <div className="rounded-2xl border border-white/12 bg-[#0E1117] p-5 md:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-4">
+    <div className="rounded-2xl border border-[#94B8FF]/16 bg-[#091224]/88 p-5 md:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#94B8FF]/12 pb-4">
         <div>
-          <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#D8A85C]">
+          <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#A5B4FC]">
             Live Lab 03 · Invented Language Compiler (Sanskrit lipi = “script”)
           </div>
-          <h3 className="mt-1 text-xl font-bold text-[#F4F1EA]">
+          <h3 className="mt-1 text-xl font-bold text-[#F1F5F9]">
             .lipi DSL (LiPi-DSL) — Edit Live &amp; Inspect Parsed AST
           </h3>
-          <p className="mt-1 text-xs text-[#9AA0AD]">
+          <p className="mt-1 text-xs text-[#94A3B8]">
             One clean INI-style grammar shared across Dhara, CHAKRA, and OmniSim. Edit below to watch the live AST update.
           </p>
         </div>
@@ -116,8 +116,8 @@ export const LipiDslLab: React.FC = () => {
               }}
               className={`rounded-lg border px-2.5 py-1.5 font-mono-tech text-[10px] uppercase tracking-wider transition ${
                 domain === k
-                  ? 'border-[#D8A85C] bg-[#D8A85C]/15 text-[#D8A85C]'
-                  : 'border-white/12 text-[#9AA0AD] hover:text-white'
+                  ? 'border-[#38BDF8] bg-[#38BDF8]/16 text-[#7DD3FC]'
+                  : 'border-[#94B8FF]/16 text-[#94A3B8] hover:text-white'
               }`}
             >
               {LIPI_SAMPLES[k].label}
@@ -128,23 +128,23 @@ export const LipiDslLab: React.FC = () => {
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         <div>
-          <div className="mb-1.5 flex items-center justify-between font-mono-tech text-[10px] text-[#9AA0AD]">
-            <span className="flex items-center gap-1.5"><Code2 className="h-3.5 w-3.5 text-[#D8A85C]" /> INPUT.LIPI</span>
-            <span className="text-[#4DD4E8]">{LIPI_SAMPLES[domain].badge}</span>
+          <div className="mb-1.5 flex items-center justify-between font-mono-tech text-[10px] text-[#94A3B8]">
+            <span className="flex items-center gap-1.5"><Code2 className="h-3.5 w-3.5 text-[#7DD3FC]" /> INPUT.LIPI</span>
+            <span className="text-[#A5B4FC]">{LIPI_SAMPLES[domain].badge}</span>
           </div>
           <textarea
             value={source}
             onChange={(e) => setSource(e.target.value)}
             rows={14}
             spellCheck={false}
-            className="w-full rounded-xl border border-white/12 bg-[#090C12] p-3.5 font-mono-tech text-[12px] leading-relaxed text-[#DCE2EE] outline-none focus:border-[#D8A85C]"
+            className="w-full rounded-xl border border-[#94B8FF]/16 bg-[#060D1C] p-3.5 font-mono-tech text-[12px] leading-relaxed text-[#E2E8F0] outline-none focus:border-[#38BDF8]"
           />
         </div>
         <div>
-          <div className="mb-1.5 font-mono-tech text-[10px] text-[#9AA0AD]">
+          <div className="mb-1.5 font-mono-tech text-[10px] text-[#94A3B8]">
             PARSED AST ({Object.keys(ast).length} SECTIONS)
           </div>
-          <pre className="h-[292px] overflow-auto rounded-xl border border-[#4DD4E8]/25 bg-[#090C12] p-3.5 font-mono-tech text-[11px] leading-relaxed text-[#9CE7F2]">
+          <pre className="h-[292px] overflow-auto rounded-xl border border-[#38BDF8]/25 bg-[#060D1C] p-3.5 font-mono-tech text-[11px] leading-relaxed text-[#BAE6FD]">
             {JSON.stringify(ast, null, 2)}
           </pre>
         </div>
