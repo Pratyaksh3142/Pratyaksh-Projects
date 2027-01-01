@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 const NAV_SECTIONS = [
   { id: 'top', label: 'Intro' },
-  { id: 'top-three', label: 'Top 3' },
+  { id: 'top-three', label: 'Main 7' },
   { id: 'evidence', label: 'Proof' },
   { id: 'art-films', label: 'Films' },
   { id: 'private-ip', label: 'IP' },

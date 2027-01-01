@@ -57,8 +57,10 @@ export function App() {
   const pradyutSoc = PROJECTS.find((p) => p.id === 'pradyut-soc')!;
   const dhara = PROJECTS.find((p) => p.id === 'dhara-lipi')!;
   const pratyaksh = PROJECTS.find((p) => p.id === 'pratyaksh-framework')!;
+  const buddha = PROJECTS.find((p) => p.id === 'project-buddha')!;
   const chakra = PROJECTS.find((p) => p.id === 'chakra')!;
   const dhun = PROJECTS.find((p) => p.id === 'dhun-modem')!;
+  const paarth = PROJECTS.find((p) => p.id === 'paarth-awakens')!;
 
   const jumpToVideo = (time: number) => {
     scrollTo('#reel', -72);
@@ -100,7 +102,7 @@ export function App() {
 
             <div className="hidden items-center gap-5 font-mono-tech text-[11.5px] text-white/60 md:flex">
               {[
-                ['#top-three', 'Top 3'],
+                ['#top-three', 'Main 7'],
                 ['#art-films', 'Art Films'],
                 ['#private-ip', 'Private IP'],
                 ['#archive', 'Archive'],
@@ -147,23 +149,27 @@ export function App() {
           </div>
         </div>
 
-        {/* 2. TOP THREE PROJECTS: PRADYUT · DHARA · THE PRATYAKSH FRAMEWORK */}
+        {/* 2. MAIN SEVEN PROJECTS: PRADYUT · DHARAA · PRATYAKSH · BUDDHA · DHUN · CHAKRA · PAARTH */}
         <section id="top-three" className="void-bg relative">
-          {/* Compact Top-3 Section Intro */}
+          {/* Compact Main-7 Section Intro */}
           <div className="mx-auto max-w-[1400px] px-5 pt-24 pb-8 md:px-12 md:pt-28">
             <div className="section-reveal flex flex-wrap items-end justify-between gap-6 border-b border-white/[0.08] pb-8">
               <div>
                 <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#91c4ff]">
-                  Selected flagships · 01 – 03
+                  Selected flagships · 01 – 07
                 </p>
                 <h2 className="mt-3 text-4xl font-normal tracking-[-0.035em] text-[#f5f4f0] md:text-5xl">
-                  Top three <span className="font-serif-accent text-ice-soft">projects.</span>
+                  Main seven <span className="font-serif-accent text-ice-soft">projects.</span>
                 </h2>
               </div>
-              <div className="flex flex-wrap gap-2 font-mono-tech text-[11px]">
-                <span className="rounded-full border border-white/[0.12] bg-[#090a0e] px-3 py-1 text-white/70">01 Pradyut</span>
-                <span className="rounded-full border border-[#e8b996]/35 bg-[#e8b996]/[0.06] px-3 py-1 text-[#e8b996]">02 Dhara (Private IP)</span>
-                <span className="rounded-full border border-white/[0.12] bg-[#090a0e] px-3 py-1 text-white/70">03 Pratyaksh Framework</span>
+              <div className="flex flex-wrap gap-2 font-mono-tech text-[10.5px]">
+                <span className="rounded-full border border-white/[0.12] bg-[#090a0e] px-3 py-1 text-white/75">01 Pradyut</span>
+                <span className="rounded-full border border-[#e8b996]/35 bg-[#e8b996]/[0.06] px-3 py-1 text-[#e8b996]">02 Dharaa (IP)</span>
+                <span className="rounded-full border border-white/[0.12] bg-[#090a0e] px-3 py-1 text-white/75">03 Pratyaksh</span>
+                <span className="rounded-full border border-white/[0.12] bg-[#090a0e] px-3 py-1 text-white/75">04 Buddha</span>
+                <span className="rounded-full border border-white/[0.12] bg-[#090a0e] px-3 py-1 text-white/75">05 Dhun</span>
+                <span className="rounded-full border border-white/[0.12] bg-[#090a0e] px-3 py-1 text-white/75">06 CHAKRA</span>
+                <span className="rounded-full border border-white/[0.12] bg-[#090a0e] px-3 py-1 text-white/75">07 PAARTH</span>
               </div>
             </div>
           </div>
@@ -181,7 +187,7 @@ export function App() {
                 <div className="lg:col-span-5">
                   <div className="reveal-item flex flex-wrap items-center gap-2.5">
                     <span className="font-mono-tech text-[11px] font-medium tabular-nums text-[#91c4ff]">
-                      Top 01 / 03
+                      Top 01 / 07
                     </span>
                     <TierBadge tier={pradyutHw.tier} />
                     <TierBadge tier={pradyutSoc.tier} />
@@ -290,7 +296,7 @@ export function App() {
                 <div className="lg:col-span-5">
                   <div className="reveal-item flex flex-wrap items-center gap-2.5">
                     <span className="font-mono-tech text-[11px] font-medium tabular-nums text-[#91c4ff]">
-                      Top 02 / 03
+                      Top 02 / 07
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e8b996]/40 bg-[#e8b996]/[0.08] px-2.5 py-0.5 font-mono-tech text-[10px] font-medium text-[#e8b996]">
                       <Lock className="h-2.5 w-2.5" /> PRIVATE IP
@@ -387,7 +393,7 @@ export function App() {
                 <div className="lg:col-span-5">
                   <div className="reveal-item flex flex-wrap items-center gap-2.5">
                     <span className="font-mono-tech text-[11px] font-medium tabular-nums text-[#91c4ff]">
-                      Top 03 / 03
+                      Top 03 / 07
                     </span>
                     <TierBadge tier={pratyaksh.tier} />
                     <span className="font-mono-tech text-[10px] text-white/45">{pratyaksh.date}</span>
@@ -493,6 +499,247 @@ export function App() {
               </div>
             </div>
           </article>
+          {/* ─── 04 – 07: BUDDHA · DHUN · CHAKRA · PAARTH ─── */}
+          <div id="main-core-four" className="void-deep relative border-t border-white/[0.08] py-20 md:py-24">
+            <div className="mx-auto max-w-[1400px] px-5 md:px-12">
+              <div className="section-reveal mb-10 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#91c4ff]">
+                    Core systems · 04 – 07
+                  </p>
+                  <h3 className="mt-2 text-3xl font-normal tracking-[-0.03em] text-[#f5f4f0] md:text-4xl">
+                    Buddha, Dhun, CHAKRA &amp; <span className="font-serif-accent text-ice-soft">PAARTH.</span>
+                  </h3>
+                </div>
+                <span className="font-mono-tech text-[10.5px] text-white/45">
+                  Completing the 7 main portfolio projects
+                </span>
+              </div>
+
+              <div className="grid gap-7 lg:grid-cols-2">
+                {/* 04: PROJECT BUDDHA */}
+                <article className="flex flex-col rounded-2xl border border-white/[0.1] bg-[#090a0e] p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[#91c4ff]">
+                      Main 04 / 07 · AI Discovery
+                    </span>
+                    <TierBadge tier={buddha.tier} />
+                  </div>
+                  <h3 className="mt-3 text-2xl font-normal tracking-tight text-[#f5f4f0]">
+                    {buddha.name}
+                  </h3>
+                  <p className="mt-1 text-sm font-light text-[#a1a1a1]">{buddha.tagline}</p>
+                  <div className="mt-4 rounded-xl bg-[#f5f4f0] p-2.5">
+                    <img
+                      src="./assets/buddha_arenas.png"
+                      alt="Project Buddha scientific discovery arenas"
+                      loading="lazy"
+                      className="h-52 w-full object-contain"
+                    />
+                  </div>
+                  <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-white/[0.08] pt-4 font-mono-tech">
+                    <div>
+                      <dt className="text-[9.5px] text-white/45">Lie Algebras</dt>
+                      <dd className="mt-0.5 text-sm font-medium text-[#f5f4f0]">137</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[9.5px] text-white/45">Compression</dt>
+                      <dd className="mt-0.5 text-sm font-medium text-[#91c4ff]">8.56×</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[9.5px] text-white/45">Nozzle Defect</dt>
+                      <dd className="mt-0.5 text-sm font-medium text-[#e8b996]">−97.5%</dd>
+                    </div>
+                  </dl>
+                  <p className="mt-3 border-l-2 border-[#e8b996]/60 pl-3 text-[11px] font-light text-[#e8d8ca]/80">
+                    {buddha.caveat}
+                  </p>
+                  <div className="mt-auto flex flex-wrap gap-2.5 pt-5">
+                    {buddha.repoUrl && (
+                      <a
+                        href={buddha.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="pill-ghost inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-[10.5px]"
+                      >
+                        GitHub Repo <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    )}
+                    <button
+                      onClick={() => jumpToVideo(16.0)}
+                      className="pill-ghost inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-[10.5px]"
+                    >
+                      <Play className="h-3 w-3 fill-current text-[#91c4ff]" /> Watch in reel
+                    </button>
+                  </div>
+                </article>
+
+                {/* 05: DHUN / SONICLINK */}
+                <article className="flex flex-col rounded-2xl border border-white/[0.1] bg-[#090a0e] p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Waves className="h-4 w-4 text-[#e8b996]" />
+                      <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[#e8b996]">
+                        Main 05 / 07 · Acoustic Modem
+                      </span>
+                    </div>
+                    <TierBadge tier={dhun.tier} />
+                  </div>
+                  <h3 className="mt-3 text-2xl font-normal tracking-tight text-[#f5f4f0]">
+                    {dhun.name}
+                  </h3>
+                  <p className="mt-1 text-sm font-light text-[#a1a1a1]">{dhun.tagline}</p>
+                  <div className="mt-4 overflow-hidden rounded-xl border border-white/[0.08] bg-[#030407]">
+                    <img
+                      src="./assets/dhun_spectrogram.png"
+                      alt="Dhun 16-MFSK dual-tone spectrogram"
+                      loading="lazy"
+                      className="h-44 w-full object-contain"
+                    />
+                    <div aria-hidden="true" className="flex h-8 items-end gap-[2px] border-t border-white/[0.06] px-3 py-1">
+                      {EQ_HEIGHTS.map((ht, barIdx) => (
+                        <span
+                          key={barIdx}
+                          className="eq-bar flex-1 rounded-t-sm"
+                          style={{
+                            height: `${Math.round(ht * 100)}%`,
+                            animationDelay: `${(barIdx * -0.14).toFixed(2)}s`,
+                            background:
+                              barIdx < 12
+                                ? 'linear-gradient(to top, rgba(56,132,255,0.28), #91c4ff)'
+                                : 'linear-gradient(to top, rgba(232,185,150,0.26), #e8b996)',
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-white/[0.08] pt-4 font-mono-tech">
+                    <div>
+                      <dt className="text-[9.5px] text-white/45">Profiles</dt>
+                      <dd className="mt-0.5 text-sm font-medium text-[#f5f4f0]">4 / 4 PASS</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[9.5px] text-white/45">Turbo Rate</dt>
+                      <dd className="mt-0.5 text-sm font-medium text-[#91c4ff]">36.2 B/s</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[9.5px] text-white/45">Checksum</dt>
+                      <dd className="mt-0.5 text-sm font-medium text-[#e8b996]">CRC-16</dd>
+                    </div>
+                  </dl>
+                  <div className="mt-auto flex flex-wrap gap-2.5 pt-5">
+                    <button
+                      onClick={() => openLab('dhun')}
+                      className="pill-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-[10.5px] font-medium"
+                    >
+                      <Waves className="h-3 w-3" /> Play live modem
+                    </button>
+                    <button
+                      onClick={() => jumpToVideo(48.0)}
+                      className="pill-ghost inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-[10.5px]"
+                    >
+                      <Play className="h-3 w-3 fill-current text-[#91c4ff]" /> Watch in reel
+                    </button>
+                  </div>
+                </article>
+
+                {/* 06: CHAKRA */}
+                <article className="flex flex-col rounded-2xl border border-white/[0.1] bg-[#090a0e] p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <ShieldCheck className="h-4 w-4 text-[#91c4ff]" />
+                      <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[#91c4ff]">
+                        Main 06 / 07 · Fraud Swarm
+                      </span>
+                    </div>
+                    <TierBadge tier={chakra.tier} />
+                  </div>
+                  <h3 className="mt-3 text-2xl font-normal tracking-tight text-[#f5f4f0]">
+                    {chakra.name}
+                  </h3>
+                  <p className="mt-1 text-sm font-light text-[#a1a1a1]">{chakra.tagline}</p>
+                  <div className="mt-4 rounded-xl bg-[#f5f4f0] p-2.5">
+                    <img
+                      src="./assets/chakra_roc.png"
+                      alt="CHAKRA earlier v3 Red-Team ROC curve"
+                      loading="lazy"
+                      className="h-52 w-full object-contain"
+                    />
+                  </div>
+                  <p className="mt-2 font-mono-tech text-[9.5px] text-white/45">
+                    Earlier v3 Red-Team ROC (Diffusion 0.998 / DAE 1.000) · Metrics below reflect v10 real-dataset audit
+                  </p>
+                  <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-white/[0.08] pt-4 font-mono-tech">
+                    <div>
+                      <dt className="text-[9.5px] text-white/45">OOF AUROC</dt>
+                      <dd className="mt-0.5 text-sm font-medium text-[#f5f4f0]">0.9982</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[9.5px] text-white/45">False Pos</dt>
+                      <dd className="mt-0.5 text-sm font-medium text-[#91c4ff]">2 FP</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[9.5px] text-white/45">Leaks Purged</dt>
+                      <dd className="mt-0.5 text-sm font-medium text-[#e8b996]">103 → 651</dd>
+                    </div>
+                  </dl>
+                  <div className="mt-auto flex flex-wrap gap-2.5 pt-5">
+                    <button
+                      onClick={() => jumpToVideo(91.5)}
+                      className="pill-ghost inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-[10.5px]"
+                    >
+                      <Play className="h-3 w-3 fill-current text-[#91c4ff]" /> Watch in reel
+                    </button>
+                    <button
+                      onClick={() => openLab('lipi')}
+                      className="pill-ghost inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-[10.5px]"
+                    >
+                      Inspect .lipi swarm
+                    </button>
+                  </div>
+                </article>
+
+                {/* 07: PAARTH AWAKENS */}
+                <article className="flex flex-col rounded-2xl border border-white/[0.1] bg-[#090a0e] p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[#e8b996]">
+                      Main 07 / 07 · Native macOS
+                    </span>
+                    <TierBadge tier={paarth.tier} />
+                  </div>
+                  <h3 className="mt-3 text-2xl font-normal tracking-tight text-[#f5f4f0]">
+                    {paarth.name}
+                  </h3>
+                  <p className="mt-1 text-sm font-light text-[#a1a1a1]">{paarth.tagline}</p>
+                  <div className="mt-4 rounded-xl bg-[#f5f4f0] p-2.5">
+                    <img
+                      src="./assets/paarth_awakens_arch.png"
+                      alt="PAARTH Awakens Rust 2024 + AppKit architecture schematic"
+                      loading="lazy"
+                      className="h-52 w-full object-contain"
+                    />
+                  </div>
+                  <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-white/[0.08] pt-4 font-mono-tech">
+                    <div>
+                      <dt className="text-[9.5px] text-white/45">Authored LOC</dt>
+                      <dd className="mt-0.5 text-sm font-medium text-[#f5f4f0]">5,747</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[9.5px] text-white/45">Runtime</dt>
+                      <dd className="mt-0.5 text-sm font-medium text-[#91c4ff]">Rust 2024</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[9.5px] text-white/45">Overlay</dt>
+                      <dd className="mt-0.5 text-sm font-medium text-[#e8b996]">⌥Space 3D</dd>
+                    </div>
+                  </dl>
+                  <p className="mt-3 text-[12px] font-light leading-relaxed text-[#a1a1a1]">
+                    {paarth.summary}
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* 3. STIPPLED ORBITAL EVIDENCE STAGE */}
@@ -504,151 +751,22 @@ export function App() {
         {/* 5. PRIVATE INTELLECTUAL PROPERTY: DHARA & SAMVAAD SCREENSHOTS ONLY */}
         <PrivateIpGallery />
 
-        {/* 6. MORE PROJECTS (CHAKRA & DHUN SPOTLIGHT) + FULL FILTERABLE ARCHIVE */}
-        <section id="archive" className="void-deep relative z-10 border-t border-white/[0.08] py-24 md:py-32">
+        {/* 6. OTHER PROJECTS ARCHIVE (19 REMAINING BUILDS) */}
+        <section id="archive" className="void-deep relative z-10 border-t border-white/[0.08] py-20 md:py-24">
           <div className="mx-auto max-w-[1400px] px-5 md:px-12">
-            <div className="section-reveal mb-12 max-w-2xl">
+            <div className="section-reveal mb-2 max-w-2xl">
               <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#91c4ff]">
-                More engineering projects &amp; archive
+                Extended archive · {OTHER_PROJECTS.length} builds
               </p>
               <h2 className="mt-3 text-4xl font-normal tracking-[-0.035em] text-[#f5f4f0] md:text-5xl">
                 Other <span className="font-serif-accent text-ice-soft">projects.</span>
               </h2>
               <p className="mt-3 text-[15px] font-light text-[#a1a1a1]">
-                Highlighted builds <strong className="font-medium text-[#f5f4f0]">CHAKRA</strong> and <strong className="font-medium text-[#f5f4f0]">Dhun / SonicLink</strong>, followed by the full searchable archive of {OTHER_PROJECTS.length} additional experiments.
+                Every additional engine, cinema piece, sensing tool, math study, and hackathon build outside the 7 main projects.
               </p>
-            </div>
-
-            {/* Highlighted Duo: CHAKRA & Dhun */}
-            <div className="grid gap-7 lg:grid-cols-2">
-              {/* CHAKRA */}
-              <article className="flex flex-col rounded-2xl border border-white/[0.1] bg-[#090a0e] p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 text-[#91c4ff]" />
-                    <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[#91c4ff]">
-                      Featured Build
-                    </span>
-                  </div>
-                  <TierBadge tier={chakra.tier} />
-                </div>
-                <h3 className="mt-3 text-2xl font-normal tracking-tight text-[#f5f4f0]">
-                  {chakra.name}
-                </h3>
-                <p className="mt-1 text-sm font-light text-[#a1a1a1]">{chakra.tagline}</p>
-                <div className="mt-4 rounded-xl bg-[#f5f4f0] p-2.5">
-                  <img
-                    src="./assets/chakra_roc.png"
-                    alt="CHAKRA earlier v3 Red-Team ROC curve"
-                    loading="lazy"
-                    className="h-52 w-full object-contain"
-                  />
-                </div>
-                <p className="mt-2 font-mono-tech text-[9.5px] text-white/45">
-                  Earlier v3 Red-Team ROC (Diffusion 0.998 / DAE 1.000) · Metrics below reflect v10 real-dataset audit
-                </p>
-                <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-white/[0.08] pt-4 font-mono-tech">
-                  <div>
-                    <dt className="text-[9.5px] text-white/45">OOF AUROC</dt>
-                    <dd className="mt-0.5 text-sm font-medium text-[#f5f4f0]">0.9982</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[9.5px] text-white/45">False Pos</dt>
-                    <dd className="mt-0.5 text-sm font-medium text-[#91c4ff]">2 FP</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[9.5px] text-white/45">Leaks Purged</dt>
-                    <dd className="mt-0.5 text-sm font-medium text-[#e8b996]">103 → 651</dd>
-                  </div>
-                </dl>
-                <div className="mt-auto flex flex-wrap gap-2.5 pt-5">
-                  <button
-                    onClick={() => jumpToVideo(91.5)}
-                    className="pill-ghost inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-[10.5px]"
-                  >
-                    <Play className="h-3 w-3 fill-current text-[#91c4ff]" /> Watch in reel
-                  </button>
-                  <button
-                    onClick={() => openLab('lipi')}
-                    className="pill-ghost inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-[10.5px]"
-                  >
-                    Inspect .lipi swarm
-                  </button>
-                </div>
-              </article>
-
-              {/* Dhun / SonicLink */}
-              <article className="flex flex-col rounded-2xl border border-white/[0.1] bg-[#090a0e] p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <Waves className="h-4 w-4 text-[#e8b996]" />
-                    <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[#e8b996]">
-                      Featured Build
-                    </span>
-                  </div>
-                  <TierBadge tier={dhun.tier} />
-                </div>
-                <h3 className="mt-3 text-2xl font-normal tracking-tight text-[#f5f4f0]">
-                  {dhun.name}
-                </h3>
-                <p className="mt-1 text-sm font-light text-[#a1a1a1]">{dhun.tagline}</p>
-                <div className="mt-4 overflow-hidden rounded-xl border border-white/[0.08] bg-[#030407]">
-                  <img
-                    src="./assets/dhun_spectrogram.png"
-                    alt="Dhun 16-MFSK dual-tone spectrogram"
-                    loading="lazy"
-                    className="h-44 w-full object-contain"
-                  />
-                  <div aria-hidden="true" className="flex h-8 items-end gap-[2px] border-t border-white/[0.06] px-3 py-1">
-                    {EQ_HEIGHTS.map((ht, barIdx) => (
-                      <span
-                        key={barIdx}
-                        className="eq-bar flex-1 rounded-t-sm"
-                        style={{
-                          height: `${Math.round(ht * 100)}%`,
-                          animationDelay: `${(barIdx * -0.14).toFixed(2)}s`,
-                          background:
-                            barIdx < 12
-                              ? 'linear-gradient(to top, rgba(56,132,255,0.28), #91c4ff)'
-                              : 'linear-gradient(to top, rgba(232,185,150,0.26), #e8b996)',
-                        }}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-white/[0.08] pt-4 font-mono-tech">
-                  <div>
-                    <dt className="text-[9.5px] text-white/45">Profiles</dt>
-                    <dd className="mt-0.5 text-sm font-medium text-[#f5f4f0]">4 / 4 PASS</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[9.5px] text-white/45">Turbo Rate</dt>
-                    <dd className="mt-0.5 text-sm font-medium text-[#91c4ff]">36.2 B/s</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[9.5px] text-white/45">Checksum</dt>
-                    <dd className="mt-0.5 text-sm font-medium text-[#e8b996]">CRC-16</dd>
-                  </div>
-                </dl>
-                <div className="mt-auto flex flex-wrap gap-2.5 pt-5">
-                  <button
-                    onClick={() => openLab('dhun')}
-                    className="pill-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-[10.5px] font-medium"
-                  >
-                    <Waves className="h-3 w-3" /> Play live modem
-                  </button>
-                  <button
-                    onClick={() => jumpToVideo(48.0)}
-                    className="pill-ghost inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-[10.5px]"
-                  >
-                    <Play className="h-3 w-3 fill-current text-[#91c4ff]" /> Watch in reel
-                  </button>
-                </div>
-              </article>
             </div>
           </div>
 
-          {/* Searchable 21-build Archive */}
           <ArchiveSection onJumpVideo={jumpToVideo} />
         </section>
 
@@ -767,11 +885,13 @@ export function App() {
 
               <div className="grid grid-cols-2 gap-8 font-mono-tech text-[11px] sm:grid-cols-4 lg:col-span-7">
                 <div>
-                  <div className="text-[10px] uppercase tracking-[0.18em] text-[#91c4ff]">Top Three</div>
-                  <ul className="mt-3 space-y-2.5 text-white/55">
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-[#91c4ff]">Main Seven</div>
+                  <ul className="mt-3 space-y-2 text-white/55">
                     <li><button onClick={() => scrollTo('#top-three', -72)} className="hover:text-[#f5f4f0]">01 Pradyut</button></li>
-                    <li><button onClick={() => scrollTo('#top-three', -72)} className="hover:text-[#f5f4f0]">02 Dhara (IP)</button></li>
-                    <li><button onClick={() => scrollTo('#top-three', -72)} className="hover:text-[#f5f4f0]">03 Pratyaksh ODE</button></li>
+                    <li><button onClick={() => scrollTo('#top-three', -72)} className="hover:text-[#f5f4f0]">02 Dharaa (IP)</button></li>
+                    <li><button onClick={() => scrollTo('#top-three', -72)} className="hover:text-[#f5f4f0]">03 Pratyaksh</button></li>
+                    <li><button onClick={() => scrollTo('#main-core-four', -72)} className="hover:text-[#f5f4f0]">04 Buddha · 05 Dhun</button></li>
+                    <li><button onClick={() => scrollTo('#main-core-four', -72)} className="hover:text-[#f5f4f0]">06 CHAKRA · 07 PAARTH</button></li>
                   </ul>
                 </div>
                 <div>

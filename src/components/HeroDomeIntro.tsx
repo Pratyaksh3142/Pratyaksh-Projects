@@ -192,7 +192,7 @@ export const HeroDomeIntro: React.FC<HeroDomeIntroProps> = ({
             onClick={onExploreTopThree}
             className="pill-primary inline-flex items-center gap-3 rounded-full py-2 pl-6 pr-2 text-[13.5px] font-medium tracking-[-0.01em]"
           >
-            <span>See top three builds</span>
+            <span>See main 7 projects</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#09090c] text-[#f5f4f0]">
               <ArrowRight className="h-4 w-4" />
             </span>
@@ -210,10 +210,10 @@ export const HeroDomeIntro: React.FC<HeroDomeIntroProps> = ({
         <div className="mx-auto mt-14 grid max-w-2xl grid-cols-3 gap-4 border-t border-white/[0.1] pt-6">
           <div>
             <div className="font-mono-tech text-lg font-medium tabular-nums text-[#f5f4f0] sm:text-2xl">
-              Top 3
+              Main 7
             </div>
-            <div className="mt-0.5 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#91c4ff]">
-              Pradyut · Dhara · Pratyaksh
+            <div className="mt-0.5 font-mono-tech text-[9.5px] uppercase tracking-[0.12em] text-[#91c4ff]">
+              Pradyut · Dharaa · Pratyaksh · Buddha · Dhun · CHAKRA · PAARTH
             </div>
           </div>
           <div className="border-x border-white/[0.08] px-2">
