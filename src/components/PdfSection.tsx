@@ -5,13 +5,13 @@ import { DepthCard3D } from './DepthCard3D';
 
 const SPREADS = [
   { page: '01', label: 'Cover', src: './assets/pdf_preview_01.jpg' },
-  { page: '02', label: '3-Tier Index', src: './assets/pdf_preview_02.jpg' },
-  { page: '04', label: 'PRADYUT 4K Proof', src: './assets/pdf_preview_04.jpg' },
-  { page: '05', label: 'PRADYUT-SoC RTL', src: './assets/pdf_preview_05.jpg' },
-  { page: '06', label: 'Pratyaksh Framework', src: './assets/pdf_preview_06.jpg' },
-  { page: '08', label: 'CHAKRA v10 Audit', src: './assets/pdf_preview_08.jpg' },
-  { page: '09', label: 'Dhun 16-MFSK', src: './assets/pdf_preview_09.jpg' },
-  { page: '10', label: 'Dhara & Samvaad', src: './assets/pdf_preview_10.jpg' },
+  { page: '02', label: 'Dossier Index', src: './assets/pdf_preview_02.jpg' },
+  { page: '03', label: 'Top 01 · Pradyut 3×3', src: './assets/pdf_preview_04.jpg' },
+  { page: '05', label: 'Top 01 · SoC RTL', src: './assets/pdf_preview_05.jpg' },
+  { page: '06', label: 'Top 02 · Dhara & .lipi', src: './assets/pdf_preview_06.jpg' },
+  { page: '09', label: 'Art Film · Bihar Chronicles', src: './assets/pdf_preview_08.jpg' },
+  { page: '11', label: 'Private IP · Dhara Captures', src: './assets/pdf_preview_09.jpg' },
+  { page: '12', label: 'Private IP · Samvaad', src: './assets/pdf_preview_10.jpg' },
 ];
 
 export const PdfSection: React.FC = () => {
@@ -35,31 +35,28 @@ export const PdfSection: React.FC = () => {
               <FileText className="h-3.5 w-3.5 text-[#91c4ff]" /> Archival print monograph · A4 landscape
             </div>
             <h2 className="mt-3 text-4xl font-normal tracking-[-0.035em] text-[#f5f4f0] md:text-5xl">
-              Twelve-page <span className="font-serif-accent text-ice-soft">focused dossier</span>
+              Twenty-two-page <span className="font-serif-accent text-ice-soft">obsidian dossier</span>
             </h2>
             <p className="mt-4 max-w-md text-[15px] font-light leading-relaxed text-[#a1a1a1]">
-              Built around the exact portfolio hierarchy: <strong className="font-medium text-[#f5f4f0]">PRADYUT 3×3 &amp; SoC</strong>,{' '}
-              <strong className="font-medium text-[#f5f4f0]">The Pratyaksh Framework</strong>, <strong className="font-medium text-[#f5f4f0]">CHAKRA</strong>, and <strong className="font-medium text-[#f5f4f0]">Dhun</strong> upfront,
-              concise secondary spreads for <strong className="font-medium text-[#f5f4f0]">Dhara</strong> (no repo link) and <strong className="font-medium text-[#f5f4f0]">Samvaad</strong>,
-              plus a compact archive of all 21 other projects.
+              Matches the exact portfolio theme and order: embeds <strong className="font-medium text-[#f5f4f0]">all 66 verified screenshots &amp; plates</strong> separated strictly by project context, plus digests of <strong className="font-medium text-[#f5f4f0]">all 32 project documents</strong> (29 READMEs &amp; 3 <span className="font-mono-tech text-[#cfe4ff]">.lipi</span> examples).
             </p>
 
             <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-y border-white/[0.09] py-5 font-mono-tech text-xs">
               <div>
                 <dt className="text-[10px] text-white/45">Format</dt>
-                <dd className="mt-1 font-medium tabular-nums text-[#f5f4f0]">297 × 210 mm · 12 pages</dd>
+                <dd className="mt-1 font-medium tabular-nums text-[#f5f4f0]">297 × 210 mm · 22 pages</dd>
               </div>
               <div>
-                <dt className="text-[10px] text-white/45">Structure</dt>
-                <dd className="mt-1 font-medium text-[#f5f4f0]">5 Main · 2 Second · 21 Other</dd>
+                <dt className="text-[10px] text-white/45">Coverage</dt>
+                <dd className="mt-1 font-medium text-[#f5f4f0]">66 plates · 32 docs</dd>
               </div>
               <div>
-                <dt className="text-[10px] text-white/45">Typesetting</dt>
-                <dd className="mt-1 font-medium text-[#f5f4f0]">Vector HTML/SVG → Chrome</dd>
+                <dt className="text-[10px] text-white/45">Theme</dt>
+                <dd className="mt-1 font-medium text-[#f5f4f0]">Pure-void obsidian</dd>
               </div>
               <div>
                 <dt className="text-[10px] text-white/45">Status</dt>
-                <dd className="mt-1 font-medium text-[#91c4ff]">Visually audited 12/12</dd>
+                <dd className="mt-1 font-medium text-[#91c4ff]">Visually audited 22/22</dd>
               </div>
             </dl>
 
@@ -124,7 +121,7 @@ export const PdfSection: React.FC = () => {
 
               <div className="relative z-30 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.09] bg-[#06070b] px-4 py-3">
                 <span className="font-mono-tech text-[11px] text-[#f5f4f0]">
-                  <span className="text-[#91c4ff]">Page {current.page} / 12</span> · {current.label}
+                  <span className="text-[#91c4ff]">Page {current.page} / 22</span> · {current.label}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {SPREADS.map((sp, i) => (
