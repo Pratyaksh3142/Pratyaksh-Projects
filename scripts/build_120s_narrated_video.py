@@ -89,7 +89,14 @@ SCENES = [
         ("pataliputra_airavata.jpg", "Pāṭaliputra — 26-Bone Airavata (Cycles → GLB)", False),
         ("pataliputra_dolphin.jpg", "Pāṭaliputra — Gangetic River Dolphin", False),
     ]),
-    ("PRIVATE IP · MESSAGING", "Samvaad v1.0.16", "Closed-source Android & Web messaging · 13+ OTA · 2 GB RAM target", "#e8b996", 6.5, [
+    ("PRIVATE IP · MESSAGING", "Samvaad v1.0.16", "Closed-source Android & Web messaging · 13+ OTA · 2 GB RAM target", "#e8b996", 8.5, [
+        ("samvad_app_splash.jpg", "Splash Screen — SAMVAD by Sarvah", True),
+        ("samvad_app_add_contact.jpg", "Add Contact & QR Code Verification", True),
+        ("samvad_app_chat.jpg", "Real-Time 1:1 Chat & Read Receipts", True),
+        ("samvad_app_contact_card.jpg", "Monochrome Contact Card & Filter Tabs", True),
+        ("samvad_app_groups_list.jpg", "Groups Hub & Search", True),
+        ("samvad_app_create_group.jpg", "Create Group Wizard (Step 1 of 3)", True),
+        ("samvad_app_groups_empty.jpg", "Minimalist Groups Empty State", True),
         ("samvad_brandkit.jpg", "Minimalist Brand System & Mobile Chat Preview", False),
         ("samvad_print_mark.jpg", "Light-Mode Typographic Identity Card", True),
         ("samvad_logo.png", "Geometric S / Speech-Bubble App Mark", True),
