@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Original sinusoidal dot-matrix signal swath banner inspired by orbital SAR / acoustic telemetry.
- * Pure Canvas 2D — ultra-lightweight (~0.2ms/frame), pauses off-screen & respects reduced motion.
+ * Interactive crosshair dot-matrix orbital / acoustic ground-track signal swath banner
+ * featuring Pixelify Sans display type and dual ice-blue / warm amber carrier peaks.
  */
 export const ParticleMatrixBand: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -18,11 +18,12 @@ export const ParticleMatrixBand: React.FC = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let w = 0;
     let h = 0;
+    let ptrX = -999;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const resize = () => {
-      w = host.clientWidth || 1200;
-      h = host.clientHeight || 220;
+      w = host.clientWidth || 1280;
+      h = host.clientHeight || 320;
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -31,94 +32,102 @@ export const ParticleMatrixBand: React.FC = () => {
 
     const draw = (t: number) => {
       ctx.clearRect(0, 0, w, h);
-      const cols = Math.max(48, Math.floor(w / 14));
-      const rows = 15;
+      const cols = Math.max(56, Math.floor(w / 12));
+      const rows = 19;
       const dx = w / cols;
       const dy = h / (rows + 1);
 
-      // Subtle background dot grid
-      ctx.fillStyle = 'rgba(255,255,255,0.09)';
+      // Background subtle dot-matrix world grid
+      ctx.fillStyle = 'rgba(145,196,255,0.09)';
       for (let c = 0; c < cols; c++) {
         for (let r = 1; r <= rows; r++) {
-          ctx.fillRect(c * dx + dx * 0.5 - 0.8, r * dy - 0.8, 1.6, 1.6);
+          ctx.fillRect(c * dx + dx * 0.5 - 0.8, r * dy - 0.8, 1.5, 1.5);
         }
       }
 
-      // Two opposing orbital / acoustic carrier waves rendered as vertical intensity bars
+      // Two sinusoidal ground-track carrier waves rendered as vertical intensity bars
       for (let c = 0; c < cols; c++) {
         const u = c / cols;
         const x = c * dx + dx * 0.5;
-        const wave1 = Math.sin(u * Math.PI * 3.8 - t * 0.95) * 0.34 + 0.5;
-        const wave2 = Math.sin(u * Math.PI * 2.4 + t * 0.65 + 1.1) * 0.28 + 0.5;
+        const prox = ptrX > 0 ? Math.max(0, 1 - Math.abs(x - ptrX) / 140) : 0;
 
-        const bar1H = 12 + Math.abs(Math.sin(u * 12.0 - t * 1.3)) * 34;
-        const peak1 = Math.abs(Math.cos(u * Math.PI * 3.8 - t * 0.95));
-        ctx.fillStyle = peak1 > 0.78 ? 'rgba(217,43,33,0.92)' : 'rgba(255,255,255,0.68)';
-        ctx.fillRect(x - 1, wave1 * h - bar1H * 0.5, 2, bar1H);
+        const w1 = Math.sin(u * Math.PI * 3.6 - t * 0.85) * 0.31 + 0.5;
+        const w2 = Math.sin(u * Math.PI * 2.5 + t * 0.62 + 1.0) * 0.27 + 0.5;
 
-        const bar2H = 8 + Math.abs(Math.cos(u * 9.5 + t * 0.8)) * 22;
-        ctx.fillStyle = 'rgba(255,255,255,0.28)';
-        ctx.fillRect(x - 0.8, wave2 * h - bar2H * 0.5, 1.6, bar2H);
+        const bar1H = 14 + Math.abs(Math.sin(u * 13.0 - t * 1.25)) * 42 + prox * 28;
+        const peak1 = Math.abs(Math.cos(u * Math.PI * 3.6 - t * 0.85));
+        ctx.fillStyle = peak1 > 0.78 || prox > 0.45
+          ? 'rgba(232,185,150,0.92)'
+          : peak1 > 0.42
+            ? 'rgba(145,196,255,0.78)'
+            : 'rgba(255,255,255,0.58)';
+        ctx.fillRect(x - 1, w1 * h - bar1H * 0.5, 2, bar1H);
+
+        const bar2H = 10 + Math.abs(Math.cos(u * 9.8 + t * 0.78)) * 28;
+        ctx.fillStyle = 'rgba(145,196,255,0.28)';
+        ctx.fillRect(x - 0.8, w2 * h - bar2H * 0.5, 1.6, bar2H);
+      }
+
+      if (ptrX > 0) {
+        ctx.strokeStyle = 'rgba(145,196,255,0.28)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(ptrX, 0);
+        ctx.lineTo(ptrX, h);
+        ctx.stroke();
       }
     };
 
+    const onMove = (e: PointerEvent) => {
+      const r = host.getBoundingClientRect();
+      ptrX = e.clientX - r.left;
+    };
+    const onLeave = () => { ptrX = -999; };
+    host.addEventListener('pointermove', onMove, { passive: true });
+    host.addEventListener('pointerleave', onLeave, { passive: true });
+
     if (reduced) {
       draw(0.8);
-      window.addEventListener('resize', resize, { passive: true });
-      return () => window.removeEventListener('resize', resize);
+      return () => {
+        host.removeEventListener('pointermove', onMove);
+        host.removeEventListener('pointerleave', onLeave);
+      };
     }
 
     let inView = false;
-    let hidden = document.hidden;
     let raf = 0;
     const t0 = performance.now();
-
     const loop = (now: number) => {
       raf = 0;
-      if (!inView || hidden) return;
+      if (!inView || document.hidden) return;
       draw((now - t0) * 0.001);
       raf = requestAnimationFrame(loop);
     };
-    const start = () => {
-      if (!raf && inView && !hidden) raf = requestAnimationFrame(loop);
-    };
-
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.isIntersecting;
-        if (inView) start();
-      },
-      { rootMargin: '80px 0px' }
-    );
+    const obs = new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView && !raf) raf = requestAnimationFrame(loop);
+    }, { rootMargin: '80px 0px' });
     obs.observe(host);
-
-    const onVis = () => {
-      hidden = document.hidden;
-      if (!hidden) start();
-    };
-    document.addEventListener('visibilitychange', onVis);
     window.addEventListener('resize', () => { resize(); draw((performance.now() - t0) * 0.001); }, { passive: true });
     draw(0);
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
       obs.disconnect();
-      document.removeEventListener('visibilitychange', onVis);
+      host.removeEventListener('pointermove', onMove);
+      host.removeEventListener('pointerleave', onLeave);
     };
   }, []);
 
   return (
     <div
       ref={hostRef}
-      className="relative h-48 w-full overflow-hidden border-y border-white/10 bg-[#0a0a0a] md:h-60"
+      className="relative h-[280px] w-full cursor-crosshair overflow-hidden border-y border-white/[0.08] bg-[#000000] md:h-[340px]"
     >
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
-      <div className="pointer-events-none relative z-10 flex h-full flex-col items-center justify-center bg-gradient-to-r from-[#0a0a0a]/65 via-[#0a0a0a]/30 to-[#0a0a0a]/65 px-5 text-center">
-        <p className="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-[#a3a3a3]">
-          Optics · Silicon · Math · Acoustics
-        </p>
-        <div className="mt-2.5 text-2xl font-medium tracking-[-0.03em] text-[#ffffff] sm:text-4xl md:text-5xl">
-          build real hardware. <span className="text-[#ff594f]">verify truth.</span>
+      <div className="pointer-events-none relative z-10 flex h-full flex-col items-center justify-center bg-gradient-to-r from-[#000000]/70 via-[#000000]/28 to-[#000000]/70 px-5 text-center">
+        <div className="font-pixel text-3xl leading-none tracking-[0.02em] text-[#ffffff] sm:text-5xl md:text-[3.2rem]">
+          see physics. <span className="text-ice">verify truth.</span>
         </div>
       </div>
     </div>

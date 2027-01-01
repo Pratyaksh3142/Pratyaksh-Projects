@@ -12,15 +12,15 @@ interface DepthCard3DProps {
 }
 
 /**
- * Tactile mouse-driven 3D perspective card with neutral studio light sheen.
- * Uses gsap.quickTo() + overflow-clip (never a focus-scroll container!).
+ * Tactile mouse-driven 3D perspective card with ice-blue/amber studio specular sheen.
+ * Uses overflow-clip + isolated glare mask so inner elements never focus-scroll.
  */
 export const DepthCard3D: React.FC<DepthCard3DProps> = ({
   children,
   className = '',
-  maxTilt = 4.5,
-  glareOpacity = 0.08,
-  glareColor = 'rgba(10, 10, 10, 0.22)',
+  maxTilt = 4.2,
+  glareOpacity = 0.14,
+  glareColor = 'rgba(145, 196, 255, 0.36)',
   as = 'div',
   onClick,
 }) => {

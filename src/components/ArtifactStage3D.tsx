@@ -80,7 +80,7 @@ function CalibrationRig({ activeModel, exploded }: { activeModel: ModelKey; expl
     }
   });
 
-  const accent = '#d92b21';
+  const accent = '#91c4ff';
 
   return (
     <group>
@@ -88,17 +88,17 @@ function CalibrationRig({ activeModel, exploded }: { activeModel: ModelKey; expl
       <group ref={outerRing} position={[0, -1.16, 0]}>
         <mesh rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[1.98, 2.01, 96]} />
-          <meshBasicMaterial color="#9e9e9e" transparent opacity={0.34} side={THREE.DoubleSide} />
+          <meshBasicMaterial color="#91c4ff" transparent opacity={0.22} side={THREE.DoubleSide} />
         </mesh>
         <lineSegments geometry={ticks}>
-          <lineBasicMaterial color="#9e9e9e" transparent opacity={0.32} />
+          <lineBasicMaterial color="#e8b996" transparent opacity={0.34} />
         </lineSegments>
       </group>
 
       {/* Tilted counter-rotating harmonic orbit ring */}
       <mesh ref={innerRing} rotation={[Math.PI * 0.36, 0.28, 0]}>
         <torusGeometry args={[2.28, 0.008, 8, 96]} />
-        <meshBasicMaterial color={accent} transparent opacity={0.38} />
+        <meshBasicMaterial color={accent} transparent opacity={0.42} />
       </mesh>
 
       {/* Subtle volumetric optical scan ring */}
@@ -248,13 +248,13 @@ class CanvasErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex h-full w-full flex-col items-center justify-center bg-[#0f0f0f] p-6 text-center">
+        <div className="flex h-full w-full flex-col items-center justify-center bg-[#06070a] p-6 text-center">
           <img
             src="./assets/pradyut_hero.jpg"
             alt="PRADYUT 3x3 V3 Hardware Render"
             className="mb-4 max-h-64 rounded-lg border border-white/10 object-contain"
           />
-          <p className="font-mono-tech text-xs text-[#9AA0AD]">
+          <p className="font-mono-tech text-xs text-[#a1a1a1]">
             WebGL context unavailable — showing verified Blender Cycles GPU render.
           </p>
         </div>
@@ -303,16 +303,19 @@ export const ArtifactStage3D: React.FC = () => {
     : './models/pradyut_v3_assembled.glb';
 
   return (
-    <div ref={stageRef} className="plate-shadow relative flex h-[500px] w-full flex-col overflow-hidden rounded-2xl border border-[#0a0a0a]/16 bg-[#0f0f0f] lg:h-[580px]">
+    <div
+      ref={stageRef}
+      className="relative flex h-[500px] w-full flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#06070a] shadow-[0_32px_90px_-32px_rgba(56,132,255,0.22)] lg:h-[580px]"
+    >
       {/* Top HUD */}
-      <div className="pointer-events-none relative z-10 flex items-center justify-between border-b border-white/10 px-4 py-3">
+      <div className="pointer-events-none relative z-10 flex items-center justify-between border-b border-white/[0.08] bg-[#090a0e]/90 px-4 py-3">
         <div className="flex items-center gap-2.5">
-          <span className="h-2 w-2 rounded-full bg-[#d92b21]" />
-          <span className="font-mono-tech text-[11px] font-medium tracking-[0.08em] text-[#ffffff]">
+          <span className="h-2 w-2 rounded-full bg-[#91c4ff] shadow-[0_0_8px_rgba(145,196,255,0.85)]" />
+          <span className="font-mono-tech text-[11px] font-medium tracking-[0.06em] text-[#f5f4f0]">
             Live 3D artifact stage
           </span>
         </div>
-        <span className="rounded border border-white/20 bg-white/8 px-2 py-0.5 font-mono-tech text-[10px] font-medium tracking-[0.06em] text-[#e5e5e5]">
+        <span className="rounded-full border border-white/[0.14] bg-white/[0.05] px-2.5 py-0.5 font-mono-tech text-[10px] font-medium tracking-[0.06em] text-[#cfe4ff]">
           {meta.badge}
         </span>
       </div>
@@ -327,12 +330,12 @@ export const ArtifactStage3D: React.FC = () => {
               camera={{ position: [3.2, 2.35, 3.6], fov: 36 }}
               gl={{ antialias: true, powerPreference: 'high-performance' }}
             >
-              <color attach="background" args={['#0f0f0f']} />
-              <fog attach="fog" args={['#0f0f0f', 7, 16]} />
-              <ambientLight intensity={0.55} />
-              <directionalLight position={[5, 7, 4]} intensity={2.05} color="#ffffff" />
-              <directionalLight position={[-5, 3, -4]} intensity={0.95} color="#d4d4d4" />
-              <pointLight position={[0, -2, 3]} intensity={0.45} color="#f5f5f5" />
+              <color attach="background" args={['#06070a']} />
+              <fog attach="fog" args={['#06070a', 7, 16]} />
+              <ambientLight intensity={0.58} />
+              <directionalLight position={[5, 7, 4]} intensity={2.1} color="#eef6ff" />
+              <directionalLight position={[-5, 3, -4]} intensity={0.9} color="#e8b996" />
+              <pointLight position={[0, -2, 3]} intensity={0.45} color="#91c4ff" />
 
               {/* Offline Procedural Studio Environment (Zero CDN!) */}
               <Environment resolution={256} frames={1}>
@@ -417,10 +420,10 @@ export const ArtifactStage3D: React.FC = () => {
           {model === 'pradyut_v3' && (
             <button
               onClick={() => setExploded((v) => !v)}
-              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-wider transition ${
+              className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono-tech text-[10px] font-medium tracking-wider transition ${
                 exploded
-                  ? 'border-[#d92b21] bg-[#d92b21] text-[#ffffff]'
-                  : 'border-white/20 bg-[#0a0a0a]/88 text-[#ffffff] hover:border-white/45'
+                  ? 'border-[#f5f4f0] bg-[#f5f4f0] text-[#060607]'
+                  : 'border-white/18 bg-[#090a0e]/90 text-[#f5f4f0] hover:border-[#91c4ff]/60'
               }`}
             >
               <Layers className="h-3.5 w-3.5" />
@@ -429,10 +432,10 @@ export const ArtifactStage3D: React.FC = () => {
           )}
           <button
             onClick={() => setWireframe((v) => !v)}
-            className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-wider transition ${
+            className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono-tech text-[10px] font-medium tracking-wider transition ${
               wireframe
-                ? 'border-[#ffffff] bg-[#ffffff] text-[#0a0a0a]'
-                : 'border-white/20 bg-[#0a0a0a]/88 text-[#ffffff] hover:border-white/45'
+                ? 'border-[#91c4ff] bg-[#91c4ff] text-[#060607]'
+                : 'border-white/18 bg-[#090a0e]/90 text-[#f5f4f0] hover:border-[#91c4ff]/60'
             }`}
           >
             <Grid3X3 className="h-3.5 w-3.5" />
@@ -440,27 +443,27 @@ export const ArtifactStage3D: React.FC = () => {
           </button>
           <button
             onClick={() => setAutoRotate((v) => !v)}
-            className="flex items-center gap-1.5 rounded-lg border border-white/20 bg-[#0a0a0a]/88 px-2.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-wider text-[#ffffff] transition hover:border-white/45"
+            className="flex items-center gap-1.5 rounded-full border border-white/18 bg-[#090a0e]/90 px-3 py-1.5 font-mono-tech text-[10px] font-medium tracking-wider text-[#f5f4f0] transition hover:border-[#91c4ff]/60"
           >
-            <RotateCcw className={`h-3.5 w-3.5 ${autoRotate ? 'text-[#ff594f]' : 'text-[#a3a3a3]'}`} />
+            <RotateCcw className={`h-3.5 w-3.5 ${autoRotate ? 'text-[#91c4ff]' : 'text-[#a1a1a1]'}`} />
             Spin
           </button>
         </div>
 
         {/* Bottom info hint */}
         <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
-          <div className="rounded-lg border border-white/12 bg-[#0a0a0a]/90 px-3 py-2">
-            <div className="font-mono-tech text-[10px] text-[#ffffff]">{meta.spec}</div>
-            <div className="mt-0.5 text-[11px] text-[#a3a3a3]">{meta.note}</div>
+          <div className="rounded-xl border border-white/[0.1] bg-[#090a0e]/92 px-3.5 py-2">
+            <div className="font-mono-tech text-[10px] text-[#f5f4f0]">{meta.spec}</div>
+            <div className="mt-0.5 text-[11px] text-[#a1a1a1]">{meta.note}</div>
           </div>
-          <span className="hidden rounded border border-white/12 bg-[#0a0a0a]/88 px-2 py-1 font-mono-tech text-[9px] tracking-wider text-[#a3a3a3] sm:inline">
+          <span className="hidden rounded-full border border-white/[0.1] bg-[#090a0e]/90 px-2.5 py-1 font-mono-tech text-[9px] tracking-wider text-[#a1a1a1] sm:inline">
             Drag to orbit · Scroll to zoom
           </span>
         </div>
       </div>
 
       {/* Model Switcher Tabs */}
-      <div className="grid grid-cols-2 border-t border-white/12 bg-[#0a0a0a] sm:grid-cols-4">
+      <div className="grid grid-cols-2 border-t border-white/[0.08] bg-[#090a0e] sm:grid-cols-4">
         {(
           [
             ['pradyut_v3', 'PRADYUT V3', Box],
@@ -477,13 +480,13 @@ export const ArtifactStage3D: React.FC = () => {
                 setModel(key);
                 setAutoRotate(true);
               }}
-              className={`flex items-center justify-center gap-1.5 border-r border-white/10 px-2 py-3 font-mono-tech text-[10px] tracking-wider transition last:border-r-0 ${
+              className={`flex items-center justify-center gap-1.5 border-r border-white/[0.08] px-2 py-3 font-mono-tech text-[10px] tracking-wider transition last:border-r-0 ${
                 active
-                  ? 'bg-white/[0.08] text-[#ffffff] shadow-[inset_0_2px_0_#d92b21]'
-                  : 'text-[#a3a3a3] hover:bg-white/[0.04] hover:text-[#ffffff]'
+                  ? 'bg-white/[0.06] text-[#f5f4f0] shadow-[inset_0_2px_0_#91c4ff]'
+                  : 'text-[#a1a1a1] hover:bg-white/[0.03] hover:text-[#f5f4f0]'
               }`}
             >
-              <Icon className="h-3.5 w-3.5" />
+              <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#91c4ff]' : ''}`} />
               <span className="truncate">{label}</span>
             </button>
           );

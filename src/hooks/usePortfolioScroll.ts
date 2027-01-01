@@ -38,52 +38,7 @@ export function usePortfolioScroll() {
         },
       });
 
-      // 2. Hero orchestrated load timeline
-      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      heroTl
-        .from('.hero-stagger', {
-          y: 26,
-          opacity: 0,
-          duration: 0.78,
-          stagger: 0.08,
-          clearProps: 'transform',
-        })
-        .from(
-          '.hero-stage-shell',
-          {
-            scale: 0.96,
-            opacity: 0,
-            duration: 0.95,
-            ease: 'power2.out',
-            clearProps: 'transform',
-          },
-          0.14
-        );
-
-      // 3. Hero multi-depth scroll parallax split
-      gsap.to('.hero-copy-parallax', {
-        y: -58,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#top',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.65,
-        },
-      });
-      gsap.to('.hero-stage-parallax', {
-        y: 34,
-        scale: 0.96,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#top',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8,
-        },
-      });
-
-      // 4. Flagship sections: 3-plane parallax (watermark + 3D plate settle + opposing tile drift)
+      // 2. Flagship sections: 3-plane parallax (watermark + 3D plate settle + opposing tile drift)
       gsap.utils.toArray<HTMLElement>('.flagship-band').forEach((band) => {
         const copyItems = band.querySelectorAll('.reveal-item');
         const mainPlate = band.querySelector('.plate-curtain');
@@ -214,41 +169,7 @@ export function usePortfolioScroll() {
         );
       });
 
-      // 6. Monumental statement line-by-line 3D scrub progression
-      gsap.utils.toArray<HTMLElement>('.statement-line').forEach((line, idx) => {
-        gsap.fromTo(
-          line,
-          { opacity: 0.14, y: 26, rotationX: -18, transformPerspective: 900 },
-          {
-            opacity: 1,
-            y: 0,
-            rotationX: 0,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: '#manifesto',
-              start: `top ${82 - idx * 8}%`,
-              end: `top ${46 - idx * 8}%`,
-              scrub: 0.65,
-            },
-          }
-        );
-      });
-      gsap.fromTo(
-        '.manifesto-rule',
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#manifesto',
-            start: 'top 80%',
-            end: 'center center',
-            scrub: 0.6,
-          },
-        }
-      );
-
-      // 7. Batched Timeline cards
+      // 5. Batched Timeline cards
       const timelineCards = gsap.utils.toArray<HTMLElement>('.timeline-card');
       if (timelineCards.length) {
         gsap.set(timelineCards, { opacity: 0, y: 24 });

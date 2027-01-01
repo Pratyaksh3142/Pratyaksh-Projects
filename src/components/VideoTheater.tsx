@@ -32,27 +32,27 @@ export const VideoTheater: React.FC<Props> = ({ videoRef }) => {
   };
 
   return (
-    <section id="reel" className="surface-dark relative z-10 border-t border-white/10 py-24 md:py-32">
+    <section id="reel" className="void-deep relative z-10 border-t border-white/[0.08] py-24 md:py-32">
       <div className="mx-auto max-w-[1400px] px-5 md:px-12">
         <div className="section-reveal mb-10 flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2 font-mono-tech text-[12px] text-[#a3a3a3]">
-              <Film className="h-3.5 w-3.5 text-[#ff594f]" /> 1080p showcase reel · 1:40 · original score with audible Dhun 16-MFSK burst
+            <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#91c4ff]">
+              <Film className="h-3.5 w-3.5 text-[#91c4ff]" /> 1080p showcase reel · 1:40 · audible Dhun 16-MFSK burst
             </div>
-            <h2 className="mt-2.5 text-3xl font-medium tracking-tight text-[#ffffff] md:text-5xl">
-              Ten chapters in one hundred seconds
+            <h2 className="mt-3 text-4xl font-normal tracking-[-0.035em] text-[#f5f4f0] md:text-5xl">
+              Ten chapters in <span className="font-serif-accent text-ice-soft">one hundred seconds</span>
             </h2>
           </div>
           <a
             href="./media/maker_reel.mp4"
             download="Pratyaksh_Raj_Maker_Portfolio_2026.mp4"
-            className="inline-flex items-center gap-2 rounded-full border border-white/22 bg-white/[0.05] px-4 py-2.5 font-mono-tech text-[11px] text-[#ffffff] transition hover:border-[#d92b21] hover:bg-[#d92b21]"
+            className="pill-ghost inline-flex items-center gap-2 rounded-full px-4 py-2.5 font-mono-tech text-[11px]"
           >
             <Download className="h-3.5 w-3.5" /> Download MP4 (13.3 MB)
           </a>
         </div>
 
-        <div className="section-reveal plate-shadow-dark overflow-hidden rounded-2xl border border-white/14 bg-[#0a0a0a]">
+        <div className="section-reveal overflow-hidden rounded-2xl border border-white/[0.12] bg-[#06070b] shadow-[0_32px_90px_-34px_rgba(56,132,255,0.2)]">
           <video
             ref={videoRef}
             controls
@@ -70,7 +70,7 @@ export const VideoTheater: React.FC<Props> = ({ videoRef }) => {
           </video>
 
           {/* Clean non-overflowing chapter bar */}
-          <div className="grid grid-cols-2 gap-1.5 border-t border-white/10 bg-[#141414] p-3 sm:grid-cols-5 lg:grid-cols-10">
+          <div className="grid grid-cols-2 gap-1.5 border-t border-white/[0.08] bg-[#090a0e] p-3 sm:grid-cols-5 lg:grid-cols-10">
             {VIDEO_CHAPTERS.map((ch) => {
               const active = activeTime === ch.time;
               const m = Math.floor(ch.time / 60);
@@ -82,16 +82,16 @@ export const VideoTheater: React.FC<Props> = ({ videoRef }) => {
                   title={`${ch.code} ${ch.label}`}
                   className={`min-w-0 overflow-hidden rounded-lg border px-2.5 py-2 text-left transition ${
                     active
-                      ? 'border-[#d92b21] bg-[#d92b21]/18 text-[#ffffff]'
-                      : 'border-white/10 bg-white/[0.03] text-[#a3a3a3] hover:border-white/30 hover:text-[#ffffff]'
+                      ? 'border-[#91c4ff]/70 bg-[#91c4ff]/12 text-[#eef6ff]'
+                      : 'border-white/[0.08] bg-white/[0.02] text-[#a1a1a1] hover:border-white/[0.24] hover:text-[#f5f4f0]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1 font-mono-tech text-[9px] tabular-nums">
-                    <span className={active ? 'text-[#ff594f]' : 'text-[#868686]'}>{ch.code}</span>
+                    <span className={active ? 'text-[#91c4ff]' : 'text-white/38'}>{ch.code}</span>
                     <span>{m}:{s.toString().padStart(2, '0')}</span>
                   </div>
                   <div className="mt-1 flex min-w-0 items-center gap-1 text-[11px] font-medium leading-tight">
-                    {active && <Play className="h-2.5 w-2.5 shrink-0 fill-[#ff594f] text-[#ff594f]" />}
+                    {active && <Play className="h-2.5 w-2.5 shrink-0 fill-[#91c4ff] text-[#91c4ff]" />}
                     <span className="truncate">{SHORT_LABELS[ch.code] || ch.label}</span>
                   </div>
                 </button>

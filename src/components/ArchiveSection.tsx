@@ -81,33 +81,33 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
   };
 
   return (
-    <section id="other-projects" className="surface-stone relative z-10 border-t border-[#0a0a0a]/10 py-24 md:py-28">
+    <section id="other-projects" className="void-bg relative z-10 border-t border-white/[0.08] py-24 md:py-32">
       <div className="mx-auto max-w-[1400px] px-5 md:px-12">
         <div className="section-reveal mb-10 flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="font-mono-tech text-[12px] text-[#595959]">
-              Other projects · {OTHER_PROJECTS.length} additional builds kept separate from the main showcase
+            <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#91c4ff]">
+              Other projects · {OTHER_PROJECTS.length} archived builds
             </p>
-            <h2 className="mt-2.5 text-3xl font-medium tracking-tight text-[#0a0a0a] md:text-5xl">
-              Other projects
+            <h2 className="mt-3 text-4xl font-normal tracking-[-0.035em] text-[#f5f4f0] md:text-5xl">
+              Extended <span className="font-serif-accent text-ice-soft">archive</span>
             </h2>
-            <p className="mt-2.5 text-[15px] text-[#404040]">
-              Experiments, graphics engines, code-generated films, physics simulations, sensing apps, and hackathon builds outside the main focus.
+            <p className="mt-2.5 text-[15px] font-light text-[#a1a1a1]">
+              Experiments, graphics engines, code-generated films, physics simulations, sensing apps, and hackathon builds kept separate from the main focus.
             </p>
           </div>
           <div className="flex items-center gap-2.5">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#595959]" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/40" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Filter other projects..."
-                className="w-52 rounded-full border border-[#0a0a0a]/16 bg-[#ffffff] py-2 pl-9 pr-4 font-mono-tech text-[11px] text-[#0a0a0a] placeholder-[#6b6b6b] outline-none transition focus:border-[#d92b21] sm:w-64"
+                className="w-52 rounded-full border border-white/[0.14] bg-[#090a0e] py-2 pl-9 pr-4 font-mono-tech text-[11px] text-[#f5f4f0] placeholder-white/35 outline-none transition focus:border-[#91c4ff]/65 sm:w-64"
               />
             </div>
             <button
               onClick={() => setLayout(layout === 'grid' ? 'list' : 'grid')}
-              className="rounded-full border border-[#0a0a0a]/16 bg-[#ffffff] p-2.5 text-[#0a0a0a] transition hover:border-[#0a0a0a]"
+              className="rounded-full border border-white/[0.14] bg-[#090a0e] p-2.5 text-[#f5f4f0] transition hover:border-[#91c4ff]/55 hover:text-[#91c4ff]"
               aria-label="Toggle layout"
             >
               {layout === 'grid' ? <List className="h-4 w-4" /> : <LayoutGrid className="h-4 w-4" />}
@@ -116,7 +116,7 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="section-reveal mb-10 flex flex-wrap gap-2 border-b border-[#0a0a0a]/12 pb-6">
+        <div className="section-reveal mb-10 flex flex-wrap gap-2 border-b border-white/[0.08] pb-6">
           {CATEGORIES.map((c) => {
             const active = cat === c;
             const count =
@@ -129,25 +129,25 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
                 onClick={() => setCat(c)}
                 className={`rounded-full border px-3.5 py-1.5 font-mono-tech text-[11px] tabular-nums transition ${
                   active
-                    ? 'border-[#0a0a0a] bg-[#0a0a0a] font-medium text-[#ffffff]'
-                    : 'border-[#0a0a0a]/14 bg-[#ffffff] text-[#404040] hover:border-[#0a0a0a]/45 hover:text-[#0a0a0a]'
+                    ? 'border-[#f5f4f0] bg-[#f5f4f0] font-medium text-[#060607]'
+                    : 'border-white/[0.12] bg-[#090a0e] text-[#a1a1a1] hover:border-[#91c4ff]/45 hover:text-[#f5f4f0]'
                 }`}
               >
-                {c} <span className={active ? 'opacity-70' : 'opacity-55'}>{count}</span>
+                {c} <span className={active ? 'opacity-65' : 'opacity-45'}>{count}</span>
               </button>
             );
           })}
         </div>
 
         {filtered.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#0a0a0a]/20 bg-[#ffffff] py-16 text-center">
-            <p className="text-sm text-[#595959]">No projects match &ldquo;{query}&rdquo;.</p>
+          <div className="rounded-2xl border border-dashed border-white/[0.16] bg-[#090a0e] py-16 text-center">
+            <p className="text-sm text-[#a1a1a1]">No projects match &ldquo;{query}&rdquo;.</p>
             <button
               onClick={() => {
                 setQuery('');
                 setCat('All');
               }}
-              className="mt-4 rounded-full border border-[#d92b21] px-4 py-1.5 font-mono-tech text-[11px] font-medium text-[#d92b21] hover:bg-[#d92b21] hover:text-white"
+              className="mt-4 rounded-full border border-[#91c4ff]/50 px-4 py-1.5 font-mono-tech text-[11px] font-medium text-[#91c4ff] transition hover:bg-[#91c4ff] hover:text-[#060607]"
             >
               Reset filters
             </button>
@@ -168,14 +168,14 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
                   <DepthCard3D
                     as="button"
                     onClick={() => openProject(p)}
-                    maxTilt={3.8}
-                    glareOpacity={0.07}
-                    glareColor="rgba(10, 10, 10, 0.25)"
-                    className="group plate-shadow flex w-full flex-col rounded-2xl border border-[#0a0a0a]/12 bg-[#ffffff] text-left transition-colors duration-200 hover:border-[#0a0a0a]/40"
+                    maxTilt={3.6}
+                    glareOpacity={0.08}
+                    glareColor="rgba(145, 196, 255, 0.28)"
+                    className="group flex w-full flex-col rounded-2xl border border-white/[0.09] bg-[#090a0e] text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors duration-200 hover:border-[#91c4ff]/45"
                   >
                     <div
-                      className={`relative aspect-[16/10] w-full overflow-hidden border-b border-[#0a0a0a]/10 ${
-                        isChart ? 'bg-[#ffffff] p-3' : 'bg-[#0a0a0a]'
+                      className={`relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] ${
+                        isChart ? 'bg-[#f5f4f0] p-2.5' : 'bg-[#040507]'
                       }`}
                     >
                       <img
@@ -186,29 +186,29 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
                           isChart ? 'rounded-md object-contain' : 'object-cover'
                         }`}
                       />
-                      <div className="absolute left-3 top-3">
-                        <TierBadge tier={p.tier} light />
-                      </div>
                     </div>
                     <div className="flex flex-1 flex-col p-5">
-                      <div className="flex items-center justify-between gap-2 font-mono-tech text-[10px] text-[#595959]">
-                        <span className="font-medium text-[#d92b21]">{p.category}</span>
-                        <span className="tabular-nums">{p.date}</span>
+                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[10px]">
+                        <TierBadge tier={p.tier} />
+                        <span className="tabular-nums text-white/45">{p.date}</span>
                       </div>
-                      <div className="mt-2 flex items-start justify-between gap-2">
-                        <h3 className="text-base font-medium leading-snug text-[#0a0a0a] transition group-hover:text-[#d92b21]">
+                      <div className="mt-3 flex items-center justify-between gap-2 font-mono-tech text-[10px]">
+                        <span className="font-medium text-[#91c4ff]">{p.category}</span>
+                      </div>
+                      <div className="mt-1 flex items-start justify-between gap-2">
+                        <h3 className="text-base font-medium leading-snug text-[#f5f4f0] transition group-hover:text-[#91c4ff]">
                           {p.name}
                         </h3>
-                        <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[#6b6b6b] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#d92b21]" />
+                        <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-white/35 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#91c4ff]" />
                       </div>
-                      <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-[#404040]">
+                      <p className="mt-1.5 line-clamp-2 text-[13px] font-light leading-relaxed text-[#a1a1a1]">
                         {p.tagline}
                       </p>
-                      <div className="mt-auto flex items-baseline justify-between gap-3 border-t border-[#0a0a0a]/10 pt-3.5">
-                        <span className="font-mono-tech text-sm font-medium tabular-nums text-[#0a0a0a]">
+                      <div className="mt-auto flex items-baseline justify-between gap-3 border-t border-white/[0.08] pt-3.5">
+                        <span className="font-mono-tech text-sm font-medium tabular-nums text-[#f5f4f0]">
                           {p.headlineMetric}
                         </span>
-                        <span className="truncate font-mono-tech text-[10px] text-[#595959]">
+                        <span className="truncate font-mono-tech text-[10px] text-[#e8b996]/90">
                           {p.headlineLabel}
                         </span>
                       </div>
@@ -219,31 +219,31 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
             })}
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl border border-[#0a0a0a]/12 bg-[#ffffff]">
+          <div className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#090a0e]">
             {filtered.map((p, idx) => (
               <button
                 key={p.id}
                 onClick={() => openProject(p)}
-                className="group grid w-full grid-cols-12 items-center gap-4 border-b border-[#0a0a0a]/10 px-4 py-4 text-left transition last:border-b-0 hover:bg-[#f2f2f2]"
+                className="group grid w-full grid-cols-12 items-center gap-4 border-b border-white/[0.07] px-4 py-4 text-left transition last:border-b-0 hover:bg-white/[0.03]"
               >
-                <span className="col-span-1 hidden font-mono-tech text-[11px] tabular-nums text-[#6b6b6b] sm:block">
+                <span className="col-span-1 hidden font-mono-tech text-[11px] tabular-nums text-white/35 sm:block">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <div className="col-span-8 sm:col-span-5">
-                  <div className="font-medium text-[#0a0a0a] transition group-hover:text-[#d92b21]">
+                  <div className="font-medium text-[#f5f4f0] transition group-hover:text-[#91c4ff]">
                     {p.name}
                   </div>
-                  <div className="mt-0.5 text-xs text-[#595959]">{p.tagline}</div>
+                  <div className="mt-0.5 text-xs font-light text-[#a1a1a1]">{p.tagline}</div>
                 </div>
                 <div className="hidden sm:col-span-2 sm:block">
-                  <TierBadge tier={p.tier} light />
+                  <TierBadge tier={p.tier} />
                 </div>
-                <div className="col-span-3 font-mono-tech text-xs font-medium tabular-nums text-[#0a0a0a] sm:col-span-2">
+                <div className="col-span-3 font-mono-tech text-xs font-medium tabular-nums text-[#f5f4f0] sm:col-span-2">
                   {p.headlineMetric}
                 </div>
                 <div className="col-span-1 flex justify-end sm:col-span-2 sm:items-center sm:gap-3">
-                  <span className="hidden font-mono-tech text-[10px] text-[#595959] md:inline">{p.date}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#6b6b6b] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#d92b21]" />
+                  <span className="hidden font-mono-tech text-[10px] text-white/40 md:inline">{p.date}</span>
+                  <ArrowUpRight className="h-4 w-4 text-white/35 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#91c4ff]" />
                 </div>
               </button>
             ))}
@@ -251,7 +251,7 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
         )}
       </div>
 
-      {/* Case Study Slide-Over Drawer */}
+      {/* Case Study Slide-Over Drawer (Obsidian) */}
       <AnimatePresence>
         {selected && (
           <motion.div
@@ -259,7 +259,7 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 flex justify-end bg-black/55 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm"
           >
             <motion.aside
               initial={{ x: '100%' }}
@@ -267,24 +267,24 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 32, stiffness: 320 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative h-full w-full max-w-2xl overflow-y-auto border-l border-[#0a0a0a]/12 bg-[#ffffff] p-6 text-[#0a0a0a] md:p-9"
+              className="relative h-full w-full max-w-2xl overflow-y-auto border-l border-white/[0.12] bg-[#06070b] p-6 text-[#f5f4f0] md:p-9"
             >
-              <div className="flex items-start justify-between gap-4 border-b border-[#0a0a0a]/12 pb-5">
+              <div className="flex items-start justify-between gap-4 border-b border-white/[0.1] pb-5">
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <TierBadge tier={selected.tier} light />
-                    <span className="font-mono-tech text-[10px] text-[#595959]">
+                    <TierBadge tier={selected.tier} />
+                    <span className="font-mono-tech text-[10px] text-[#a1a1a1]">
                       {selected.category} · {selected.date}
                     </span>
                   </div>
-                  <h3 className="mt-3 text-2xl font-medium tracking-tight text-[#0a0a0a] md:text-3xl">
+                  <h3 className="mt-3 text-2xl font-normal tracking-tight text-[#f5f4f0] md:text-3xl">
                     {selected.name}
                   </h3>
-                  <p className="mt-1 text-sm text-[#595959]">{selected.tagline}</p>
+                  <p className="mt-1 text-sm font-light text-[#a1a1a1]">{selected.tagline}</p>
                 </div>
                 <button
                   onClick={() => setSelected(null)}
-                  className="shrink-0 rounded-full border border-[#0a0a0a]/18 p-2 text-[#0a0a0a] transition hover:border-[#d92b21] hover:text-[#d92b21]"
+                  className="shrink-0 rounded-full border border-white/[0.18] p-2 text-[#f5f4f0] transition hover:border-[#91c4ff] hover:text-[#91c4ff]"
                   aria-label="Close case study"
                 >
                   <X className="h-4 w-4" />
@@ -292,8 +292,12 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
               </div>
 
               {selected.images.length > 0 && (
-                <div className="mt-6 shrink-0 overflow-hidden rounded-xl border border-[#0a0a0a]/12 bg-[#f2f2f2]">
-                  <div className="flex h-[280px] w-full items-center justify-center bg-[#f2f2f2] p-2 sm:h-[320px]">
+                <div className="mt-6 shrink-0 overflow-hidden rounded-xl border border-white/[0.1] bg-[#0c0e14]">
+                  <div
+                    className={`flex h-[280px] w-full items-center justify-center p-2.5 sm:h-[320px] ${
+                      LIGHT_CHART_IDS.has(selected.id) ? 'bg-[#f5f4f0]' : 'bg-[#040507]'
+                    }`}
+                  >
                     <img
                       src={selected.images[imgIdx % selected.images.length]}
                       alt={`${selected.name} plate ${imgIdx + 1}`}
@@ -301,21 +305,21 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
                     />
                   </div>
                   {selected.images.length > 1 && (
-                    <div className="flex items-center justify-between border-t border-[#0a0a0a]/10 bg-[#ffffff] px-4 py-2.5">
+                    <div className="flex items-center justify-between border-t border-white/[0.08] bg-[#090a0e] px-4 py-2.5">
                       <button
                         onClick={() =>
                           setImgIdx((i) => (i - 1 + selected.images.length) % selected.images.length)
                         }
-                        className="rounded-md p-1.5 text-[#0a0a0a] transition hover:bg-[#f2f2f2]"
+                        className="rounded-md p-1.5 text-[#f5f4f0] transition hover:bg-white/[0.08]"
                       >
                         <ChevronLeft className="h-4 w-4" />
                       </button>
-                      <span className="font-mono-tech text-[10px] tabular-nums text-[#595959]">
+                      <span className="font-mono-tech text-[10px] tabular-nums text-[#a1a1a1]">
                         Plate {(imgIdx % selected.images.length) + 1} / {selected.images.length}
                       </span>
                       <button
                         onClick={() => setImgIdx((i) => (i + 1) % selected.images.length)}
-                        className="rounded-md p-1.5 text-[#0a0a0a] transition hover:bg-[#f2f2f2]"
+                        className="rounded-md p-1.5 text-[#f5f4f0] transition hover:bg-white/[0.08]"
                       >
                         <ChevronRight className="h-4 w-4" />
                       </button>
@@ -324,13 +328,13 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
                 </div>
               )}
 
-              <p className="mt-6 text-[15px] leading-relaxed text-[#262626]">{selected.summary}</p>
+              <p className="mt-6 text-[15px] font-light leading-relaxed text-[#d6d6d2]">{selected.summary}</p>
 
-              <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-[#0a0a0a]/12 py-5 sm:grid-cols-3">
+              <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-white/[0.09] py-5 sm:grid-cols-3">
                 {selected.metrics.map((m) => (
                   <div key={m.label}>
-                    <div className="font-mono-tech text-[10px] text-[#595959]">{m.label}</div>
-                    <div className="mt-1 font-mono-tech text-xs font-medium tabular-nums text-[#0a0a0a]">
+                    <div className="font-mono-tech text-[10px] text-white/45">{m.label}</div>
+                    <div className="mt-1 font-mono-tech text-xs font-medium tabular-nums text-[#f5f4f0]">
                       {m.value}
                     </div>
                   </div>
@@ -338,11 +342,11 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
               </div>
 
               <div className="mt-6">
-                <h4 className="font-mono-tech text-[11px] font-medium text-[#d92b21]">Technical architecture</h4>
+                <h4 className="font-mono-tech text-[11px] font-medium text-[#91c4ff]">Technical architecture</h4>
                 <ul className="mt-3 space-y-2.5">
                   {selected.architecture.map((line, i) => (
-                    <li key={i} className="flex gap-3 text-[13.5px] leading-relaxed text-[#262626]">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d92b21]" />
+                    <li key={i} className="flex gap-3 text-[13.5px] font-light leading-relaxed text-[#d4d4d0]">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#91c4ff]" />
                       <span>{line}</span>
                     </li>
                   ))}
@@ -350,13 +354,13 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
               </div>
 
               {selected.caveat && (
-                <div className="mt-6 flex gap-3 rounded-xl border border-[#0a0a0a]/14 bg-[#f2f2f2] p-4 text-xs leading-relaxed text-[#262626]">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#d92b21]" />
+                <div className="mt-6 flex gap-3 rounded-xl border border-[#e8b996]/30 bg-[#e8b996]/[0.06] p-4 text-xs leading-relaxed text-[#e8d8ca]">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#e8b996]" />
                   <span>{selected.caveat}</span>
                 </div>
               )}
 
-              <div className="mt-7 flex flex-wrap gap-3 border-t border-[#0a0a0a]/12 pb-4 pt-6">
+              <div className="mt-7 flex flex-wrap gap-3 border-t border-white/[0.09] pb-4 pt-6">
                 {selected.videoTimestamp !== undefined && (
                   <button
                     onClick={() => {
@@ -364,7 +368,7 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
                       setSelected(null);
                       onJumpVideo(ts);
                     }}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#d92b21] px-5 py-2.5 font-mono-tech text-xs font-medium text-[#ffffff] transition hover:bg-[#b8231a]"
+                    className="pill-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono-tech text-xs font-medium"
                   >
                     <Play className="h-3.5 w-3.5 fill-current" /> Watch in reel
                   </button>
@@ -374,7 +378,7 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
                     href={selected.repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#0a0a0a]/20 bg-[#ffffff] px-5 py-2.5 font-mono-tech text-xs text-[#0a0a0a] transition hover:border-[#0a0a0a]"
+                    className="pill-ghost inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono-tech text-xs"
                   >
                     Open repository <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>

@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
 
 const NAV_SECTIONS = [
-  { id: 'top', label: 'Stage' },
+  { id: 'top', label: 'Orbit' },
+  { id: 'stage-3d', label: 'CAD' },
   { id: 'main-works', label: 'Main' },
+  { id: 'evidence', label: 'Proof' },
   { id: 'labs', label: 'Labs' },
   { id: 'secondary', label: 'Also' },
-  { id: 'reel', label: 'Reel' },
   { id: 'other-projects', label: 'Other' },
-  { id: 'timeline', label: 'Log' },
+  { id: 'faq', label: 'Notes' },
   { id: 'dossier', label: 'PDF' },
 ];
 
@@ -35,8 +36,11 @@ export const ScrollProgressHUD: React.FC<{ onNavigate: (id: string) => void }> =
 
   return (
     <>
-      <div className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[2px] bg-[#0a0a0a]/8">
-        <div className="scroll-progress-bar h-full w-full origin-left scale-x-0 bg-[#d92b21]" />
+      <div className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[2px] bg-white/[0.04]">
+        <div
+          className="scroll-progress-bar h-full w-full origin-left scale-x-0"
+          style={{ background: 'linear-gradient(90deg, #3884ff, #91c4ff, #e8b996)' }}
+        />
       </div>
 
       <aside
@@ -52,10 +56,10 @@ export const ScrollProgressHUD: React.FC<{ onNavigate: (id: string) => void }> =
               className="group flex items-center gap-2 focus:outline-none"
             >
               <span
-                className={`rounded bg-[#ffffff]/90 px-1.5 py-0.5 font-mono-tech text-[9px] uppercase tracking-[0.12em] backdrop-blur-sm transition ${
+                className={`rounded px-1.5 py-0.5 font-mono-tech text-[9px] uppercase tracking-[0.12em] transition ${
                   isActive
-                    ? 'translate-x-0 text-[#d92b21] opacity-100'
-                    : 'translate-x-1 text-[#595959] opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                    ? 'translate-x-0 text-[#91c4ff] opacity-100'
+                    : 'translate-x-1 text-white/45 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
                 }`}
               >
                 {label}
@@ -63,8 +67,8 @@ export const ScrollProgressHUD: React.FC<{ onNavigate: (id: string) => void }> =
               <span
                 className={`block h-[2px] rounded-full transition-all duration-300 ${
                   isActive
-                    ? 'w-6 bg-[#d92b21]'
-                    : 'w-2 bg-[#0a0a0a]/25 group-hover:w-4 group-hover:bg-[#0a0a0a]/60'
+                    ? 'w-6 bg-[#91c4ff]'
+                    : 'w-2 bg-white/22 group-hover:w-4 group-hover:bg-white/55'
                 }`}
               />
             </button>

@@ -19,39 +19,39 @@ export const PdfSection: React.FC = () => {
   const current = SPREADS[idx];
 
   return (
-    <section id="dossier" className="surface-stone relative z-10 border-t border-[#0a0a0a]/10 py-24 md:py-32">
+    <section id="dossier" className="void-bg relative z-10 border-t border-white/[0.08] py-24 md:py-32">
       <div className="mx-auto max-w-[1400px] px-5 md:px-12">
         <div className="section-reveal grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-2 font-mono-tech text-[12px] text-[#595959]">
-              <FileText className="h-3.5 w-3.5 text-[#d92b21]" /> Archival print monograph · A4 landscape
+            <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#91c4ff]">
+              <FileText className="h-3.5 w-3.5 text-[#91c4ff]" /> Archival print monograph · A4 landscape
             </div>
-            <h2 className="mt-3 text-3xl font-medium tracking-tight text-[#0a0a0a] md:text-5xl">
-              Twelve-page focused dossier
+            <h2 className="mt-3 text-4xl font-normal tracking-[-0.035em] text-[#f5f4f0] md:text-5xl">
+              Twelve-page <span className="font-serif-accent text-ice-soft">focused dossier</span>
             </h2>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#262626]">
-              Built around the exact portfolio hierarchy: <strong>PRADYUT 3×3 &amp; SoC</strong>,{' '}
-              <strong>The Pratyaksh Framework</strong>, <strong>CHAKRA</strong>, and <strong>Dhun</strong> upfront,
-              concise secondary spreads for <strong>Dhara</strong> (no repo link) and <strong>Samvaad</strong>,
+            <p className="mt-4 max-w-md text-[15px] font-light leading-relaxed text-[#a1a1a1]">
+              Built around the exact portfolio hierarchy: <strong className="font-medium text-[#f5f4f0]">PRADYUT 3×3 &amp; SoC</strong>,{' '}
+              <strong className="font-medium text-[#f5f4f0]">The Pratyaksh Framework</strong>, <strong className="font-medium text-[#f5f4f0]">CHAKRA</strong>, and <strong className="font-medium text-[#f5f4f0]">Dhun</strong> upfront,
+              concise secondary spreads for <strong className="font-medium text-[#f5f4f0]">Dhara</strong> (no repo link) and <strong className="font-medium text-[#f5f4f0]">Samvaad</strong>,
               plus a compact archive of all 21 other projects.
             </p>
 
-            <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-y border-[#0a0a0a]/14 py-5 font-mono-tech text-xs">
+            <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-y border-white/[0.09] py-5 font-mono-tech text-xs">
               <div>
-                <dt className="text-[10px] text-[#595959]">Format</dt>
-                <dd className="mt-1 font-medium tabular-nums text-[#0a0a0a]">297 × 210 mm · 12 pages</dd>
+                <dt className="text-[10px] text-white/45">Format</dt>
+                <dd className="mt-1 font-medium tabular-nums text-[#f5f4f0]">297 × 210 mm · 12 pages</dd>
               </div>
               <div>
-                <dt className="text-[10px] text-[#595959]">Structure</dt>
-                <dd className="mt-1 font-medium text-[#0a0a0a]">5 Main · 2 Second · 21 Other</dd>
+                <dt className="text-[10px] text-white/45">Structure</dt>
+                <dd className="mt-1 font-medium text-[#f5f4f0]">5 Main · 2 Second · 21 Other</dd>
               </div>
               <div>
-                <dt className="text-[10px] text-[#595959]">Typesetting</dt>
-                <dd className="mt-1 font-medium text-[#0a0a0a]">Vector HTML/SVG → Chrome</dd>
+                <dt className="text-[10px] text-white/45">Typesetting</dt>
+                <dd className="mt-1 font-medium text-[#f5f4f0]">Vector HTML/SVG → Chrome</dd>
               </div>
               <div>
-                <dt className="text-[10px] text-[#595959]">Status</dt>
-                <dd className="mt-1 font-medium text-[#0a0a0a]">Visually audited 12/12</dd>
+                <dt className="text-[10px] text-white/45">Status</dt>
+                <dd className="mt-1 font-medium text-[#91c4ff]">Visually audited 12/12</dd>
               </div>
             </dl>
 
@@ -59,7 +59,7 @@ export const PdfSection: React.FC = () => {
               <a
                 href="./media/Pratyaksh_Raj_Maker_Portfolio.pdf"
                 download="Pratyaksh_Raj_Maker_Portfolio_2026.pdf"
-                className="inline-flex items-center gap-2 rounded-full bg-[#d92b21] px-6 py-3 font-mono-tech text-xs font-medium text-[#ffffff] transition hover:bg-[#b8231a]"
+                className="pill-primary inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono-tech text-xs font-medium"
               >
                 <Download className="h-4 w-4" /> Download PDF
               </a>
@@ -67,7 +67,7 @@ export const PdfSection: React.FC = () => {
                 href="./media/Pratyaksh_Raj_Maker_Portfolio.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#0a0a0a]/20 bg-[#ffffff] px-6 py-3 font-mono-tech text-xs font-medium text-[#0a0a0a] transition hover:border-[#0a0a0a]"
+                className="pill-ghost inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono-tech text-xs font-medium"
               >
                 Open fullscreen <ExternalLink className="h-3.5 w-3.5" />
               </a>
@@ -75,12 +75,12 @@ export const PdfSection: React.FC = () => {
           </div>
 
           <div className="depth-perspective lg:col-span-7">
-            <div className="plate-shadow relative overflow-hidden rounded-2xl border border-[#0a0a0a]/16 bg-[#0a0a0a]">
-              <div className="relative aspect-[297/210] w-full bg-[#141414]">
+            <div className="relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#06070b] shadow-[0_32px_90px_-34px_rgba(56,132,255,0.22)]">
+              <div className="relative aspect-[297/210] w-full bg-[#090a0e]">
                 <DepthCard3D
-                  maxTilt={3.2}
+                  maxTilt={3.0}
                   glareOpacity={0.08}
-                  glareColor="rgba(255,255,255,0.28)"
+                  glareColor="rgba(145,196,255,0.28)"
                   className="h-full w-full"
                 >
                   <AnimatePresence mode="wait">
@@ -99,7 +99,7 @@ export const PdfSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIdx((i) => (i - 1 + SPREADS.length) % SPREADS.length)}
-                  className="absolute left-3 top-1/2 z-30 -translate-y-1/2 rounded-full border border-white/22 bg-[#0a0a0a]/85 p-2 text-[#ffffff] backdrop-blur-md transition hover:border-[#d92b21] hover:bg-[#d92b21]"
+                  className="absolute left-3 top-1/2 z-30 -translate-y-1/2 rounded-full border border-white/20 bg-[#06070b]/90 p-2 text-[#f5f4f0] transition hover:border-[#f5f4f0] hover:bg-[#f5f4f0] hover:text-[#060607]"
                   aria-label="Previous spread"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -107,16 +107,16 @@ export const PdfSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIdx((i) => (i + 1) % SPREADS.length)}
-                  className="absolute right-3 top-1/2 z-30 -translate-y-1/2 rounded-full border border-white/22 bg-[#0a0a0a]/85 p-2 text-[#ffffff] backdrop-blur-md transition hover:border-[#d92b21] hover:bg-[#d92b21]"
+                  className="absolute right-3 top-1/2 z-30 -translate-y-1/2 rounded-full border border-white/20 bg-[#06070b]/90 p-2 text-[#f5f4f0] transition hover:border-[#f5f4f0] hover:bg-[#f5f4f0] hover:text-[#060607]"
                   aria-label="Next spread"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="relative z-30 flex flex-wrap items-center justify-between gap-3 border-t border-white/12 bg-[#0a0a0a] px-4 py-3">
-                <span className="font-mono-tech text-[11px] text-[#ffffff]">
-                  <span className="text-[#ff594f]">Page {current.page} / 12</span> · {current.label}
+              <div className="relative z-30 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.09] bg-[#06070b] px-4 py-3">
+                <span className="font-mono-tech text-[11px] text-[#f5f4f0]">
+                  <span className="text-[#91c4ff]">Page {current.page} / 12</span> · {current.label}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {SPREADS.map((sp, i) => (
@@ -124,10 +124,10 @@ export const PdfSection: React.FC = () => {
                       type="button"
                       key={sp.page}
                       onClick={() => setIdx(i)}
-                      className={`rounded px-2 py-1 font-mono-tech text-[10px] tabular-nums transition ${
+                      className={`rounded-full px-2.5 py-1 font-mono-tech text-[10px] tabular-nums transition ${
                         i === idx
-                          ? 'bg-[#d92b21] font-medium text-[#ffffff]'
-                          : 'bg-white/8 text-[#a3a3a3] hover:bg-white/16 hover:text-white'
+                          ? 'bg-[#f5f4f0] font-medium text-[#060607]'
+                          : 'bg-white/[0.07] text-[#a1a1a1] hover:bg-white/[0.14] hover:text-[#f5f4f0]'
                       }`}
                     >
                       {sp.page}

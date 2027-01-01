@@ -1,39 +1,40 @@
 @import "tailwindcss";
 
-/* tasteskill 2.5 dealt palette: white-signal-red + Chivo / Chivo Mono (hardware, tech) */
+/* dharaa.space-inspired pure-void dual-temperature design system */
 :root {
-  --p-bg: #ffffff;
-  --p-surface: #f2f2f2;
-  --p-ink: #0a0a0a;
-  --p-muted: #595959;
-  --p-accent: #d92b21;
-  --p-accent-ink: #ffffff;
-  --p-action: #d92b21;
-  --p-action-ink: #ffffff;
-  --p-inv-bg: #0a0a0a;
-  --p-inv-surface: #141414;
-  --p-inv-ink: #ffffff;
-  --p-inv-muted: #a3a3a3;
-  --p-inv-accent: #d92b21;
-  --p-inv-accent-ink: #ffffff;
-  --line: rgba(10, 10, 10, 0.12);
-  --line-strong: rgba(10, 10, 10, 0.22);
-  --line-inv: rgba(255, 255, 255, 0.14);
-  --font-display: "Chivo", system-ui, -apple-system, sans-serif;
-  --font-text: "Chivo", system-ui, -apple-system, sans-serif;
-  --font-mono: "Chivo Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --bg: #000000;
+  --bg-hero: #060607;
+  --surface: #090a0e;
+  --surface-2: #0f1218;
+  --ink: #f5f4f0;
+  --ink-bright: #ffffff;
+  --muted: #a1a1a1;
+  --muted-dim: rgba(255, 255, 255, 0.42);
+  --ice-top: #eef6ff;
+  --ice-mid: #91c4ff;
+  --ice-deep: #3884ff;
+  --amber: #e8b996;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-pixel: "Pixelify Sans", "Geist Mono", monospace;
+  --font-script: "Caveat", cursive;
 }
 
 html {
-  font-family: var(--font-text);
-  background-color: var(--p-bg);
-  color: var(--p-ink);
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--ink);
   scroll-behavior: auto; /* Managed cleanly by Lenis */
 }
 
-.font-editorial {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
+.font-serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 
 .font-mono-tech {
@@ -41,53 +42,94 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
-/* Solid crisp architectural grounds (no expensive full-viewport alpha blending!) */
-.surface-white {
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Signature dual-temperature editorial gradients */
+.text-ice {
+  background: linear-gradient(180deg, #eef6ff 0%, #91c4ff 55%, #3884ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-ice-soft {
+  background: linear-gradient(180deg, #ffffff 0%, #e6f1ff 50%, #a7c4e6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Deep obsidian surface planes */
+.void-bg {
+  background-color: #000000;
+}
+
+.void-deep {
+  background: linear-gradient(180deg, #050608 0%, #020307 52%, #000000 100%);
+}
+
+.void-card {
+  background-color: rgba(10, 11, 16, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Signature bone-white luminous pill CTA */
+.pill-primary {
+  background-color: #f5f4f0;
+  color: #060607;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 14px 40px -10px rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease;
+}
+.pill-primary:hover {
   background-color: #ffffff;
-  background-image:
-    linear-gradient(rgba(10, 10, 10, 0.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(10, 10, 10, 0.032) 1px, transparent 1px);
-  background-size: 96px 96px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 18px 46px -8px rgba(145, 196, 255, 0.42);
+  transform: translateY(-1px);
 }
 
-.surface-white-hero {
-  background-color: transparent;
-  background-image:
-    linear-gradient(rgba(10, 10, 10, 0.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(10, 10, 10, 0.032) 1px, transparent 1px);
-  background-size: 96px 96px;
+.pill-ghost {
+  background-color: rgba(9, 10, 14, 0.85);
+  color: #e5e5e5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
-
-.surface-stone {
-  background-color: #f2f2f2;
-  background-image:
-    linear-gradient(rgba(10, 10, 10, 0.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(10, 10, 10, 0.032) 1px, transparent 1px);
-  background-size: 96px 96px;
-}
-
-/* Opaque dark band for cinema / reel / manifesto / footer */
-.surface-dark {
-  background-color: #0a0a0a;
+.pill-ghost:hover {
+  border-color: rgba(145, 196, 255, 0.45);
+  background-color: rgba(18, 22, 34, 0.92);
   color: #ffffff;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 96px 96px;
 }
 
-/* Subtle elevation rim (clean industrial hardware aesthetic, zero neon glow) */
-.plate-shadow {
-  box-shadow: 0 18px 48px rgba(10, 10, 10, 0.09);
+/* Floating centered pill navigation glass rim */
+.nav-pill {
+  background-color: rgba(10, 10, 14, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 20px 50px -16px rgba(0, 0, 0, 0.85);
 }
 
-.plate-shadow-dark {
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+/* Active blue gradient top bar (FAQ & focus decks) */
+.active-ice-bar {
+  background: linear-gradient(90deg, rgba(145, 196, 255, 0.85), rgba(77, 142, 230, 0.42), transparent);
 }
 
-/* Living GPU-composited motion (transform/opacity only) */
+.depth-perspective {
+  perspective: 1200px;
+}
+
+/* Living GPU-composited motion */
 @keyframes eqPulse {
-  0%, 100% { transform: scaleY(0.22); }
+  0%, 100% { transform: scaleY(0.24); }
   50% { transform: scaleY(1); }
 }
 .eq-bar {
@@ -105,25 +147,12 @@ html {
   animation: signalFlow 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
-@keyframes scrollCue {
-  0%, 100% { transform: translateY(0); opacity: 0.5; }
-  50% { transform: translateY(6px); opacity: 1; }
-}
-.scroll-cue {
-  animation: scrollCue 2.2s ease-in-out infinite;
-}
-
-.depth-perspective {
-  perspective: 1200px;
-}
-
-/* Marquee */
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 .animate-marquee {
-  animation: marquee 42s linear infinite;
+  animation: marquee 44s linear infinite;
 }
 .animate-marquee:hover {
   animation-play-state: paused;
@@ -132,8 +161,7 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .eq-bar,
-  .signal-dot,
-  .scroll-cue {
+  .signal-dot {
     animation: none !important;
   }
   .scroll-progress-bar {
@@ -141,26 +169,26 @@ html {
   }
 }
 
-/* Accessible keyboard focus ring in Signal Red */
+/* Accessible keyboard focus ring */
 :focus-visible {
-  outline: 2px solid #d92b21;
+  outline: 2px solid #91c4ff;
   outline-offset: 2px;
 }
 
-/* Minimal monochrome scrollbar */
+/* Minimal dark scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #f2f2f2;
+  background: #000000;
 }
 ::-webkit-scrollbar-thumb {
-  background: #b8b8b8;
+  background: #232834;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0a0a0a;
+  background: #91c4ff;
 }
 
 /* Range inputs (labs) */
@@ -168,7 +196,7 @@ input[type="range"].studio-range {
   -webkit-appearance: none;
   appearance: none;
   height: 3px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.16);
   border-radius: 999px;
   outline: none;
 }
@@ -178,7 +206,7 @@ input[type="range"].studio-range::-webkit-slider-thumb {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: #d92b21;
-  border: 2px solid #ffffff;
+  background: #91c4ff;
+  border: 2px solid #000000;
   cursor: pointer;
 }
