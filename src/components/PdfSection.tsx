@@ -122,7 +122,7 @@ export const PdfSection: React.FC = () => {
 
               <div className="relative z-30 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.09] bg-[#06070b] px-4 py-3">
                 <span className="font-mono-tech text-[11px] text-[#f5f4f0]">
-                  <span className="text-[#91c4ff]">Page {current.page} / 23</span> · {current.label}
+                  <span className="text-[#91c4ff]">Page {current.page} / 24</span> · {current.label}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {SPREADS.map((sp, i) => (
