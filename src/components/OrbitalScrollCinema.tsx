@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 interface OrbitalScrollCinemaProps {
@@ -21,7 +21,11 @@ export const OrbitalScrollCinema: React.FC<OrbitalScrollCinemaProps> = ({
   const outerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const progressRef = useRef(0);
-  const [beat, setBeat] = useState(0);
+  const beat0Ref = useRef<HTMLDivElement>(null);
+  const beat1Ref = useRef<HTMLDivElement>(null);
+  const beat2Ref = useRef<HTMLDivElement>(null);
+  const beat3Ref = useRef<HTMLDivElement>(null);
+  const cueRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const outer = outerRef.current;
@@ -245,22 +249,52 @@ export const OrbitalScrollCinema: React.FC<OrbitalScrollCinemaProps> = ({
       }
     };
 
+    const bandOpacity = (p: number, inA: number, inB: number, outA: number, outB: number) => {
+      if (p <= inA || p >= outB) return 0;
+      if (p < inB) return smooth(inA, inB, p);
+      if (p > outA) return 1 - smooth(outA, outB, p);
+      return 1;
+    };
+
+    const applyOverlay = (el: HTMLDivElement | null, o: number, dy: number, interactive = false) => {
+      if (!el) return;
+      el.style.opacity = o.toFixed(3);
+      el.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+      if (interactive) {
+        el.style.pointerEvents = o > 0.35 ? 'auto' : 'none';
+      }
+    };
+
     const updateProgress = () => {
       const rect = outer.getBoundingClientRect();
       const total = Math.max(1, outer.offsetHeight - window.innerHeight);
       const p = clamp(-rect.top / total);
       progressRef.current = p;
-      const b = p < 0.27 ? 0 : p < 0.52 ? 1 : p < 0.76 ? 2 : 3;
-      setBeat((prev) => (prev === b ? prev : b));
+
+      // Disjoint scroll-scrubbed opacity windows — zero overlapping headlines!
+      const o0 = 1 - smooth(0.14, 0.23, p);
+      const o1 = bandOpacity(p, 0.27, 0.33, 0.43, 0.49);
+      const o2 = bandOpacity(p, 0.53, 0.59, 0.69, 0.75);
+      const o3 = smooth(0.79, 0.86, p);
+
+      applyOverlay(beat0Ref.current, o0, -p * 65, true);
+      applyOverlay(beat1Ref.current, o1, (1 - o1) * 18);
+      applyOverlay(beat2Ref.current, o2, (1 - o2) * 18);
+      applyOverlay(beat3Ref.current, o3, (1 - o3) * 18);
+      if (cueRef.current) cueRef.current.style.opacity = (1 - smooth(0.03, 0.11, p)).toFixed(3);
     };
 
+    const onResize = () => { resize(); draw(0, progressRef.current); updateProgress(); };
     window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', () => { resize(); draw(0, progressRef.current); }, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
     updateProgress();
     draw(0, progressRef.current);
 
     if (reduced) {
-      return () => window.removeEventListener('scroll', updateProgress);
+      return () => {
+        window.removeEventListener('scroll', updateProgress);
+        window.removeEventListener('resize', onResize);
+      };
     }
 
     let inView = true;
@@ -291,31 +325,34 @@ export const OrbitalScrollCinema: React.FC<OrbitalScrollCinemaProps> = ({
       obs.disconnect();
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 
   return (
-    <section id="top" ref={outerRef} className="relative h-[300vh] bg-[#060607]">
+    <section id="top" ref={outerRef} className="relative h-[320vh] bg-[#060607]">
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-[#000000]">
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
 
         {/* BEAT 0: Centered Minimalist dharaa-style Hero */}
         <div
-          className={`relative z-10 mx-auto max-w-4xl px-6 text-center transition-all duration-500 ${
-            beat === 0 ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-6 opacity-0'
-          }`}
+          ref={beat0Ref}
+          className="relative z-10 mx-auto max-w-4xl px-6 text-center will-change-[opacity,transform]"
         >
-          <p className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/45">
+          <p className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/50">
             Maker Portfolio · 2025 – 2026
           </p>
           <h1 className="mt-5 text-5xl font-normal leading-[1.03] tracking-[-0.045em] text-[#f5f4f0] sm:text-7xl lg:text-[5.4rem]">
             Pratyaksh Raj
             <span className="mt-1 block">
-              <span className="font-light text-white/55">physics, </span>
+              <span className="font-light text-white/58">physics, </span>
               <span className="font-serif-accent text-ice-soft text-[1.12em]">silicon &amp; code</span>
             </span>
           </h1>
-          <p className="mx-auto mt-6 max-w-xl text-[16px] font-light leading-[1.6] text-[#a1a1a1] sm:text-[17px]">
+          <p
+            className="mx-auto mt-6 max-w-xl text-[16px] font-light leading-[1.62] text-[#c8ced8] sm:text-[17px]"
+            style={{ textShadow: '0 2px 18px rgba(0,0,0,0.85)' }}
+          >
             Physical optical computing, SystemVerilog ASICs, formally proven ODE solvers,
             leak-audited fraud AI, and near-ultrasonic acoustic DSP — built and verified end to end.
           </p>
@@ -341,31 +378,31 @@ export const OrbitalScrollCinema: React.FC<OrbitalScrollCinemaProps> = ({
 
         {/* BEAT 1: Particle Dispersion */}
         <div
-          className={`pointer-events-none absolute inset-x-0 z-10 mx-auto max-w-4xl px-6 text-center transition-all duration-500 ${
-            beat === 1 ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-          }`}
+          ref={beat1Ref}
+          style={{ opacity: 0 }}
+          className="pointer-events-none absolute inset-x-0 z-10 mx-auto max-w-4xl px-6 text-center will-change-[opacity,transform]"
         >
           <h2 className="text-4xl font-normal leading-[1.05] tracking-[-0.04em] text-[#f5f4f0] sm:text-6xl">
             Four disciplines.{' '}
             <span className="font-serif-accent text-ice text-[1.1em]">Zero shortcuts.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-md text-[15px] font-light text-[#a1a1a1]">
+          <p className="mx-auto mt-4 max-w-md text-[15px] font-light text-[#b8c0cc]">
             Pradyut photonics &amp; RTL · The Pratyaksh Framework · CHAKRA · Dhun acoustic modem.
           </p>
         </div>
 
         {/* BEAT 2: Stippled Globe & Arcs (Left-aligned like dharaa.space) */}
         <div
-          className={`pointer-events-none absolute inset-x-0 z-10 mx-auto max-w-[1280px] px-6 md:px-14 transition-all duration-500 ${
-            beat === 2 ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-          }`}
+          ref={beat2Ref}
+          style={{ opacity: 0 }}
+          className="pointer-events-none absolute inset-x-0 z-10 mx-auto max-w-[1280px] px-6 md:px-14 will-change-[opacity,transform]"
         >
           <div className="max-w-lg text-left">
             <h2 className="text-4xl font-normal leading-[1.06] tracking-[-0.04em] text-[#f5f4f0] sm:text-6xl">
               Connecting physics
               <span className="font-serif-accent text-ice block text-[1.12em]">to real silicon.</span>
             </h2>
-            <p className="mt-4 text-[15px] font-light leading-relaxed text-[#a1a1a1]">
+            <p className="mt-4 text-[15px] font-light leading-relaxed text-[#b8c0cc]">
               Every simulation, theorem, benchmark log, and hardware failure published openly side by side.
             </p>
           </div>
@@ -373,9 +410,9 @@ export const OrbitalScrollCinema: React.FC<OrbitalScrollCinemaProps> = ({
 
         {/* BEAT 3: Atmospheric Horizon Rim */}
         <div
-          className={`pointer-events-none absolute inset-x-0 top-[26%] z-10 mx-auto max-w-4xl px-6 text-center transition-all duration-500 ${
-            beat === 3 ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-          }`}
+          ref={beat3Ref}
+          style={{ opacity: 0 }}
+          className="pointer-events-none absolute inset-x-0 top-[30%] z-10 mx-auto max-w-4xl px-6 text-center will-change-[opacity,transform]"
         >
           <h2 className="text-4xl font-normal leading-[1.06] tracking-[-0.04em] text-[#f5f4f0] sm:text-6xl">
             One maker portfolio,{' '}
@@ -383,16 +420,15 @@ export const OrbitalScrollCinema: React.FC<OrbitalScrollCinemaProps> = ({
               built on evidence.
             </span>
           </h2>
-          <p className="mx-auto mt-4 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-white/55">
+          <p className="mx-auto mt-4 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-white/60">
             9.77M 0-error LED bits · 121/121 RTL pass · 0.9982 OOF AUROC
           </p>
         </div>
 
         {/* Subtle bottom scroll indicator on Beat 0 */}
         <div
-          className={`pointer-events-none absolute bottom-6 left-1/2 z-10 -translate-x-1/2 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-white/40 transition-opacity duration-300 ${
-            beat === 0 ? 'opacity-100' : 'opacity-0'
-          }`}
+          ref={cueRef}
+          className="pointer-events-none absolute bottom-6 left-1/2 z-10 -translate-x-1/2 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-white/45"
         >
           Scroll to descend through orbit
         </div>

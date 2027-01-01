@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Download, ExternalLink, FileText } from 'lucide-react';
 import { DepthCard3D } from './DepthCard3D';
@@ -17,6 +17,14 @@ const SPREADS = [
 export const PdfSection: React.FC = () => {
   const [idx, setIdx] = useState(0);
   const current = SPREADS[idx];
+
+  // Preload all PDF spread images so pagination flips instantaneously
+  useEffect(() => {
+    SPREADS.forEach((sp) => {
+      const img = new Image();
+      img.src = sp.src;
+    });
+  }, []);
 
   return (
     <section id="dossier" className="void-bg relative z-10 border-t border-white/[0.08] py-24 md:py-32">

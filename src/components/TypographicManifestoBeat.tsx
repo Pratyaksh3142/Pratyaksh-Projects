@@ -19,10 +19,10 @@ export const TypographicManifestoBeat: React.FC = () => {
 
   return (
     <section className="void-bg relative overflow-hidden border-t border-white/[0.06] py-32 md:py-44">
-      <div className="mx-auto max-w-4xl px-6 text-center">
-        <h2 className="text-4xl font-normal leading-[1.12] tracking-[-0.04em] text-[#f5f4f0] sm:text-6xl md:text-[4.4rem]">
+      <div className="mx-auto max-w-6xl px-6 text-center">
+        <h2 className="mx-auto max-w-4xl text-4xl font-normal leading-[1.16] tracking-[-0.04em] text-[#f5f4f0] sm:text-6xl md:text-[4.4rem]">
           Built from first principles.
-          <span className="mt-2 block">
+          <span className="mt-5 block sm:mt-7">
             <span className="font-serif-accent text-ice text-[1.1em]">Proven in </span>
             <span className="relative inline-block">
               <span className="font-serif-accent text-white/30">slides.</span>
@@ -42,8 +42,8 @@ export const TypographicManifestoBeat: React.FC = () => {
               </svg>
               {/* Handwritten warm amber annotation above */}
               <span
-                className="font-script absolute -right-6 -top-10 -rotate-8 text-5xl font-semibold tracking-wide text-[#e8b996] sm:-right-8 sm:-top-12 sm:text-6xl"
-                style={{ filter: 'drop-shadow(0 0 24px rgba(232,185,150,0.4))' }}
+                className="font-script absolute -right-8 -top-7 -rotate-6 text-4xl font-semibold tracking-wide text-[#e8b996] sm:-right-12 sm:-top-8 sm:text-5xl"
+                style={{ filter: 'drop-shadow(0 0 22px rgba(232,185,150,0.42))' }}
               >
                 hardware
               </span>
@@ -51,14 +51,14 @@ export const TypographicManifestoBeat: React.FC = () => {
           </span>
         </h2>
 
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono-tech text-[10.5px] uppercase tracking-[0.2em] text-white/38 sm:text-[11px]">
+        <div className="mt-14 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-white/40 sm:text-[10.5px]">
           {CORRIDORS.map((c) => (
             <React.Fragment key={c}>
-              <span>{c}</span>
+              <span className="whitespace-nowrap">{c}</span>
               <span className="text-white/20">·</span>
             </React.Fragment>
           ))}
-          <span className="min-w-[116px] text-left font-medium text-[#f5f4f0]">
+          <span className="inline-block min-w-[104px] whitespace-nowrap text-left font-medium text-[#f5f4f0]">
             {FINAL_WORDS[wordIdx]}
           </span>
         </div>
