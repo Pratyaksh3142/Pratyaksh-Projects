@@ -4,15 +4,15 @@ import { ChevronLeft, ChevronRight, Download, ExternalLink, FileText } from 'luc
 import { DepthCard3D } from './DepthCard3D';
 
 const SPREADS = [
-  { page: '01', label: 'Cover', src: './assets/pdf_preview_01.jpg?v=25p1' },
-  { page: '02', label: 'Dossier Index', src: './assets/pdf_preview_02.jpg?v=25p1' },
-  { page: '05', label: 'LEDs, Fibers & Wave', src: './assets/pdf_preview_05.jpg?v=25p1' },
-  { page: '06', label: '3D-Printed Parts', src: './assets/pdf_preview_13.jpg?v=25p1' },
-  { page: '08', label: 'Top 02 · Dhara & .lipi', src: './assets/pdf_preview_06.jpg?v=25p1' },
-  { page: '13', label: 'Dhara UI & .lipi Editor', src: './assets/pdf_preview_09.jpg?v=25p1' },
-  { page: '14', label: 'Dhara Telemetry Layers', src: './assets/pdf_preview_11.jpg?v=25p1' },
-  { page: '15', label: 'Private IP · Samvaad UI', src: './assets/pdf_preview_10.jpg?v=25p1' },
-  { page: '22', label: 'PAARTH & Abhigyan', src: './assets/pdf_preview_12.jpg?v=25p1' },
+  { page: '01', label: 'Cover', src: './assets/pdf_preview_01.jpg?v=25p2' },
+  { page: '02', label: 'Dossier Index', src: './assets/pdf_preview_02.jpg?v=25p2' },
+  { page: '05', label: 'LEDs, Fibers & Wave', src: './assets/pdf_preview_05.jpg?v=25p2' },
+  { page: '06', label: '3D-Printed Parts', src: './assets/pdf_preview_13.jpg?v=25p2' },
+  { page: '08', label: 'Top 02 · Dhara & .lipi', src: './assets/pdf_preview_06.jpg?v=25p2' },
+  { page: '09', label: 'Dhara UI & .lipi Editor', src: './assets/pdf_preview_09.jpg?v=25p2' },
+  { page: '10', label: 'Dhara Telemetry Layers', src: './assets/pdf_preview_11.jpg?v=25p2' },
+  { page: '15', label: 'Private IP · Samvaad UI', src: './assets/pdf_preview_10.jpg?v=25p2' },
+  { page: '22', label: 'PAARTH & Abhigyan', src: './assets/pdf_preview_12.jpg?v=25p2' },
 ];
 
 export const PdfSection: React.FC = () => {

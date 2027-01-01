@@ -311,10 +311,10 @@ def build_html() -> str:
         <span>PAGES</span><span>SECTION</span><span>INCLUDED BUILDS &amp; VISUALS</span><span style="text-align:right;">STATUS</span>
       </div>
       <div class="toc-row"><span class="toc-pg">03–07</span><strong>Top 01 · Pradyut (CAD + Optics + Prints + SoC)</strong><span class="body">9 CAD/proof plates + 8 real LED/fiber/wave + 8 cropped 3D-printed parts + 6 SoC RTL plates</span><span class="toc-tag">HW + FAB + RTL</span></div>
-      <div class="toc-row"><span class="toc-pg">08</span><strong>Top 02 · Dhara (.lipi DSL)</strong><span class="body">Live wildfire globe + dharaa.space link + verbatim .lipi examples (DSL only)</span><span class="toc-tag">PRIVATE IP</span></div>
-      <div class="toc-row"><span class="toc-pg">09–10</span><strong>Top 03 · Pratyaksh Framework</strong><span class="body">Zenodo DOI 23012055, 5 Lean 4 theorems, all 6 Dahlquist / scaling / state plates</span><span class="toc-tag">PUBLISHED</span></div>
-      <div class="toc-row"><span class="toc-pg">11–12</span><strong>Art Films · Cinema Studio</strong><span class="body">Bihar Chronicles (4 monument plates) · LET THERE (2 plates) · 3 companion shorts (6 plates)</span><span class="toc-tag">12 PLATES</span></div>
-      <div class="toc-row"><span class="toc-pg">13–15</span><strong>Private IP Captures Only</strong><span class="body">Dhara UI &amp; satellite/vector layers (12 images · dharaa.space) &amp; Samvaad Android UI (7 screens)</span><span class="toc-tag">SOURCE CLOSED</span></div>
+      <div class="toc-row"><span class="toc-pg">08–10</span><strong>Top 02 · Dhara (.lipi DSL &amp; Captures)</strong><span class="body">Wildfire globe, dharaa.space, verbatim .lipi + 12 UI/telemetry captures right alongside</span><span class="toc-tag">PRIVATE IP</span></div>
+      <div class="toc-row"><span class="toc-pg">11–12</span><strong>Top 03 · Pratyaksh Framework</strong><span class="body">Zenodo DOI 23012055, 5 Lean 4 theorems, all 6 Dahlquist / scaling / state plates</span><span class="toc-tag">PUBLISHED</span></div>
+      <div class="toc-row"><span class="toc-pg">13–14</span><strong>Art Films · Cinema Studio</strong><span class="body">Bihar Chronicles (4 monument plates) · LET THERE (2 plates) · 3 companion shorts (6 plates)</span><span class="toc-tag">12 PLATES</span></div>
+      <div class="toc-row"><span class="toc-pg">15</span><strong>Private IP · Samvaad App UI</strong><span class="body">7 real Samvaad Android screenshots only (zero brand boards, zero public repo)</span><span class="toc-tag">SOURCE CLOSED</span></div>
       <div class="toc-row"><span class="toc-pg">16–17</span><strong>Featured Archive · CHAKRA &amp; Dhun</strong><span class="body">CHAKRA v10 audit &amp; v3 ROC · Dhun 16-MFSK spectrogram, packet frame &amp; CRC-16</span><span class="toc-tag">PROTOTYPE/HW</span></div>
       <div class="toc-row"><span class="toc-pg">18–22</span><strong>Extended Archive (21 Builds)</strong><span class="body">Buddha (4), Rocket (1), ApexHorizon (4), OmniSim/WebGPU/Origami (6), Sensing/Audio/ONN (6), Systems (2)</span><span class="toc-tag">23 PLATES</span></div>
       <div class="toc-row"><span class="toc-pg">23–24</span><strong>Complete Document Appendix</strong><span class="body">All 29 repository READMEs + 3 .lipi files faithfully indexed &amp; excerpted verbatim</span><span class="toc-tag">32 DOCS</span></div>
@@ -471,7 +471,7 @@ def build_html() -> str:
         {fig("dhara_wildfire.jpg", "Dhara Live 3D Globe — NASA EONET [wildfire_vectors] Layer", height="92mm", badge="PRIVATE IP")}
         <div class="card">
           <p class="body">Planetary geospatial intelligence platform centered on <strong>.lipi (LiPi-DSL, Sanskrit “script”)</strong> — an invented INI-style declarative format unifying satellite feeds, SAR radar, terrain elevation, and simulation specs. Same grammar extends to <strong>CHAKRA</strong> &amp; <strong>OmniSim</strong>.</p>
-          <div class="caveat" style="margin-top:2.2mm;"><strong>Closed-Source Notice:</strong> Live website: <strong>https://dharaa.space</strong>. Source repository and internal engine remain strictly private intellectual property — only standalone <span class="mono">.lipi</span> DSL examples and UI captures appear (Pages 13–14).</div>
+          <div class="caveat" style="margin-top:2.2mm;"><strong>Closed-Source Notice:</strong> Live website: <strong>https://dharaa.space</strong>. Source repository and internal engine remain strictly private intellectual property — only standalone <span class="mono">.lipi</span> DSL examples and UI captures appear on the next two spreads (Pages 09–10).</div>
         </div>
       </div>
       <div style="flex:1; display:flex; flex-direction:column; gap:2.6mm;">
@@ -489,7 +489,41 @@ def build_html() -> str:
   {page_footer("TOP 02 · DHARA & .LIPI DSL", 8)}
 </section>
 
-<!-- PAGE 07: TOP 03 — THE PRATYAKSH FRAMEWORK OVERVIEW -->
+<!-- PAGE 09: TOP 02 — DHARA UI & .LIPI EDITOR (1 OF 2) -->
+<section class="page">
+  {page_header("Top 02 / 03 · Dhara Captures (1 of 2 · Private IP)", 'Dhara <span class="serif ice-soft">Interface &amp; .lipi Editor</span>', "DHARAA.SPACE · PRIVATE IP", "amber")}
+  <div class="content">
+    <div class="caveat"><strong>Strictly Closed-Source IP · Live site: https://dharaa.space</strong> — Only the public <strong>.lipi</strong> DSL and selected interface captures are shown. Zero private source code, credentials, or repository links appear anywhere in this portfolio.</div>
+    <div class="grid3" style="grid-template-rows:repeat(2, 66mm); gap:3mm;">
+      {fig("dhara_explore_globe.jpg", "DHARAA / P.I. Explore HUD — Live 3D Globe Horizon", height="57mm", badge="LIVE UI")}
+      {fig("dhara_lipi_editor.jpg", "Autonomous + .lipi DSL Editor (NOAA OISST v2.1)", height="57mm", badge=".LIPI DSL")}
+      {fig("dhara_autonomous_map.jpg", "Autonomous Chat + Map Viewer Split Screen", height="57mm", badge="LIVE UI")}
+      {fig("dhara_phantom.jpg", "Operation Phantom Canopy — Multi-Sensor Workspace", height="57mm", badge="UI CAPTURE")}
+      {fig("dhara_patna_dem.jpg", "Patna DEM · SRTM 30m — Self-Healing .lipi Console", height="57mm", badge="CONSOLE")}
+      {fig("dhara_vyuha_sidebar.jpg", "Vyuha Mission Catalog — Early Dev UI Sidebar", height="57mm", badge="DEV UI")}
+    </div>
+  </div>
+  {page_footer("TOP 02 · DHARA UI & .LIPI", 9)}
+</section>
+
+<!-- PAGE 10: TOP 02 — DHARA SATELLITE, VECTOR & TERRAIN LAYERS (2 OF 2) -->
+<section class="page">
+  {page_header("Top 02 / 03 · Dhara Captures (2 of 2 · Private IP)", 'Dhara <span class="serif ice-soft">Satellite &amp; Telemetry</span>', "DHARAA.SPACE · 6 LAYERS", "amber")}
+  <div class="content">
+    <div class="caveat"><strong>Multi-Sensor Layer Outputs · dharaa.space</strong> — Real Earth Engine, cyclone vector, spectral water/urban mask, and 3D terrain captures generated inside Dhara.</div>
+    <div class="grid3" style="grid-template-rows:repeat(2, 66mm); gap:3mm;">
+      {fig("dhara_odisha_vectors.jpg", "Odisha Cyclone Telemetry — Wind Vector Field & Track", height="57mm", badge="VECTORS")}
+      {fig("dhara_streaming_tiles.jpg", "Streaming GEE Tiles HUD [35 Pending]", height="57mm", badge="GEE LAYER")}
+      {fig("dhara_bay_of_bengal_clouds.jpg", "Bay of Bengal Cyclone Cloud Composite", height="57mm", badge="SATELLITE")}
+      {fig("dhara_singapore_nadir.jpg", "Singapore Strait — Nadir Spectral Water/Urban Mask", height="57mm", badge="NDWI MASK")}
+      {fig("dhara_singapore_oblique.jpg", "Singapore Strait — Oblique 3D Terrain Overlay", height="57mm", badge="3D TERRAIN")}
+      {fig("dhara_hud.jpg", "Planetary Orbital HUD — Multi-Target Telemetry Arcs", height="57mm", badge="CONCEPT")}
+    </div>
+  </div>
+  {page_footer("TOP 02 · DHARA TELEMETRY LAYERS", 10)}
+</section>
+
+<!-- PAGE 11: TOP 03 — THE PRATYAKSH FRAMEWORK OVERVIEW -->
 <section class="page">
   <div class="wm">03</div>
   {page_header("Top 03 / 03 · Published Numerical Solver", 'The Pratyaksh <span class="serif ice-soft">Framework</span>', "DOI 10.5281/zenodo.23012055", "ice")}
@@ -518,7 +552,7 @@ y_next = y + (k1 + 2*k2 + 2*k3 + k4) / (6.0 + D)</pre>
       {fig("pratyaksh_card.png", "Pratyaksh Framework Summary Research Card", contain=True, height="46mm", badge="PREPRINT")}
     </div>
   </div>
-  {page_footer("TOP 03 · PRATYAKSH FRAMEWORK", 9)}
+  {page_footer("TOP 03 · PRATYAKSH FRAMEWORK", 11)}
 </section>
 
 <!-- PAGE 08: TOP 03 — PRATYAKSH FRAMEWORK VISUAL GALLERY -->
@@ -531,7 +565,7 @@ y_next = y + (k1 + 2*k2 + 2*k3 + k4) / (6.0 + D)</pre>
       {fig("pratyaksh_comet.png", "Stiff Trajectory & Shock Capture Stress Test", light=True, height="142mm", badge="STRESS TEST")}
     </div>
   </div>
-  {page_footer("TOP 03 · PRATYAKSH GALLERY", 10)}
+  {page_footer("TOP 03 · PRATYAKSH GALLERY", 12)}
 </section>
 
 <!-- PAGE 09: ART FILM 01 — BIHAR CHRONICLES -->
@@ -549,7 +583,7 @@ y_next = y + (k1 + 2*k2 + 2*k3 + k4) / (6.0 + D)</pre>
       {fig("bihar_kumhrar.jpg", "Kumhrar — Ancient Mauryan Pillared Hall Reconstruction", height="61mm", badge="ARCHIVAL 3D")}
     </div>
   </div>
-  {page_footer("ART FILM 01 · BIHAR CHRONICLES", 11)}
+  {page_footer("ART FILM 01 · BIHAR CHRONICLES", 13)}
 </section>
 
 <!-- PAGE 10: ART FILM 02 — LET THERE + COMPANION SHORTS -->
@@ -571,44 +605,10 @@ y_next = y + (k1 + 2*k2 + 2*k3 + k4) / (6.0 + D)</pre>
       {fig("pataliputra_dolphin.jpg", "Pāṭaliputra — Gangetic River Dolphin & Rajghat Ghats", height="42mm", badge="6.3 MB GLB")}
     </div>
   </div>
-  {page_footer("ART FILM 02 · LET THERE & SHORTS", 12)}
+  {page_footer("ART FILM 02 · LET THERE & SHORTS", 14)}
 </section>
 
-<!-- PAGE 12: PRIVATE IP — DHARA UI & .LIPI EDITOR (6 OF 12) -->
-<section class="page">
-  {page_header("Private Intellectual Property · Dhara Only (1/2)", 'Dhara <span class="serif ice-soft">Interface &amp; .lipi Editor</span>', "DHARAA.SPACE · PRIVATE IP", "amber")}
-  <div class="content">
-    <div class="caveat"><strong>Strictly Closed-Source IP · Live site: https://dharaa.space</strong> — Only the public <strong>.lipi</strong> DSL and selected interface captures are shown. Zero private source code, credentials, or repository links appear anywhere in this portfolio.</div>
-    <div class="grid3" style="grid-template-rows:repeat(2, 66mm); gap:3mm;">
-      {fig("dhara_explore_globe.jpg", "DHARAA / P.I. Explore HUD — Live 3D Globe Horizon", height="57mm", badge="LIVE UI")}
-      {fig("dhara_lipi_editor.jpg", "Autonomous + .lipi DSL Editor (NOAA OISST v2.1)", height="57mm", badge=".LIPI DSL")}
-      {fig("dhara_autonomous_map.jpg", "Autonomous Chat + Map Viewer Split Screen", height="57mm", badge="LIVE UI")}
-      {fig("dhara_phantom.jpg", "Operation Phantom Canopy — Multi-Sensor Workspace", height="57mm", badge="UI CAPTURE")}
-      {fig("dhara_patna_dem.jpg", "Patna DEM · SRTM 30m — Self-Healing .lipi Console", height="57mm", badge="CONSOLE")}
-      {fig("dhara_vyuha_sidebar.jpg", "Vyuha Mission Catalog — Early Dev UI Sidebar", height="57mm", badge="DEV UI")}
-    </div>
-  </div>
-  {page_footer("PRIVATE IP · DHARA UI & .LIPI", 13)}
-</section>
-
-<!-- PAGE 13: PRIVATE IP — DHARA SATELLITE, VECTOR & TERRAIN LAYERS (2/2) -->
-<section class="page">
-  {page_header("Private Intellectual Property · Dhara Only (2/2)", 'Dhara <span class="serif ice-soft">Satellite &amp; Telemetry</span>', "DHARAA.SPACE · 6 LAYERS", "amber")}
-  <div class="content">
-    <div class="caveat"><strong>Multi-Sensor Layer Outputs · dharaa.space</strong> — Real Earth Engine, cyclone vector, spectral water/urban mask, and 3D terrain captures generated inside Dhara.</div>
-    <div class="grid3" style="grid-template-rows:repeat(2, 66mm); gap:3mm;">
-      {fig("dhara_odisha_vectors.jpg", "Odisha Cyclone Telemetry — Wind Vector Field & Track", height="57mm", badge="VECTORS")}
-      {fig("dhara_streaming_tiles.jpg", "Streaming GEE Tiles HUD [35 Pending]", height="57mm", badge="GEE LAYER")}
-      {fig("dhara_bay_of_bengal_clouds.jpg", "Bay of Bengal Cyclone Cloud Composite", height="57mm", badge="SATELLITE")}
-      {fig("dhara_singapore_nadir.jpg", "Singapore Strait — Nadir Spectral Water/Urban Mask", height="57mm", badge="NDWI MASK")}
-      {fig("dhara_singapore_oblique.jpg", "Singapore Strait — Oblique 3D Terrain Overlay", height="57mm", badge="3D TERRAIN")}
-      {fig("dhara_hud.jpg", "Planetary Orbital HUD — Multi-Target Telemetry Arcs", height="57mm", badge="CONCEPT")}
-    </div>
-  </div>
-  {page_footer("PRIVATE IP · DHARA TELEMETRY LAYERS", 14)}
-</section>
-
-<!-- PAGE 14: PRIVATE IP — SAMVAAD CAPTURES ONLY -->
+<!-- PAGE 15: PRIVATE IP — SAMVAAD CAPTURES ONLY -->
 <section class="page">
   {page_header("Private Intellectual Property · Samvaad Only", 'Samvaad <span class="serif ice-soft">App Screenshots</span>', "PRIVATE IP · 7 REAL SCREENS", "amber")}
   <div class="content">
