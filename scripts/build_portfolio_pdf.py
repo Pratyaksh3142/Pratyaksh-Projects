@@ -27,11 +27,31 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 INCLUDED_IMAGES: set[str] = set()
 
 
-def img_uri(filename: str) -> str:
+OPT_DIR = ROOT / "scripts" / ".pdf_opt_assets"
+
+
+def img_uri(filename: str, max_px: int = 960, quality: int = 75, bg: tuple[int, int, int] = (245, 244, 240)) -> str:
     p = ASSETS / filename
     assert p.exists(), f"Missing asset: {p}"
     INCLUDED_IMAGES.add(filename)
-    return p.as_uri()
+    from PIL import Image, ImageOps
+    OPT_DIR.mkdir(parents=True, exist_ok=True)
+    out = OPT_DIR / (p.stem + ".jpg")
+    # Rebuild if source is newer or missing
+    if not out.exists() or out.stat().st_mtime < p.stat().st_mtime:
+        im = ImageOps.exif_transpose(Image.open(p))
+        if im.mode in ("RGBA", "LA", "P"):
+            im = im.convert("RGBA")
+            canvas = Image.new("RGB", im.size, bg)
+            canvas.paste(im, mask=im.split()[3])
+            im = canvas
+        else:
+            im = im.convert("RGB")
+        if max(im.size) > max_px:
+            im.thumbnail((max_px, max_px), Image.Resampling.LANCZOS)
+        # 4:4:4 chroma subsampling=0 keeps thin plot lines & small chart text razor-sharp
+        im.save(out, "JPEG", quality=quality, optimize=True, subsampling=0 if p.suffix.lower() == ".png" else -1)
+    return out.as_uri()
 
 
 def esc(s: str) -> str:
@@ -75,7 +95,7 @@ def fig(filename: str, caption: str, *, light: bool = False, height: str = "46mm
     return f"""
     <figure class="fig">
       <div class="{cls_wrap}" style="height:{height}; max-height:{height}; flex:none;">
-        <img src="{img_uri(filename)}" style="object-fit:{fit};" alt="{esc(caption)}" />
+        <img src="{img_uri(filename, bg=(245, 244, 240) if light else (4, 5, 8))}" style="object-fit:{fit};" alt="{esc(caption)}" />
       </div>
       <figcaption><span>{esc(caption)}</span>{b}</figcaption>
     </figure>"""

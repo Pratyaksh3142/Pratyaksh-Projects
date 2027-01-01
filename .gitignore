@@ -8,3 +8,4 @@ __pycache__/
 .taste-skill/
 .firebase/
 firebase-debug.log
+scripts/.pdf_opt_assets/
