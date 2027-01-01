@@ -286,12 +286,12 @@ def build_html() -> str:
       <span class="serif ice-soft" style="display:block; font-size:48pt; margin-top:1mm;">and here is what I built.</span>
     </h1>
     <p style="font-size:10.5pt; color:#b8c0cc; font-weight:300; line-height:1.6; max-width:155mm; margin:5mm auto 0;">
-      Complete visual dossier embedding <strong style="color:#f5f4f0;">all 81 verified screenshots, bench photos &amp; plates</strong> and digesting <strong style="color:#f5f4f0;">all 32 project documents</strong> — strictly separated by context with zero cross-project mixing.
+      Complete visual dossier embedding <strong style="color:#f5f4f0;">all 78 verified screenshots, bench photos &amp; plates</strong> and digesting <strong style="color:#f5f4f0;">all 32 project documents</strong> — strictly separated by context with zero cross-project mixing.
     </p>
     <div class="kpi-grid-4" style="margin:9mm auto 0; max-width:185mm;">
       <div class="kpi"><div class="v ice">Top 3</div><div class="k">Pradyut · Dhara · Pratyaksh</div></div>
       <div class="kpi"><div class="v" style="color:#e8b996;">2 Films</div><div class="k">Bihar Chronicles · LET THERE</div></div>
-      <div class="kpi"><div class="v">81 Plates</div><div class="k">Real Bench + Samvaad UI</div></div>
+      <div class="kpi"><div class="v">78 Plates</div><div class="k">Real Bench + Samvaad UI</div></div>
       <div class="kpi"><div class="v">32 Docs</div><div class="k">29 READMEs · 3 .lipi Files</div></div>
     </div>
     <div class="mono" style="margin-top:8mm; font-size:6.4pt; color:rgba(255,255,255,0.48); letter-spacing:0.14em;">
@@ -312,7 +312,7 @@ def build_html() -> str:
       <div class="toc-row"><span class="toc-pg">07</span><strong>Top 02 · Dhara (.lipi DSL)</strong><span class="body">Live wildfire vector globe + verbatim wildfire_vectors.lipi &amp; pratyaksh_showcase.lipi</span><span class="toc-tag">PRIVATE IP</span></div>
       <div class="toc-row"><span class="toc-pg">08–09</span><strong>Top 03 · Pratyaksh Framework</strong><span class="body">Zenodo DOI 23012055, 5 Lean 4 theorems, all 6 Dahlquist / scaling / state plates</span><span class="toc-tag">PUBLISHED</span></div>
       <div class="toc-row"><span class="toc-pg">10–11</span><strong>Art Films · Cinema Studio</strong><span class="body">Bihar Chronicles (4 monument plates) · LET THERE (2 plates) · 3 companion shorts (6 plates)</span><span class="toc-tag">12 PLATES</span></div>
-      <div class="toc-row"><span class="toc-pg">12–13</span><strong>Private IP Captures Only</strong><span class="body">Dhara UI captures (4 images, zero repo) &amp; Samvaad Android UI + brand (10 images, zero repo)</span><span class="toc-tag">SOURCE CLOSED</span></div>
+      <div class="toc-row"><span class="toc-pg">12–13</span><strong>Private IP Captures Only</strong><span class="body">Dhara UI captures (4 images, zero repo) &amp; Samvaad Android screenshots only (7 images, zero repo)</span><span class="toc-tag">SOURCE CLOSED</span></div>
       <div class="toc-row"><span class="toc-pg">14–15</span><strong>Featured Archive · CHAKRA &amp; Dhun</strong><span class="body">CHAKRA v10 audit &amp; v3 ROC · Dhun 16-MFSK spectrogram, packet frame &amp; CRC-16</span><span class="toc-tag">PROTOTYPE/HW</span></div>
       <div class="toc-row"><span class="toc-pg">16–20</span><strong>Extended Archive (21 Builds)</strong><span class="body">Buddha (4), Rocket (1), ApexHorizon (4), OmniSim/WebGPU/Origami (6), Sensing/Audio/ONN (6), Systems (2)</span><span class="toc-tag">23 PLATES</span></div>
       <div class="toc-row"><span class="toc-pg">21–22</span><strong>Complete Document Appendix</strong><span class="body">All 29 repository READMEs + 3 .lipi files faithfully indexed &amp; excerpted verbatim</span><span class="toc-tag">32 DOCS</span></div>
@@ -555,28 +555,23 @@ y_next = y + (k1 + 2*k2 + 2*k3 + k4) / (6.0 + D)</pre>
 
 <!-- PAGE 13: PRIVATE IP — SAMVAAD CAPTURES ONLY -->
 <section class="page">
-  {page_header("Private Intellectual Property · Samvaad Only", 'Samvaad <span class="serif ice-soft">App UI &amp; Brand</span>', "PRIVATE IP · 10 ASSETS", "amber")}
+  {page_header("Private Intellectual Property · Samvaad Only", 'Samvaad <span class="serif ice-soft">App Screenshots</span>', "PRIVATE IP · 7 REAL SCREENS", "amber")}
   <div class="content">
-    <div class="card" style="display:flex; justify-content:space-between; gap:8mm; align-items:center; padding:2.5mm 4mm;">
-      <p class="body" style="max-width:205mm; font-size:6.8pt;">Minimalist real-time messaging platform (<em>“Clarity in every conversation.”</em>) built with React, TypeScript, Tailwind CSS v4, Firebase, and Capacitor 6 Android — engineered for low-end <strong>2 GB RAM devices</strong> with <strong>13+ OTA releases</strong> (v1.0.3 → v1.0.16). Source repository remains strictly private.</p>
-      <div class="kpi" style="min-width:40mm; text-align:center; padding:1.6mm 2.4mm;"><div class="v" style="color:#e8b996; font-size:8.5pt;">v1.0.16</div><div class="k">7 App UI + 3 Brand</div></div>
+    <div class="card" style="display:flex; justify-content:space-between; gap:8mm; align-items:center; padding:3mm 4mm;">
+      <p class="body" style="max-width:205mm; font-size:7pt;">Minimalist real-time messaging platform (<em>“Clarity in every conversation.”</em>) built with React, TypeScript, Tailwind CSS v4, Firebase, and Capacitor 6 Android — engineered for low-end <strong>2 GB RAM devices</strong> with <strong>13+ OTA releases</strong> (v1.0.3 → v1.0.16). Source repository remains strictly private; only real Android app screenshots appear below.</p>
+      <div class="kpi" style="min-width:40mm; text-align:center; padding:1.8mm 2.6mm;"><div class="v" style="color:#e8b996; font-size:9pt;">v1.0.16</div><div class="k">7 Real App Screens</div></div>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:2.2mm; height:76mm;">
-      {fig("samvad_app_splash.jpg", "Splash Screen", light=True, height="67mm")}
-      {fig("samvad_app_add_contact.jpg", "Add Contact / QR", light=True, height="67mm")}
-      {fig("samvad_app_chat.jpg", "1:1 Chat View", light=True, height="67mm")}
-      {fig("samvad_app_contact_card.jpg", "Contact Profile", light=True, height="67mm")}
-      {fig("samvad_app_groups_list.jpg", "Groups Hub", light=True, height="67mm")}
-      {fig("samvad_app_create_group.jpg", "Create Group 1/3", light=True, height="67mm")}
-      {fig("samvad_app_groups_empty.jpg", "Empty State", light=True, height="67mm")}
-    </div>
-    <div class="grid3" style="height:56mm;">
-      {fig("samvad_brandkit.jpg", "Minimalist Brand System & Mobile Chat Preview", height="48mm", contain=True, badge="BRAND")}
-      {fig("samvad_print_mark.jpg", "Light-Mode Embossed Typographic Identity Card", light=True, height="48mm", badge="IDENTITY")}
-      {fig("samvad_logo.png", "Geometric S / Speech-Bubble App Mark", light=True, height="48mm", badge="APP MARK")}
+    <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:2.8mm; align-items:center; margin:auto 0;">
+      {fig("samvad_app_splash.jpg", "Splash Screen", height="84mm", contain=True)}
+      {fig("samvad_app_add_contact.jpg", "Add Contact / QR", height="84mm", contain=True)}
+      {fig("samvad_app_chat.jpg", "1:1 Chat View", height="84mm", contain=True)}
+      {fig("samvad_app_contact_card.jpg", "Contact Profile", height="84mm", contain=True)}
+      {fig("samvad_app_groups_list.jpg", "Groups Hub", height="84mm", contain=True)}
+      {fig("samvad_app_create_group.jpg", "Create Group 1/3", height="84mm", contain=True)}
+      {fig("samvad_app_groups_empty.jpg", "Empty State", height="84mm", contain=True)}
     </div>
   </div>
-  {page_footer("PRIVATE IP · SAMVAAD ASSETS", 13)}
+  {page_footer("PRIVATE IP · SAMVAAD SCREENSHOTS", 13)}
 </section>
 
 <!-- PAGE 13: FEATURED ARCHIVE — CHAKRA -->
@@ -784,7 +779,7 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
           <div style="color:#e8b996;">Dhara &amp; Samvaad · Private Intellectual Property (Source Closed)</div>
         </div>
         <div class="mono" style="font-size:6pt; color:rgba(255,255,255,0.4); border-top:0.2mm solid rgba(255,255,255,0.08); padding-top:2.5mm;">
-          81 / 81 assets embedded · 32 / 32 docs indexed · Zero cross-project image reuse
+          78 / 78 assets embedded · 32 / 32 docs indexed · Zero cross-project image reuse
         </div>
       </div>
     </div>

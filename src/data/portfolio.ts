@@ -346,7 +346,7 @@ PICKABLE=true`,
       { label: 'Target Hardware', value: 'Low-end 2 GB RAM' },
       { label: 'Source Repo', value: 'Private (overview only)' },
     ],
-    images: ['./assets/samvad_brandkit.jpg', './assets/samvad_logo.png'],
+    images: ['./assets/samvad_app_splash.jpg', './assets/samvad_app_add_contact.jpg', './assets/samvad_app_chat.jpg'],
     caveat:
       'Source repository is kept private. Minimalist brand system and technical summary shown from local project metadata.',
   },

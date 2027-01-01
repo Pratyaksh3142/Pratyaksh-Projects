@@ -89,31 +89,6 @@ const SAMVAAD_APP_CAPTURES: Capture[] = [
   },
 ];
 
-const SAMVAAD_BRAND_CAPTURES: Capture[] = [
-  {
-    src: './assets/samvad_brandkit.jpg',
-    title: 'Minimalist Brand & Mobile UI System',
-    caption: 'Complete monochrome identity system for Samvaad — “Clarity in every conversation.”',
-    badge: 'BRAND & UI',
-  },
-  {
-    src: './assets/samvad_print_mark.jpg',
-    title: 'Typographic Identity Card',
-    caption: 'Light-mode embossed geometric wordmark and speech-bubble icon study.',
-    badge: 'IDENTITY',
-    lightMat: true,
-  },
-  {
-    src: './assets/samvad_logo.png',
-    title: 'App Mark Geometry',
-    caption: 'Single-stroke S / speech-bubble app icon shipping in v1.0.16 (Android & Web, 13+ OTA releases).',
-    badge: 'APP MARK',
-    lightMat: true,
-  },
-];
-
-const ALL_SAMVAAD = [...SAMVAAD_APP_CAPTURES, ...SAMVAAD_BRAND_CAPTURES];
-
 /**
  * Dedicated Private Intellectual Property section showcasing Dhara screenshots ONLY
  * and Samvaad visuals ONLY — zero source code, zero repository URLs, zero mixing.
@@ -158,7 +133,7 @@ export const PrivateIpGallery: React.FC = () => {
               [
                 ['all', 'Both'],
                 ['dhara', 'Dhara only (4)'],
-                ['samvaad', 'Samvaad only (10)'],
+                ['samvaad', 'Samvaad only (7)'],
               ] as const
             ).map(([k, label]) => (
               <button
@@ -239,17 +214,17 @@ export const PrivateIpGallery: React.FC = () => {
                 </p>
               </div>
               <span className="font-mono-tech text-[10.5px] text-white/45">
-                7 real Android screenshots + 3 brand assets · zero external images
+                7 real Android screenshots · zero external images
               </span>
             </div>
 
             {/* 7 Real Android App Screenshots (Phone Portrait Framing) */}
-            <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
               {SAMVAAD_APP_CAPTURES.map((c, idx) => (
                 <button
                   key={c.src}
                   type="button"
-                  onClick={() => setLightbox({ project: 'Samvaad · Private IP', items: ALL_SAMVAAD, idx })}
+                  onClick={() => setLightbox({ project: 'Samvaad · Private IP', items: SAMVAAD_APP_CAPTURES, idx })}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-[#090a0e] text-left transition hover:border-[#91c4ff]/45"
                 >
                   <div className="relative aspect-[9/19] w-full overflow-hidden border-b border-white/[0.08] bg-[#ffffff]">
@@ -268,49 +243,6 @@ export const PrivateIpGallery: React.FC = () => {
                       {c.badge}
                     </span>
                     <div className="mt-1 text-[11.5px] font-medium leading-snug text-[#f5f4f0]">{c.title}</div>
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            {/* 3 Brand & Identity Assets */}
-            <div className="grid gap-5 sm:grid-cols-3">
-              {SAMVAAD_BRAND_CAPTURES.map((c, idx) => (
-                <button
-                  key={c.src}
-                  type="button"
-                  onClick={() =>
-                    setLightbox({
-                      project: 'Samvaad · Private IP',
-                      items: ALL_SAMVAAD,
-                      idx: SAMVAAD_APP_CAPTURES.length + idx,
-                    })
-                  }
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-[#090a0e] text-left transition hover:border-[#91c4ff]/45"
-                >
-                  <div
-                    className={`relative aspect-[4/3] w-full overflow-hidden border-b border-white/[0.08] ${
-                      c.lightMat ? 'bg-[#f5f4f0] p-4' : 'bg-[#040507]'
-                    }`}
-                  >
-                    <img
-                      src={c.src}
-                      alt={`Samvaad — ${c.title}`}
-                      loading="lazy"
-                      className={`h-full w-full transition duration-500 group-hover:scale-[1.03] ${
-                        c.lightMat ? 'object-contain' : 'object-cover'
-                      }`}
-                    />
-                    <span className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-[#06070b]/85 text-[#f5f4f0] opacity-0 transition group-hover:opacity-100">
-                      <Maximize2 className="h-3.5 w-3.5" />
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-4">
-                    <span className="font-mono-tech text-[9.5px] uppercase tracking-[0.12em] text-[#91c4ff]">
-                      {c.badge}
-                    </span>
-                    <div className="mt-1.5 text-sm font-medium text-[#f5f4f0]">{c.title}</div>
-                    <p className="mt-1 text-xs font-light leading-relaxed text-[#a1a1a1]">{c.caption}</p>
                   </div>
                 </button>
               ))}

@@ -97,9 +97,6 @@ SCENES = [
         ("samvad_app_groups_list.jpg", "Groups Hub & Search", True),
         ("samvad_app_create_group.jpg", "Create Group Wizard (Step 1 of 3)", True),
         ("samvad_app_groups_empty.jpg", "Minimalist Groups Empty State", True),
-        ("samvad_brandkit.jpg", "Minimalist Brand System & Mobile Chat Preview", False),
-        ("samvad_print_mark.jpg", "Light-Mode Typographic Identity Card", True),
-        ("samvad_logo.png", "Geometric S / Speech-Bubble App Mark", True),
     ]),
     ("FEATURED ARCHIVE", "CHAKRA & Dhun / SonicLink", "BOI × IIT Hyderabad (0.9982 AUROC) · Acoustic 16-MFSK (4/4 PASS)", "#91c4ff", 7.0, [
         ("chakra_roc.png", "CHAKRA — Earlier v3 Red-Team ROC (vs v10 Table Audit)", True),
