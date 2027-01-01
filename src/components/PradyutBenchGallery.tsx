@@ -7,6 +7,7 @@ interface BenchPhoto {
   title: string;
   caption: string;
   badge: string;
+  contain?: boolean;
 }
 
 const BENCH_PHOTOS: BenchPhoto[] = [
@@ -57,6 +58,7 @@ const BENCH_PHOTOS: BenchPhoto[] = [
     title: 'Live 1.1 V ACBG Square Wave',
     caption: 'Real optical fiber RX trace crossing the 1.1 V threshold (OFF 202.3 · ON 245.8 · DELTA +43.4).',
     badge: 'LIVE TRACE',
+    contain: true,
   },
 ];
 
@@ -103,7 +105,9 @@ export const PradyutBenchGallery: React.FC = () => {
                 src={ph.src}
                 alt={ph.title}
                 loading="lazy"
-                className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                className={`h-full w-full transition duration-500 group-hover:scale-[1.04] ${
+                  ph.contain ? 'bg-[#030407] object-contain p-1' : 'object-cover'
+                }`}
               />
               <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-[#06070b]/85 text-[#f5f4f0] opacity-0 transition group-hover:opacity-100">
                 <Maximize2 className="h-3.5 w-3.5" />

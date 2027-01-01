@@ -4,14 +4,14 @@ import { ChevronLeft, ChevronRight, Download, ExternalLink, FileText } from 'luc
 import { DepthCard3D } from './DepthCard3D';
 
 const SPREADS = [
-  { page: '01', label: 'Cover', src: './assets/pdf_preview_01.jpg' },
-  { page: '02', label: 'Dossier Index', src: './assets/pdf_preview_02.jpg' },
-  { page: '03', label: 'Top 01 · Pradyut 3×3', src: './assets/pdf_preview_04.jpg' },
-  { page: '05', label: 'Real LEDs & Wiring', src: './assets/pdf_preview_05.jpg' },
-  { page: '07', label: 'Top 02 · Dhara & .lipi', src: './assets/pdf_preview_06.jpg' },
-  { page: '10', label: 'Art Film · Bihar Chronicles', src: './assets/pdf_preview_08.jpg' },
-  { page: '12', label: 'Private IP · Dhara Captures', src: './assets/pdf_preview_09.jpg' },
-  { page: '13', label: 'Private IP · Samvaad', src: './assets/pdf_preview_10.jpg' },
+  { page: '01', label: 'Cover', src: './assets/pdf_preview_01.jpg?v=23p' },
+  { page: '02', label: 'Dossier Index', src: './assets/pdf_preview_02.jpg?v=23p' },
+  { page: '03', label: 'Top 01 · Pradyut 3×3', src: './assets/pdf_preview_04.jpg?v=23p' },
+  { page: '05', label: 'Real LEDs & Wiring', src: './assets/pdf_preview_05.jpg?v=23p' },
+  { page: '07', label: 'Top 02 · Dhara & .lipi', src: './assets/pdf_preview_06.jpg?v=23p' },
+  { page: '10', label: 'Art Film · Bihar Chronicles', src: './assets/pdf_preview_08.jpg?v=23p' },
+  { page: '12', label: 'Private IP · Dhara Captures', src: './assets/pdf_preview_09.jpg?v=23p' },
+  { page: '13', label: 'Private IP · Samvaad', src: './assets/pdf_preview_10.jpg?v=23p' },
 ];
 
 export const PdfSection: React.FC = () => {
