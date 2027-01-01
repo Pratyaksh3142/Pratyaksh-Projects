@@ -4,15 +4,15 @@ import { ChevronLeft, ChevronRight, Download, ExternalLink, FileText } from 'luc
 import { DepthCard3D } from './DepthCard3D';
 
 const SPREADS = [
-  { page: '01', label: 'Cover', src: './assets/pdf_preview_01.jpg?v=24p1' },
-  { page: '02', label: 'Dossier Index', src: './assets/pdf_preview_02.jpg?v=24p1' },
-  { page: '03', label: 'Top 01 · Pradyut 3×3', src: './assets/pdf_preview_04.jpg?v=24p1' },
-  { page: '05', label: 'Real LEDs & Wiring', src: './assets/pdf_preview_05.jpg?v=24p1' },
-  { page: '07', label: 'Top 02 · Dhara & .lipi', src: './assets/pdf_preview_06.jpg?v=24p1' },
-  { page: '12', label: 'Private IP · Dhara UI & .lipi', src: './assets/pdf_preview_09.jpg?v=24p1' },
-  { page: '13', label: 'Private IP · Dhara Layers', src: './assets/pdf_preview_11.jpg?v=24p1' },
-  { page: '14', label: 'Private IP · Samvaad UI', src: './assets/pdf_preview_10.jpg?v=24p1' },
-  { page: '21', label: 'PAARTH & Abhigyan (Fixed)', src: './assets/pdf_preview_12.jpg?v=24p1' },
+  { page: '01', label: 'Cover', src: './assets/pdf_preview_01.jpg?v=25p1' },
+  { page: '02', label: 'Dossier Index', src: './assets/pdf_preview_02.jpg?v=25p1' },
+  { page: '05', label: 'LEDs, Fibers & Wave', src: './assets/pdf_preview_05.jpg?v=25p1' },
+  { page: '06', label: '3D-Printed Parts', src: './assets/pdf_preview_13.jpg?v=25p1' },
+  { page: '08', label: 'Top 02 · Dhara & .lipi', src: './assets/pdf_preview_06.jpg?v=25p1' },
+  { page: '13', label: 'Dhara UI & .lipi Editor', src: './assets/pdf_preview_09.jpg?v=25p1' },
+  { page: '14', label: 'Dhara Telemetry Layers', src: './assets/pdf_preview_11.jpg?v=25p1' },
+  { page: '15', label: 'Private IP · Samvaad UI', src: './assets/pdf_preview_10.jpg?v=25p1' },
+  { page: '22', label: 'PAARTH & Abhigyan', src: './assets/pdf_preview_12.jpg?v=25p1' },
 ];
 
 export const PdfSection: React.FC = () => {
@@ -36,20 +36,20 @@ export const PdfSection: React.FC = () => {
               <FileText className="h-3.5 w-3.5 text-[#91c4ff]" /> Archival print monograph · A4 landscape
             </div>
             <h2 className="mt-3 text-4xl font-normal tracking-[-0.035em] text-[#f5f4f0] md:text-5xl">
-              Twenty-four-page <span className="font-serif-accent text-ice-soft">obsidian dossier</span>
+              Twenty-five-page <span className="font-serif-accent text-ice-soft">obsidian dossier</span>
             </h2>
             <p className="mt-4 max-w-md text-[15px] font-light leading-relaxed text-[#a1a1a1]">
-              Matches the exact portfolio theme and order: embeds <strong className="font-medium text-[#f5f4f0]">all 86 verified screenshots, real bench photos &amp; plates</strong> separated strictly by project context, plus digests of <strong className="font-medium text-[#f5f4f0]">all 32 project documents</strong> (29 READMEs &amp; 3 <span className="font-mono-tech text-[#cfe4ff]">.lipi</span> examples).
+              Matches the exact portfolio theme and order: embeds <strong className="font-medium text-[#f5f4f0]">all 94 verified screenshots, LED bench shots, cropped 3D-printed enclosure photos &amp; plates</strong> categorized cleanly by project context, plus digests of <strong className="font-medium text-[#f5f4f0]">all 32 project documents</strong> (29 READMEs &amp; 3 <span className="font-mono-tech text-[#cfe4ff]">.lipi</span> examples).
             </p>
 
             <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-y border-white/[0.09] py-5 font-mono-tech text-xs">
               <div>
                 <dt className="text-[10px] text-white/45">Format</dt>
-                <dd className="mt-1 font-medium tabular-nums text-[#f5f4f0]">297 × 210 mm · 24 pages</dd>
+                <dd className="mt-1 font-medium tabular-nums text-[#f5f4f0]">297 × 210 mm · 25 pages</dd>
               </div>
               <div>
                 <dt className="text-[10px] text-white/45">Coverage</dt>
-                <dd className="mt-1 font-medium text-[#f5f4f0]">86 plates · 32 docs</dd>
+                <dd className="mt-1 font-medium text-[#f5f4f0]">94 plates · 32 docs</dd>
               </div>
               <div>
                 <dt className="text-[10px] text-white/45">Theme</dt>
@@ -57,7 +57,7 @@ export const PdfSection: React.FC = () => {
               </div>
               <div>
                 <dt className="text-[10px] text-white/45">Status</dt>
-                <dd className="mt-1 font-medium text-[#91c4ff]">Visually audited 24/24</dd>
+                <dd className="mt-1 font-medium text-[#91c4ff]">Visually audited 25/25</dd>
               </div>
             </dl>
 
@@ -122,7 +122,7 @@ export const PdfSection: React.FC = () => {
 
               <div className="relative z-30 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.09] bg-[#06070b] px-4 py-3">
                 <span className="font-mono-tech text-[11px] text-[#f5f4f0]">
-                  <span className="text-[#91c4ff]">Page {current.page} / 24</span> · {current.label}
+                  <span className="text-[#91c4ff]">Page {current.page} / 25</span> · {current.label}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {SPREADS.map((sp, i) => (
