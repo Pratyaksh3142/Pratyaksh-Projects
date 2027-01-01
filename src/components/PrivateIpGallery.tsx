@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Lock, Maximize2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Lock, Maximize2, X } from 'lucide-react';
 
 interface Capture {
   src: string;
@@ -11,6 +11,54 @@ interface Capture {
 }
 
 const DHARA_CAPTURES: Capture[] = [
+  {
+    src: './assets/dhara_explore_globe.jpg',
+    title: 'DHARAA / P.I. Explore HUD',
+    caption: 'Live 3D Earth horizon over the Himalayas with Odisha Cyclone Telemetry mission and GEE layer loader.',
+    badge: 'LIVE UI',
+  },
+  {
+    src: './assets/dhara_lipi_editor.jpg',
+    title: 'Autonomous + .lipi DSL Editor',
+    caption: 'Split workspace pairing Odisha threat telemetry with live .lipi code (NOAA OISST v2.1 GEE pipeline — DSL only).',
+    badge: '.LIPI DSL',
+  },
+  {
+    src: './assets/dhara_autonomous_map.jpg',
+    title: 'Autonomous + Map Viewer',
+    caption: 'Real-time mission thread beside the interactive Map Viewer globe materializing live Earth Engine layers.',
+    badge: 'LIVE UI',
+  },
+  {
+    src: './assets/dhara_odisha_vectors.jpg',
+    title: 'Odisha Cyclone Telemetry Vectors',
+    caption: 'Wind-barb vector field, storm track, and multi-corridor coastal impact arrows over Odisha district boundaries.',
+    badge: 'VECTOR LAYER',
+  },
+  {
+    src: './assets/dhara_streaming_tiles.jpg',
+    title: 'Streaming GEE Tiles HUD',
+    caption: 'Progressive tile-streaming pipeline rendering live Bay of Bengal cyclone cover with pending queue indicator.',
+    badge: 'GEE LAYER',
+  },
+  {
+    src: './assets/dhara_bay_of_bengal_clouds.jpg',
+    title: 'Bay of Bengal Cloud Composite',
+    caption: 'Multi-pass satellite cloud mosaic draped onto the 3D globe over eastern India and Sri Lanka.',
+    badge: 'SATELLITE',
+  },
+  {
+    src: './assets/dhara_singapore_nadir.jpg',
+    title: 'Singapore Strait · Nadir Mask',
+    caption: 'Top-down spectral water/urban classification layer across Singapore, Johor, and Batam Island.',
+    badge: 'CLASSIFICATION',
+  },
+  {
+    src: './assets/dhara_singapore_oblique.jpg',
+    title: 'Singapore Strait · 3D Terrain',
+    caption: 'Oblique 3D globe view of the same coastal classification raster aligned to satellite basemap geometry.',
+    badge: '3D OVERLAY',
+  },
   {
     src: './assets/dhara_phantom.jpg',
     title: 'Operation Phantom Canopy',
@@ -124,7 +172,7 @@ export const PrivateIpGallery: React.FC = () => {
               Dhara &amp; Samvaad <span className="font-serif-accent text-ice-soft">captures.</span>
             </h2>
             <p className="mt-3 text-[15px] font-light leading-relaxed text-[#a1a1a1]">
-              Both <strong className="font-medium text-[#f5f4f0]">Dhara</strong> and <strong className="font-medium text-[#f5f4f0]">Samvaad</strong> are private intellectual property projects. Source code and repositories are not public — only selected interface captures and brand artifacts belonging exclusively to each product are shown below.
+              Both <strong className="font-medium text-[#f5f4f0]">Dhara</strong> and <strong className="font-medium text-[#f5f4f0]">Samvaad</strong> are private intellectual property projects. Source code and repositories are not public — only selected interface captures and Dhara&apos;s standalone <span className="font-mono-tech text-[#cfe4ff]">.lipi</span> DSL examples are shown below.
             </p>
           </div>
 
@@ -132,7 +180,7 @@ export const PrivateIpGallery: React.FC = () => {
             {(
               [
                 ['all', 'Both'],
-                ['dhara', 'Dhara only (4)'],
+                ['dhara', 'Dhara only (12)'],
                 ['samvaad', 'Samvaad only (7)'],
               ] as const
             ).map(([k, label]) => (
@@ -164,9 +212,19 @@ export const PrivateIpGallery: React.FC = () => {
                   Planetary geospatial intelligence engine &amp; invented <span className="font-mono-tech text-[#cfe4ff]">.lipi</span> declarative language.
                 </p>
               </div>
-              <span className="font-mono-tech text-[10.5px] text-white/45">
-                4 Dhara captures · zero external images
-              </span>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="https://dharaa.space"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#91c4ff]/40 bg-[#91c4ff]/[0.08] px-3 py-1 font-mono-tech text-[10.5px] text-[#dcebff] transition hover:border-[#91c4ff] hover:bg-[#91c4ff]/15"
+                >
+                  dharaa.space <ExternalLink className="h-3 w-3" />
+                </a>
+                <span className="font-mono-tech text-[10.5px] text-white/45">
+                  12 Dhara captures · .lipi DSL only · zero external images
+                </span>
+              </div>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

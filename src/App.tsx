@@ -323,11 +323,19 @@ export function App() {
                   </p>
 
                   <div className="reveal-item mt-7 flex flex-wrap gap-3">
-                    <button
-                      onClick={() => scrollTo('#private-ip', -72)}
+                    <a
+                      href="https://dharaa.space"
+                      target="_blank"
+                      rel="noreferrer"
                       className="pill-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono-tech text-[11px] font-medium"
                     >
-                      <ArrowDown className="h-3.5 w-3.5" /> View Dhara screenshots
+                      Visit dharaa.space <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                    <button
+                      onClick={() => scrollTo('#private-ip', -72)}
+                      className="pill-ghost inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono-tech text-[11px] font-medium"
+                    >
+                      <ArrowDown className="h-3.5 w-3.5" /> View 12 screenshots
                     </button>
                     <button
                       onClick={() => openLab('lipi')}
@@ -797,7 +805,11 @@ export function App() {
                         Projects-Pratyaksh-
                       </a>
                     </li>
-                    <li className="text-white/30">Dhara (Private IP)</li>
+                    <li>
+                      <a href="https://dharaa.space" target="_blank" rel="noreferrer" className="text-[#e8b996]/85 hover:text-[#f5f4f0]">
+                        dharaa.space (Private IP)
+                      </a>
+                    </li>
                     <li className="text-white/30">Samvaad (Private IP)</li>
                   </ul>
                 </div>

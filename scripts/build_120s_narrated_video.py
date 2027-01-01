@@ -58,7 +58,15 @@ SCENES = [
         ("soc_rtl_warp.jpg", "Cycle-by-Cycle SO(3) Wireframe Projection", False),
         ("soc_waveform.png", "Timing & Handshake VCD Waveforms", True),
     ]),
-    ("TOP 02 · PRIVATE IP", "Dhara & .lipi DSL", "Closed-source planetary geospatial intelligence · source private", "#e8b996", 10.0, [
+    ("TOP 02 · PRIVATE IP", "Dhara & .lipi DSL", "dharaa.space · Closed-source geospatial intelligence · .lipi DSL only", "#e8b996", 12.0, [
+        ("dhara_explore_globe.jpg", "DHARAA / P.I. Explore HUD — Live 3D Globe", False),
+        ("dhara_lipi_editor.jpg", "Autonomous + .lipi DSL Editor (NOAA OISST v2.1)", False),
+        ("dhara_autonomous_map.jpg", "Autonomous + Map Viewer Split Screen", False),
+        ("dhara_odisha_vectors.jpg", "Odisha Cyclone Telemetry — Wind Vector Field", False),
+        ("dhara_streaming_tiles.jpg", "Streaming GEE Tiles [35 Pending]", False),
+        ("dhara_bay_of_bengal_clouds.jpg", "Bay of Bengal Cyclone Cloud Composite", False),
+        ("dhara_singapore_nadir.jpg", "Singapore Strait — Nadir Water/Urban Mask", False),
+        ("dhara_singapore_oblique.jpg", "Singapore Strait — 3D Terrain Overlay", False),
         ("dhara_wildfire.jpg", "Live 3D Globe — NASA EONET [wildfire_vectors]", False),
         ("dhara_phantom.jpg", "Operation Phantom Canopy — Multi-Sensor UI", False),
         ("dhara_patna_dem.jpg", "Patna DEM · SRTM 30m — Self-Healing .lipi Console", False),

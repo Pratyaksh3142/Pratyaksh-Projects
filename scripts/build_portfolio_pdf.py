@@ -74,7 +74,7 @@ def fig(filename: str, caption: str, *, light: bool = False, height: str = "46mm
     b = f'<span class="fig-badge">{esc(badge)}</span>' if badge else ""
     return f"""
     <figure class="fig">
-      <div class="{cls_wrap}" style="height:{height};">
+      <div class="{cls_wrap}" style="height:{height}; max-height:{height}; flex:none;">
         <img src="{img_uri(filename)}" style="object-fit:{fit};" alt="{esc(caption)}" />
       </div>
       <figcaption><span>{esc(caption)}</span>{b}</figcaption>
@@ -93,7 +93,7 @@ def page_header(kicker: str, title_html: str, badge_text: str, badge_kind: str =
     </div>"""
 
 
-def page_footer(section_label: str, page_no: int, total: int = 23) -> str:
+def page_footer(section_label: str, page_no: int, total: int = 24) -> str:
     return f"""
     <div class="pftr">
       <span>PRATYAKSH RAJ · MAKER PORTFOLIO 2026 · {esc(section_label)}</span>
@@ -235,7 +235,7 @@ def build_html() -> str:
     padding: 2.6mm 3.2mm; font-family: "Geist Mono", monospace; font-size: 5.6pt; line-height: 1.42; color: #cfe4ff; white-space: pre-wrap; word-break: break-word; overflow: hidden;
   }}
   .fig {{ background: var(--card); border: 0.25mm solid var(--line); border-radius: 2.5mm; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }}
-  .fig-img {{ width: 100%; background: #040508; overflow: hidden; display: flex; align-items: center; justify-content: center; flex: 1; min-height: 0; }}
+  .fig-img {{ width: 100%; background: #040508; overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none; min-height: 0; }}
   .fig-img img {{ width: 100%; height: 100%; display: block; }}
   .light-mat {{ background: #f5f4f0; padding: 1.8mm; }}
   .fig figcaption {{
@@ -286,12 +286,12 @@ def build_html() -> str:
       <span class="serif ice-soft" style="display:block; font-size:48pt; margin-top:1mm;">and here is what I built.</span>
     </h1>
     <p style="font-size:10.5pt; color:#b8c0cc; font-weight:300; line-height:1.6; max-width:155mm; margin:5mm auto 0;">
-      Complete visual dossier embedding <strong style="color:#f5f4f0;">all 78 verified screenshots, bench photos &amp; plates</strong> and digesting <strong style="color:#f5f4f0;">all 32 project documents</strong> — strictly separated by context with zero cross-project mixing.
+      Complete visual dossier embedding <strong style="color:#f5f4f0;">all 86 verified screenshots, bench photos &amp; plates</strong> and digesting <strong style="color:#f5f4f0;">all 32 project documents</strong> — strictly separated by context with zero cross-project mixing.
     </p>
     <div class="kpi-grid-4" style="margin:9mm auto 0; max-width:185mm;">
       <div class="kpi"><div class="v ice">Top 3</div><div class="k">Pradyut · Dhara · Pratyaksh</div></div>
       <div class="kpi"><div class="v" style="color:#e8b996;">2 Films</div><div class="k">Bihar Chronicles · LET THERE</div></div>
-      <div class="kpi"><div class="v">78 Plates</div><div class="k">Real Bench + Samvaad UI</div></div>
+      <div class="kpi"><div class="v">86 Plates</div><div class="k">Bench + Dhara + Samvaad</div></div>
       <div class="kpi"><div class="v">32 Docs</div><div class="k">29 READMEs · 3 .lipi Files</div></div>
     </div>
     <div class="mono" style="margin-top:8mm; font-size:6.4pt; color:rgba(255,255,255,0.48); letter-spacing:0.14em;">
@@ -302,21 +302,21 @@ def build_html() -> str:
 
 <!-- PAGE 02: COMPLETE INDEX -->
 <section class="page">
-  {page_header("Index & Verification Standard", 'Complete <span class="serif ice-soft">dossier map</span>', "23 Spreads · Audited", "ice")}
+  {page_header("Index & Verification Standard", 'Complete <span class="serif ice-soft">dossier map</span>', "24 Spreads · Audited", "ice")}
   <div class="content">
     <div class="card" style="padding:2.5mm 3.5mm;">
       <div class="toc-row" style="border-bottom-color:rgba(145,196,255,0.3); font-weight:600; color:#91c4ff; font-family:'Geist Mono',monospace; font-size:5.6pt;">
         <span>PAGES</span><span>SECTION</span><span>INCLUDED BUILDS &amp; VISUALS</span><span style="text-align:right;">STATUS</span>
       </div>
       <div class="toc-row"><span class="toc-pg">03–06</span><strong>Top 01 · Pradyut (Optical + Bench + SoC)</strong><span class="body">9 hardware CAD/proof plates + 8 real LED/fiber/UNO bench photos + 6 SoC RTL plates</span><span class="toc-tag">HW + RTL</span></div>
-      <div class="toc-row"><span class="toc-pg">07</span><strong>Top 02 · Dhara (.lipi DSL)</strong><span class="body">Live wildfire vector globe + verbatim wildfire_vectors.lipi &amp; pratyaksh_showcase.lipi</span><span class="toc-tag">PRIVATE IP</span></div>
+      <div class="toc-row"><span class="toc-pg">07</span><strong>Top 02 · Dhara (.lipi DSL)</strong><span class="body">Live wildfire globe + dharaa.space link + verbatim .lipi examples (DSL only)</span><span class="toc-tag">PRIVATE IP</span></div>
       <div class="toc-row"><span class="toc-pg">08–09</span><strong>Top 03 · Pratyaksh Framework</strong><span class="body">Zenodo DOI 23012055, 5 Lean 4 theorems, all 6 Dahlquist / scaling / state plates</span><span class="toc-tag">PUBLISHED</span></div>
       <div class="toc-row"><span class="toc-pg">10–11</span><strong>Art Films · Cinema Studio</strong><span class="body">Bihar Chronicles (4 monument plates) · LET THERE (2 plates) · 3 companion shorts (6 plates)</span><span class="toc-tag">12 PLATES</span></div>
-      <div class="toc-row"><span class="toc-pg">12–13</span><strong>Private IP Captures Only</strong><span class="body">Dhara UI captures (4 images, zero repo) &amp; Samvaad Android screenshots only (7 images, zero repo)</span><span class="toc-tag">SOURCE CLOSED</span></div>
-      <div class="toc-row"><span class="toc-pg">14–15</span><strong>Featured Archive · CHAKRA &amp; Dhun</strong><span class="body">CHAKRA v10 audit &amp; v3 ROC · Dhun 16-MFSK spectrogram, packet frame &amp; CRC-16</span><span class="toc-tag">PROTOTYPE/HW</span></div>
-      <div class="toc-row"><span class="toc-pg">16–20</span><strong>Extended Archive (21 Builds)</strong><span class="body">Buddha (4), Rocket (1), ApexHorizon (4), OmniSim/WebGPU/Origami (6), Sensing/Audio/ONN (6), Systems (2)</span><span class="toc-tag">23 PLATES</span></div>
-      <div class="toc-row"><span class="toc-pg">21–22</span><strong>Complete Document Appendix</strong><span class="body">All 29 repository READMEs + 3 .lipi files faithfully indexed &amp; excerpted verbatim</span><span class="toc-tag">32 DOCS</span></div>
-      <div class="toc-row" style="border-bottom:none;"><span class="toc-pg">23</span><strong>Chronology &amp; Colophon</strong><span class="body">15-month build ledger (Sep 2025 → Dec 2026), Sanskrit definition &amp; live links</span><span class="toc-tag">COLOPHON</span></div>
+      <div class="toc-row"><span class="toc-pg">12–14</span><strong>Private IP Captures Only</strong><span class="body">Dhara UI &amp; satellite/vector layers (12 images · dharaa.space) &amp; Samvaad Android UI (7 screens)</span><span class="toc-tag">SOURCE CLOSED</span></div>
+      <div class="toc-row"><span class="toc-pg">15–16</span><strong>Featured Archive · CHAKRA &amp; Dhun</strong><span class="body">CHAKRA v10 audit &amp; v3 ROC · Dhun 16-MFSK spectrogram, packet frame &amp; CRC-16</span><span class="toc-tag">PROTOTYPE/HW</span></div>
+      <div class="toc-row"><span class="toc-pg">17–21</span><strong>Extended Archive (21 Builds)</strong><span class="body">Buddha (4), Rocket (1), ApexHorizon (4), OmniSim/WebGPU/Origami (6), Sensing/Audio/ONN (6), Systems (2)</span><span class="toc-tag">23 PLATES</span></div>
+      <div class="toc-row"><span class="toc-pg">22–23</span><strong>Complete Document Appendix</strong><span class="body">All 29 repository READMEs + 3 .lipi files faithfully indexed &amp; excerpted verbatim</span><span class="toc-tag">32 DOCS</span></div>
+      <div class="toc-row" style="border-bottom:none;"><span class="toc-pg">24</span><strong>Chronology &amp; Colophon</strong><span class="body">15-month build ledger (Sep 2025 → Dec 2026), Sanskrit definition &amp; live links</span><span class="toc-tag">COLOPHON</span></div>
     </div>
     <div class="grid4" style="margin-top:1mm;">
       <div class="card"><div class="pill pill-ice"><span class="dot"></span>HW / RTL VERIFIED</div><p class="body" style="margin-top:2mm; font-size:6.3pt;">Backed by real oscilloscope/UART/acoustic bench runs (PRADYUT 3×3, Dhun) or Verilator/Icarus RTL pass suites (PRADYUT-SoC).</p></div>
@@ -435,7 +435,7 @@ def build_html() -> str:
         {fig("dhara_wildfire.jpg", "Dhara Live 3D Globe — NASA EONET [wildfire_vectors] Layer", height="92mm", badge="PRIVATE IP")}
         <div class="card">
           <p class="body">Planetary geospatial intelligence platform centered on <strong>.lipi (LiPi-DSL, Sanskrit “script”)</strong> — an invented INI-style declarative format unifying satellite feeds, SAR radar, terrain elevation, and simulation specs. Same grammar extends to <strong>CHAKRA</strong> &amp; <strong>OmniSim</strong>.</p>
-          <div class="caveat" style="margin-top:2.2mm;"><strong>Closed-Source Notice:</strong> Dhara's source repository and internals are strictly private intellectual property. Additional UI captures appear on Page 11. Zero private repo links exist in this PDF.</div>
+          <div class="caveat" style="margin-top:2.2mm;"><strong>Closed-Source Notice:</strong> Live website: <strong>https://dharaa.space</strong>. Source repository and internal engine remain strictly private intellectual property — only standalone <span class="mono">.lipi</span> DSL examples and UI captures appear (Pages 12–13).</div>
         </div>
       </div>
       <div style="flex:1; display:flex; flex-direction:column; gap:2.6mm;">
@@ -538,22 +538,41 @@ y_next = y + (k1 + 2*k2 + 2*k3 + k4) / (6.0 + D)</pre>
   {page_footer("ART FILM 02 · LET THERE & SHORTS", 11)}
 </section>
 
-<!-- PAGE 11: PRIVATE IP — DHARA CAPTURES ONLY -->
+<!-- PAGE 12: PRIVATE IP — DHARA UI & .LIPI EDITOR (6 OF 12) -->
 <section class="page">
-  {page_header("Private Intellectual Property · Dhara Only", 'Dhara <span class="serif ice-soft">Interface Captures</span>', "PRIVATE IP · NO PUBLIC REPO", "amber")}
+  {page_header("Private Intellectual Property · Dhara Only (1/2)", 'Dhara <span class="serif ice-soft">Interface &amp; .lipi Editor</span>', "DHARAA.SPACE · PRIVATE IP", "amber")}
   <div class="content">
-    <div class="caveat"><strong>Strictly Closed-Source IP:</strong> Every visual on this spread belongs exclusively to <strong>Dhara</strong>. No private source code, credentials, directory trees, or repository links are published anywhere in this portfolio.</div>
-    <div class="grid2" style="flex:1;">
-      {fig("dhara_phantom.jpg", "Operation Phantom Canopy — Multi-Sensor Blue-Carbon Workspace (Optical + SAR + SWIR)", height="67mm", badge="UI CAPTURE")}
-      {fig("dhara_patna_dem.jpg", "Patna DEM · SRTM 30m — Self-Healing .lipi Console & Security Sandbox", height="67mm", badge="CONSOLE CAPTURE")}
-      {fig("dhara_vyuha_sidebar.jpg", "Vyuha Mission Catalog — Early Dev UI Sidebar (Malacca SAR & Peatland)", height="67mm", badge="DEV UI CAPTURE")}
-      {fig("dhara_hud.jpg", "Planetary Orbital HUD — Multi-Target Telemetry Arcs Visualization", height="67mm", badge="CONCEPT RENDER")}
+    <div class="caveat"><strong>Strictly Closed-Source IP · Live site: https://dharaa.space</strong> — Only the public <strong>.lipi</strong> DSL and selected interface captures are shown. Zero private source code, credentials, or repository links appear anywhere in this portfolio.</div>
+    <div class="grid3" style="grid-template-rows:repeat(2, 66mm); gap:3mm;">
+      {fig("dhara_explore_globe.jpg", "DHARAA / P.I. Explore HUD — Live 3D Globe Horizon", height="57mm", badge="LIVE UI")}
+      {fig("dhara_lipi_editor.jpg", "Autonomous + .lipi DSL Editor (NOAA OISST v2.1)", height="57mm", badge=".LIPI DSL")}
+      {fig("dhara_autonomous_map.jpg", "Autonomous Chat + Map Viewer Split Screen", height="57mm", badge="LIVE UI")}
+      {fig("dhara_phantom.jpg", "Operation Phantom Canopy — Multi-Sensor Workspace", height="57mm", badge="UI CAPTURE")}
+      {fig("dhara_patna_dem.jpg", "Patna DEM · SRTM 30m — Self-Healing .lipi Console", height="57mm", badge="CONSOLE")}
+      {fig("dhara_vyuha_sidebar.jpg", "Vyuha Mission Catalog — Early Dev UI Sidebar", height="57mm", badge="DEV UI")}
     </div>
   </div>
-  {page_footer("PRIVATE IP · DHARA CAPTURES", 12)}
+  {page_footer("PRIVATE IP · DHARA UI & .LIPI", 12)}
 </section>
 
-<!-- PAGE 13: PRIVATE IP — SAMVAAD CAPTURES ONLY -->
+<!-- PAGE 13: PRIVATE IP — DHARA SATELLITE, VECTOR & TERRAIN LAYERS (2/2) -->
+<section class="page">
+  {page_header("Private Intellectual Property · Dhara Only (2/2)", 'Dhara <span class="serif ice-soft">Satellite &amp; Telemetry</span>', "DHARAA.SPACE · 6 LAYERS", "amber")}
+  <div class="content">
+    <div class="caveat"><strong>Multi-Sensor Layer Outputs · dharaa.space</strong> — Real Earth Engine, cyclone vector, spectral water/urban mask, and 3D terrain captures generated inside Dhara.</div>
+    <div class="grid3" style="grid-template-rows:repeat(2, 66mm); gap:3mm;">
+      {fig("dhara_odisha_vectors.jpg", "Odisha Cyclone Telemetry — Wind Vector Field & Track", height="57mm", badge="VECTORS")}
+      {fig("dhara_streaming_tiles.jpg", "Streaming GEE Tiles HUD [35 Pending]", height="57mm", badge="GEE LAYER")}
+      {fig("dhara_bay_of_bengal_clouds.jpg", "Bay of Bengal Cyclone Cloud Composite", height="57mm", badge="SATELLITE")}
+      {fig("dhara_singapore_nadir.jpg", "Singapore Strait — Nadir Spectral Water/Urban Mask", height="57mm", badge="NDWI MASK")}
+      {fig("dhara_singapore_oblique.jpg", "Singapore Strait — Oblique 3D Terrain Overlay", height="57mm", badge="3D TERRAIN")}
+      {fig("dhara_hud.jpg", "Planetary Orbital HUD — Multi-Target Telemetry Arcs", height="57mm", badge="CONCEPT")}
+    </div>
+  </div>
+  {page_footer("PRIVATE IP · DHARA TELEMETRY LAYERS", 13)}
+</section>
+
+<!-- PAGE 14: PRIVATE IP — SAMVAAD CAPTURES ONLY -->
 <section class="page">
   {page_header("Private Intellectual Property · Samvaad Only", 'Samvaad <span class="serif ice-soft">App Screenshots</span>', "PRIVATE IP · 7 REAL SCREENS", "amber")}
   <div class="content">
@@ -571,7 +590,7 @@ y_next = y + (k1 + 2*k2 + 2*k3 + k4) / (6.0 + D)</pre>
       {fig("samvad_app_groups_empty.jpg", "Empty State", height="84mm", contain=True)}
     </div>
   </div>
-  {page_footer("PRIVATE IP · SAMVAAD SCREENSHOTS", 13)}
+  {page_footer("PRIVATE IP · SAMVAAD SCREENSHOTS", 14)}
 </section>
 
 <!-- PAGE 13: FEATURED ARCHIVE — CHAKRA -->
@@ -604,7 +623,7 @@ pii_exposed_to_llm = false
       </div>
     </div>
   </div>
-  {page_footer("FEATURED ARCHIVE · CHAKRA", 14)}
+  {page_footer("FEATURED ARCHIVE · CHAKRA", 15)}
 </section>
 
 <!-- PAGE 14: FEATURED ARCHIVE — DHUN / SONICLINK -->
@@ -634,7 +653,7 @@ pii_exposed_to_llm = false
 function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&lt; 8; for (let j = 0; j &lt; 8; j++) c = (c &amp; 0x8000) ? ((c &lt;&lt; 1) ^ 0x1021) &amp; 0xFFFF : (c &lt;&lt; 1) &amp; 0xFFFF; }} return c; }}</pre>
     </div>
   </div>
-  {page_footer("FEATURED ARCHIVE · DHUN / SONICLINK", 15)}
+  {page_footer("FEATURED ARCHIVE · DHUN / SONICLINK", 16)}
 </section>
 
 <!-- PAGE 15: ARCHIVE — PROJECT BUDDHA & ROCKET GEOMETRY -->
@@ -654,7 +673,7 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
       {fig("rocket_shapes.png", "Rocket Geometry — Wetted Area Study (Sears-Haack 100.6 m²)", light=True, height="62mm", badge="SIMULATED")}
     </div>
   </div>
-  {page_footer("ARCHIVE · BUDDHA & ROCKET GEOMETRY", 16)}
+  {page_footer("ARCHIVE · BUDDHA & ROCKET GEOMETRY", 17)}
 </section>
 
 <!-- PAGE 16: ARCHIVE — APEXHORIZON -->
@@ -671,7 +690,7 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
       {fig("apex_closeup.jpg", "Material Close-Up — Clearcoat & Anisotropic Metals", height="63mm", badge="YCoCg TAA")}
     </div>
   </div>
-  {page_footer("ARCHIVE · APEXHORIZON", 17)}
+  {page_footer("ARCHIVE · APEXHORIZON", 18)}
 </section>
 
 <!-- PAGE 17: ARCHIVE — OMNISIM, WEBGPU WORLDS & ORIGAMI -->
@@ -693,7 +712,7 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
       <pre class="code" style="font-size:5.1pt; line-height:1.3;">{esc(lipi_reentry[:660])}</pre>
     </div>
   </div>
-  {page_footer("ARCHIVE · OMNISIM, WEBGPU & ORIGAMI", 18)}
+  {page_footer("ARCHIVE · OMNISIM, WEBGPU & ORIGAMI", 19)}
 </section>
 
 <!-- PAGE 18: ARCHIVE — AUDIO, SENSING & PHYSICS -->
@@ -709,16 +728,16 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
       {fig("wave_onn.png", "Wave-State AI — Kuramoto ONN Spin Lattice (100 Trials)", light=True, height="63mm", badge="SIMULATED")}
     </div>
   </div>
-  {page_footer("ARCHIVE · AUDIO, SENSING & ONN", 19)}
+  {page_footer("ARCHIVE · AUDIO, SENSING & ONN", 20)}
 </section>
 
-<!-- PAGE 19: ARCHIVE — SYSTEMS, AGENTS & APPLIED SUITES -->
+<!-- PAGE 21: ARCHIVE — SYSTEMS, AGENTS & APPLIED SUITES -->
 <section class="page">
   {page_header("Extended Archive · Native & Agent Systems", 'PAARTH, Abhigyan &amp; <span class="serif ice-soft">Agent Suites</span>', "SYSTEMS & AGENTS", "ice")}
-  <div class="content">
-    <div class="grid2">
-      {fig("paarth_awakens_arch.png", "PAARTH Awakens — Rust 2024 + AppKit Notch Overlay (5,747 LOC)", light=True, height="84mm", badge="SOURCE SCHEMATIC")}
-      {fig("abhigyan_app.jpg", "Abhigyan — Offline Edge Face & 3D Liveness (<0.1 s RAM-only)", contain=True, height="84mm", badge="MOBILE APP")}
+  <div class="content" style="gap:3.5mm;">
+    <div style="display:grid; grid-template-columns:1.68fr 0.72fr; gap:3.5mm; align-items:stretch;">
+      {fig("paarth_awakens_arch.png", "PAARTH Awakens — Rust 2024 + AppKit Notch Overlay (5,747 LOC)", light=True, height="98mm", badge="SOURCE SCHEMATIC")}
+      {fig("abhigyan_app.jpg", "Abhigyan — Offline Edge Face & 3D Liveness (<0.1 s RAM-only)", light=True, height="98mm", badge="MOBILE APP")}
     </div>
     <div class="grid3">
       <div class="card"><div class="kicker" style="font-size:5.3pt;">Hacker House Goa</div><h3 style="font-size:9.5pt; margin:1.2mm 0;">MayDay Fraud Cockpit</h3><p class="body" style="font-size:6.3pt;">590k IEEE-CIS transactions modeled in TigerGraph MCP + Lekh DSL generating 15 FinCEN SAR JSON reports.</p></div>
@@ -726,7 +745,7 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
       <div class="card"><div class="kicker" style="font-size:5.3pt;">Explicit PoC Caveat</div><h3 style="font-size:9.5pt; margin:1.2mm 0;">dLLM-CFD Prototype</h3><p class="body" style="font-size:6.3pt;">MercurySolver.js is transparently documented as a simulated denoising PoC rather than a live diffusion language model.</p></div>
     </div>
   </div>
-  {page_footer("ARCHIVE · SYSTEMS & AGENTS", 20)}
+  {page_footer("ARCHIVE · SYSTEMS & AGENTS", 21)}
 </section>
 
 <!-- PAGE 20: COMPLETE DOCUMENT APPENDIX (PART 1 — 8 CORE READMEs) -->
@@ -737,7 +756,7 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
       {part1_html}
     </div>
   </div>
-  {page_footer("DOCUMENT APPENDIX · CORE READMEs", 21)}
+  {page_footer("DOCUMENT APPENDIX · CORE READMEs", 22)}
 </section>
 
 <!-- PAGE 21: COMPLETE DOCUMENT APPENDIX (PART 2 — ALL 21 ARCHIVE READMEs) -->
@@ -752,7 +771,7 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
       <span style="color:#e8b996;">ALL 32 DOCS INDEXED</span>
     </div>
   </div>
-  {page_footer("DOCUMENT APPENDIX · ARCHIVE READMEs", 22)}
+  {page_footer("DOCUMENT APPENDIX · ARCHIVE READMEs", 23)}
 </section>
 
 <!-- PAGE 22: CHRONOLOGY & COLOPHON -->
@@ -776,15 +795,16 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
           <div>GitHub Mirror 1 · github.com/Pratyaksh3142/Pratyaksh-Projects</div>
           <div>GitHub Mirror 2 · github.com/Pratyaksh3142/Projects-Pratyaksh-</div>
           <div>Zenodo Preprint · doi.org/10.5281/zenodo.23012055</div>
-          <div style="color:#e8b996;">Dhara &amp; Samvaad · Private Intellectual Property (Source Closed)</div>
+          <div style="color:#e8b996;">Dhara Live · https://dharaa.space (Private IP · .lipi DSL only)</div>
+          <div style="color:#e8b996;">Samvaad · Private Intellectual Property (Source Closed)</div>
         </div>
         <div class="mono" style="font-size:6pt; color:rgba(255,255,255,0.4); border-top:0.2mm solid rgba(255,255,255,0.08); padding-top:2.5mm;">
-          78 / 78 assets embedded · 32 / 32 docs indexed · Zero cross-project image reuse
+          86 / 86 assets embedded · 32 / 32 docs indexed · Zero cross-project image reuse
         </div>
       </div>
     </div>
   </div>
-  {page_footer("COLOPHON · END OF MASTER EDITION", 23)}
+  {page_footer("COLOPHON · END OF MASTER EDITION", 24)}
 </section>
 
 </body>
