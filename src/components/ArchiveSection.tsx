@@ -81,18 +81,18 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
   };
 
   return (
-    <section id="other-projects" className="void-bg relative z-10 border-t border-white/[0.08] py-24 md:py-32">
+    <div id="other-projects" className="relative z-10 mt-14 border-t border-white/[0.08] pt-14">
       <div className="mx-auto max-w-[1400px] px-5 md:px-12">
-        <div className="section-reveal mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div className="section-reveal mb-8 flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
             <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#91c4ff]">
-              Other projects · {OTHER_PROJECTS.length} archived builds
+              Full archive · {OTHER_PROJECTS.length} builds
             </p>
-            <h2 className="mt-3 text-4xl font-normal tracking-[-0.035em] text-[#f5f4f0] md:text-5xl">
-              Extended <span className="font-serif-accent text-ice-soft">archive</span>
-            </h2>
-            <p className="mt-2.5 text-[15px] font-light text-[#a1a1a1]">
-              Experiments, graphics engines, code-generated films, physics simulations, sensing apps, and hackathon builds kept separate from the main focus.
+            <h3 className="mt-2 text-2xl font-normal tracking-[-0.03em] text-[#f5f4f0] md:text-4xl">
+              Browse the <span className="font-serif-accent text-ice-soft">complete archive</span>
+            </h3>
+            <p className="mt-2 text-[14px] font-light text-[#a1a1a1]">
+              Search and filter every engine, math study, cinema piece, sensing app, and hackathon system built from 2025 – 2026.
             </p>
           </div>
           <div className="flex items-center gap-2.5">
@@ -388,6 +388,6 @@ export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({
           </motion.div>
         )}
       </AnimatePresence>
-    </section>
+    </div>
   );
 };

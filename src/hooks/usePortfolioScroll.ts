@@ -151,46 +151,7 @@ export function usePortfolioScroll() {
         });
       });
 
-      // 5b. Secondary cards opposing subtle glide parallax
-      gsap.utils.toArray<HTMLElement>('.secondary-float').forEach((card, i) => {
-        gsap.fromTo(
-          card,
-          { y: i % 2 === 0 ? 18 : -10 },
-          {
-            y: i % 2 === 0 ? -18 : 10,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '#secondary',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.85,
-            },
-          }
-        );
-      });
-
-      // 5. Batched Timeline cards
-      const timelineCards = gsap.utils.toArray<HTMLElement>('.timeline-card');
-      if (timelineCards.length) {
-        gsap.set(timelineCards, { opacity: 0, y: 24 });
-        ScrollTrigger.batch(timelineCards, {
-          interval: 0.08,
-          batchMax: 4,
-          start: 'top 86%',
-          once: true,
-          onEnter: (batch) =>
-            gsap.to(batch, {
-              opacity: 1,
-              y: 0,
-              duration: 0.65,
-              stagger: 0.08,
-              ease: 'power3.out',
-              clearProps: 'transform',
-            }),
-        });
-      }
-
-      // 8. Batched Live Labs reveals
+      // 5. Batched Live Labs reveals
       const labPanels = gsap.utils.toArray<HTMLElement>('.lab-panel');
       if (labPanels.length) {
         gsap.set(labPanels, { opacity: 0, y: 28 });

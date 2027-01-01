@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
 
 const NAV_SECTIONS = [
-  { id: 'top', label: 'Orbit' },
-  { id: 'stage-3d', label: 'CAD' },
-  { id: 'main-works', label: 'Main' },
+  { id: 'top', label: 'Intro' },
+  { id: 'top-three', label: 'Top 3' },
   { id: 'evidence', label: 'Proof' },
+  { id: 'art-films', label: 'Films' },
+  { id: 'private-ip', label: 'IP' },
+  { id: 'archive', label: 'Archive' },
   { id: 'labs', label: 'Labs' },
-  { id: 'secondary', label: 'Also' },
-  { id: 'other-projects', label: 'Other' },
+  { id: 'reel', label: 'Reel' },
   { id: 'faq', label: 'Notes' },
   { id: 'dossier', label: 'PDF' },
 ];

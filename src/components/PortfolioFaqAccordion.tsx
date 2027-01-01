@@ -24,18 +24,18 @@ const ITEMS = [
   },
   {
     n: '05',
-    q: 'What is .lipi (LiPi-DSL) and why are Dhara & Samvaad kept private?',
-    a: '.lipi (Sanskrit lipi = “script”) is a compact INI-style declarative format shared across Dhara (geospatial overlays), CHAKRA (7-agent Zero-Knowledge blackboard cutting JSON tokens ~80%), and OmniSim (SI-unit physics). Both Dhara and Samvaad source repositories remain strictly private — zero source code or repo URLs are published.',
+    q: 'Why are Dhara & Samvaad labeled Private Intellectual Property?',
+    a: 'Both Dhara (geospatial multi-sensor intelligence + .lipi DSL) and Samvaad (v1.0.16 real-time messaging for Android & Web, 13+ OTA releases) are closed-source private intellectual property. Zero source code or repository links are published here — only selected interface captures and brand artifacts belonging strictly to each project.',
   },
   {
     n: '06',
     q: 'Is every project strictly separated with zero cross-contamination?',
-    a: 'Yes. Before submission, every README, portfolio entry, and PDF spread was audited: zero broken links, zero shared images across projects, Dhun displays its own 16-MFSK spectrogram, Predictive ANC displays measured WAV cancellation plots, and builds without captures carry explicit source-derived schematics.',
+    a: 'Yes. Every project card, gallery, and PDF spread shows imagery belonging solely to that build. Dhun shows its real 16-MFSK spectrogram, Predictive ANC shows measured WAV cancellation plots, Dhara and Samvaad have separate private IP galleries, and builds without captures carry explicit source-derived schematics.',
   },
   {
     n: '07',
-    q: 'How are the 28 projects prioritized in the repository?',
-    a: 'Strictly 3 tiers: projects/main/ (PRADYUT 3×3, PRADYUT-SoC, Pratyaksh Framework, CHAKRA, Dhun), projects/secondary/ (Dhara overview + standalone .lipi examples, Samvaad v1.0.16), and projects/other/ (21 additional engines, films, math/physics studies, sensing apps, and hackathon tools).',
+    q: 'How is this portfolio organized?',
+    a: 'Top 3 flagships first (PRADYUT 3×3 + SoC, Dhara, and The Pratyaksh Framework), followed by the centerpiece Art Films (Bihar Chronicles and LET THERE), the Private IP capture galleries (Dhara & Samvaad), and then More Projects & the searchable 21-build Archive (headlined by CHAKRA and Dhun / SonicLink).',
   },
 ];
 
