@@ -13,6 +13,9 @@ import {
 import { AmbientField3D } from './components/AmbientField3D';
 import { ArtifactStage3D } from './components/ArtifactStage3D';
 import { DepthCard3D } from './components/DepthCard3D';
+import { OrbitalEvidenceStage } from './components/OrbitalEvidenceStage';
+import { ParticleMatrixBand } from './components/ParticleMatrixBand';
+import { StippledGlobeCanvas } from './components/StippledGlobeCanvas';
 import { VideoTheater } from './components/VideoTheater';
 import { CinemaShowcase } from './components/CinemaShowcase';
 import { ArchiveSection } from './components/ArchiveSection';
@@ -366,9 +369,12 @@ export function App() {
                           >
                             <img
                               src="./assets/chakra_roc.png"
-                              alt="CHAKRA ROC curve"
-                              className="mx-auto max-h-[300px] w-full object-contain"
+                              alt="CHAKRA earlier v3 Red-Team ROC curve"
+                              className="mx-auto max-h-[290px] w-full object-contain"
                             />
+                            <p className="mt-2 border-t border-[#0a0a0a]/10 pt-2 text-center font-mono-tech text-[10px] text-[#595959]">
+                              Earlier v3 Red-Team ROC (Diffusion AUC 0.998 / DAE 1.000 vs old 0.961) · Table shows final v10 real-dataset audit
+                            </p>
                           </DepthCard3D>
                           <DepthCard3D
                             maxTilt={3.2}
@@ -472,6 +478,14 @@ export function App() {
                               Onboard rangefinder firmware locked bursts to 8 cycles and blocked <span className="font-mono-tech text-[#e5e5e5]">pulseIn()</span> for 16 ms. Moving the entire PHY into Web Audio Goertzel DSP unlocked cross-platform Mac &amp; phone air-gapped transfer with zero extra hardware.
                             </div>
                           </DepthCard3D>
+                          <div className="plate-shadow overflow-hidden rounded-xl border border-[#0a0a0a]/14 bg-[#0a0a0a]">
+                            <img
+                              src="./assets/dhun_spectrogram.png"
+                              alt="Dhun 16-MFSK dual-tone spectrogram for PRATYAKSH 2026"
+                              loading="lazy"
+                              className="w-full object-contain"
+                            />
+                          </div>
                           <div className="plate-shadow overflow-hidden rounded-xl border border-[#0a0a0a]/14 bg-[#0f0f0f]">
                             <pre className="overflow-x-auto p-5 font-mono-tech text-[11px] leading-relaxed text-[#e5e5e5]">
                               {p.codeSnippet?.body}
@@ -539,17 +553,20 @@ export function App() {
           })}
         </div>
 
-        {/* Contrast Dark Band — Scrubbed 3D Manifesto */}
+        {/* Contrast Dark Band — Stippled Orbital Sensor + Telemetry Tethers + Scrubbed Manifesto */}
         <section
           id="manifesto"
-          className="surface-dark relative overflow-hidden border-t border-white/10 py-28 md:py-36"
+          className="surface-dark relative overflow-hidden border-t border-white/10 py-24 md:py-32"
         >
           <div className="mx-auto max-w-[1200px] px-5 md:px-12">
-            <div className="manifesto-rule mb-12 h-[1px] w-full origin-center bg-gradient-to-r from-transparent via-white/40 to-transparent" />
-            <div className="depth-perspective space-y-2 text-3xl font-medium leading-[1.12] tracking-[-0.03em] text-[#ffffff] sm:text-5xl md:text-6xl">
+            <div className="manifesto-rule mb-10 h-[1px] w-full origin-center bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+            <div className="depth-perspective space-y-2 text-center text-3xl font-medium leading-[1.12] tracking-[-0.03em] text-[#ffffff] sm:text-5xl">
               <div className="statement-line">Every equation linked to real simulation.</div>
               <div className="statement-line text-[#d92b21]">Every benchmark audited against raw logs.</div>
               <div className="statement-line">Every hardware failure documented openly.</div>
+            </div>
+            <div className="mt-10">
+              <OrbitalEvidenceStage />
             </div>
             <div className="manifesto-rule mt-12 h-[1px] w-full origin-center bg-gradient-to-r from-transparent via-[#d92b21]/75 to-transparent" />
           </div>
@@ -641,6 +658,9 @@ export function App() {
           </div>
         </section>
 
+        {/* Orbital / Acoustic Dot-Matrix Carrier Signal Swath Band */}
+        <ParticleMatrixBand />
+
         {/* Video Reel Theater (Dark band) */}
         <VideoTheater videoRef={videoRef} />
 
@@ -695,10 +715,10 @@ export function App() {
         {/* 12-Page Focused PDF Dossier */}
         <PdfSection />
 
-        {/* Footer (Dark closing band) */}
-        <footer className="surface-dark border-t border-white/10 py-20">
-          <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-10 px-5 md:flex-row md:items-end md:px-12">
-            <div>
+        {/* Footer (Dark closing band with stippled Fibonacci globe & great-circle arcs) */}
+        <footer className="surface-dark relative overflow-hidden border-t border-white/10 py-20">
+          <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-10 px-5 md:flex-row md:items-center md:px-12">
+            <div className="flex-1">
               <p className="font-mono-tech text-[12px] text-[#a3a3a3]">
                 Pratyaksh Raj · Maker Portfolio 2026
               </p>
@@ -708,31 +728,34 @@ export function App() {
               <p className="mt-4 max-w-xl font-mono-tech text-[11px] leading-relaxed text-[#a3a3a3]">
                 Main: PRADYUT, The Pratyaksh Framework, CHAKRA &amp; Dhun · Secondary: Dhara (overview + .lipi examples, private repo) &amp; Samvaad · Plus {OTHER_PROJECTS.length} other archived builds.
               </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a
+                  href="https://github.com/Pratyaksh3142/Projects-Pratyaksh-"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#d92b21] px-5 py-2.5 font-mono-tech text-xs font-medium text-[#ffffff] transition hover:bg-[#b8231a]"
+                >
+                  <GitBranch className="h-3.5 w-3.5" /> Portfolio repo
+                </a>
+                <a
+                  href="https://doi.org/10.5281/zenodo.23012055"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/22 bg-white/[0.05] px-5 py-2.5 font-mono-tech text-xs text-[#ffffff] transition hover:border-white/50 hover:bg-white/[0.1]"
+                >
+                  Zenodo DOI <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href="./media/Pratyaksh_Raj_Maker_Portfolio.pdf"
+                  download
+                  className="inline-flex items-center gap-2 rounded-full border border-white/22 bg-white/[0.05] px-5 py-2.5 font-mono-tech text-xs text-[#ffffff] transition hover:border-white/50 hover:bg-white/[0.1]"
+                >
+                  <Download className="h-3.5 w-3.5" /> PDF
+                </a>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="https://github.com/Pratyaksh3142/Projects-Pratyaksh-"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#d92b21] px-5 py-2.5 font-mono-tech text-xs font-medium text-[#ffffff] transition hover:bg-[#b8231a]"
-              >
-                <GitBranch className="h-3.5 w-3.5" /> Portfolio repo
-              </a>
-              <a
-                href="https://doi.org/10.5281/zenodo.23012055"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/22 bg-white/[0.05] px-5 py-2.5 font-mono-tech text-xs text-[#ffffff] transition hover:border-white/50 hover:bg-white/[0.1]"
-              >
-                Zenodo DOI <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href="./media/Pratyaksh_Raj_Maker_Portfolio.pdf"
-                download
-                className="inline-flex items-center gap-2 rounded-full border border-white/22 bg-white/[0.05] px-5 py-2.5 font-mono-tech text-xs text-[#ffffff] transition hover:border-white/50 hover:bg-white/[0.1]"
-              >
-                <Download className="h-3.5 w-3.5" /> PDF
-              </a>
+            <div className="shrink-0 self-center md:self-auto">
+              <StippledGlobeCanvas />
             </div>
           </div>
         </footer>

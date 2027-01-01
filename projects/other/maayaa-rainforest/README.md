@@ -13,4 +13,4 @@ Playable WebGL2 photogrammetry Amazon rainforest (6,836 LOC) with foveated front
 
 ## Visuals
 
-- [fjord_golden.jpg](../../../public/assets/fjord_golden.jpg)
+- [maayaa_arch.png](../../../public/assets/maayaa_arch.png) *(source-derived schematic)*

@@ -16,7 +16,7 @@ Zero-hardware, air-gapped Dual-Tone 16-MFSK near-ultrasonic acoustic modem trans
 
 ## Visuals
 
-- [pradyut_48x48.png](../../../public/assets/pradyut_48x48.png)
+- [dhun_spectrogram.png](../../../public/assets/dhun_spectrogram.png) *(real 16-MFSK Dual-Tone spectrogram & waveform for `"PRATYAKSH 2026"`, generated from `modem-config.js` constants)*
 
 ## Honesty & Scope Note
 

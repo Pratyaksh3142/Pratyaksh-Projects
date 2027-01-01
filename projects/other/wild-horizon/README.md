@@ -14,7 +14,7 @@ Browser open-world 64 km² 7-biome driving sandbox (10,335 authored LOC) with 12
 
 ## Visuals
 
-- [apex_chase_rt.jpg](../../../public/assets/apex_chase_rt.jpg)
+- [wild_horizon_arch.png](../../../public/assets/wild_horizon_arch.png) *(source-derived schematic)*
 
 ## Honesty & Scope Note
 

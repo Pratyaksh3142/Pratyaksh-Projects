@@ -21,6 +21,7 @@ Single-header C++20 matrix-free O(N) autonomous curvature-damped explicit ODE so
 - [pratyaksh_scaling.png](../../../public/assets/pratyaksh_scaling.png)
 - [pratyaksh_3d_state.png](../../../public/assets/pratyaksh_3d_state.png)
 - [pratyaksh_dendrite.png](../../../public/assets/pratyaksh_dendrite.png)
+- [pratyaksh_comet.png](../../../public/assets/pratyaksh_comet.png)
 
 ## Public Repository
 

@@ -13,4 +13,4 @@ Pure Rust 2024 + macOS AppKit notch capsule (`⌥Space`) and Three.js procedural
 
 ## Visuals
 
-- [pradyut_blueprint.png](../../../public/assets/pradyut_blueprint.png)
+- [paarth_awakens_arch.png](../../../public/assets/paarth_awakens_arch.png) *(source-derived schematic)*

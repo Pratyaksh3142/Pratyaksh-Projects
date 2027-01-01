@@ -1,6 +1,6 @@
 # Pratyaksh Raj — Maker Portfolio 2026
 
-> Interactive 3D web archive, 1080p showcase reel, and 18-page A4-landscape engineering monograph compiling **27 locally audited builds** across mathematics, photonic hardware, synthesizable SystemVerilog silicon, an invented multi-domain DSL (`.lipi`), acoustic DSP, Swift 6 / Metal 3 ray tracing, and code-generated cinema.
+> **Live Site:** https://pratyaksh-raj.web.app · Interactive 3D web archive, 1080p showcase reel, and 12-page A4-landscape engineering monograph compiling **28 locally audited builds** (`5 Main` · `2 Secondary` · `21 Other`) across photonics, synthesizable SystemVerilog silicon, curvature-damped ODE solvers, leak-audited fraud AI, an invented multi-domain DSL (`.lipi`), acoustic DSP, Swift 6 / Metal 3 ray tracing, and code-generated cinema.
 
 ## Highlights
 
@@ -13,33 +13,22 @@
   - **Pratyaksh-II vs Classical RK4** stiff Van der Pol ODE stability arena (`src/labs/PratyakshOdeLab.tsx`)
   - **Dhun / SonicLink** playable Web Audio API Dual-Tone 16-MFSK synthesizer using exact `modem-config.js` constants & CRC-16-CCITT (`src/labs/DhunModemLab.tsx`)
   - **`.lipi` DSL (LiPi-DSL)** live INI compiler & AST inspector across Dhara, CHAKRA, and OmniSim (`src/labs/LipiDslLab.tsx`)
-- **Scroll Choreography** — Lenis smooth scrolling synchronized with GSAP ScrollTrigger (pinned horizontal Cinema gallery, scrubbed ethos statement, curtain plate reveals, parallax insets, top reading progress hairline, floating section rail).
+- **Scroll & 3D Choreography** — Lenis smooth scrolling synchronized with GSAP ScrollTrigger, white-signal-red hardware palette (`Chivo` + `Chivo Mono`), orbital point-cloud particle geometry & telemetry tethers, sinusoidal dot-matrix signal band, and pinned horizontal Cinema gallery.
 - **100 s Showcase Reel (`public/media/maker_reel.mp4`)** — 1920×1080 @ 30fps, original 48 kHz stereo score + embedded audible Dhun 16-MFSK packet burst (`"PRATYAKSH 2026"`).
-- **18-Page Print Dossier (`public/media/Pratyaksh_Raj_Maker_Portfolio.pdf`)** — Vector HTML/SVG → headless Chrome A4 landscape monograph, visually verified page-by-page.
+- **12-Page Print Dossier (`public/media/Pratyaksh_Raj_Maker_Portfolio.pdf`)** — Vector HTML/SVG → headless Chrome A4 landscape monograph, visually verified 12/12 spreads.
 
-## Flagship Builds Included
-
-| Domain | Project | Verified Highlight |
-| :--- | :--- | :--- |
-| Math & AI | **The Pratyaksh Framework** | `DOI: 10.5281/zenodo.23012055`, 5 Lean 4.34.1 theorems, 131.5× faster 3D PDE |
-| Math & AI | **Project Buddha** | 137 Lie algebras (`‖J‖₁ = 0`), 8.56× lossless compression, `n=480` N3IL witness |
-| Optics | **PRADYUT 3×3** | **9,771,632 / 9,771,632 optical bits (0 errors)** over bare Red LED + 100 kΩ (393.20 kbps) |
-| Silicon | **PRADYUT-SoC ASIC** | 12 SystemVerilog modules, `121/121` Verilator/Icarus PASS, `17,474` Full / `13,957` Tiny Yosys cells |
-| Geospatial & DSL | **Dhara / `.lipi` DSL** | Overview only (source repo private); standalone `.lipi` examples in [`projects/05-dhara-and-lipi-dsl/examples/`](./projects/05-dhara-and-lipi-dsl/examples/) |
-| Audio DSP | **Dhun / SonicLink** | Dual-Tone 16-MFSK near-ultrasonic modem (`4/4` profiles PASS at 44.1 & 48 kHz) |
-| 3D Engine | **ApexHorizon** | Custom Swift 6 + Metal 3 ray-traced driving engine (`7,726` LOC) linked to Pratyaksh C++20 ODEs |
-| Cinema | **LET THERE / Bihar Chronicles / Nature Explorer / Saya no Ha** | WebGPU 1080p60, Blender Cycles 90s, 11 Remotion MP4s, pure Canvas 2D Sumi-e |
-
-## Tier Structure
+## Tier Structure (`projects/`)
 
 1. **Main Projects (`projects/main/`)**: **PRADYUT 3×3**, **PRADYUT-SoC ASIC**, **The Pratyaksh Framework**, **CHAKRA**, and **Dhun / SonicLink**.
 2. **Secondary Highlights (`projects/secondary/`)**: **Dhara & `.lipi` DSL** *(overview only, no Dhara repo linked — includes standalone `.lipi` examples)* and **Samvaad** *(`v1.0.16`, private repo)*.
 3. **Other Projects (`projects/other/`)**: All remaining **21 builds** (Project Buddha, ApexHorizon, cinema films, OmniSim, sensing apps, agents, etc.), neatly separated from the main showcase.
 
 - **Standalone `.lipi` examples:**
-  - [`wildfire_vectors.lipi`](./projects/secondary/dhara-and-lipi-dsl/examples/wildfire_vectors.lipi)
-  - [`pratyaksh_showcase.lipi`](./projects/secondary/dhara-and-lipi-dsl/examples/pratyaksh_showcase.lipi)
+  - [`wildfire_vectors.lipi`](./projects/secondary/01-dhara-and-lipi-dsl/examples/wildfire_vectors.lipi)
+  - [`pratyaksh_showcase.lipi`](./projects/secondary/01-dhara-and-lipi-dsl/examples/pratyaksh_showcase.lipi)
   - [`rocket_reentry.lipi`](./projects/other/omnisim/examples/rocket_reentry.lipi)
+
+See [`projects/README.md`](./projects/README.md) for the full indexed table.
 
 ## Run Locally
 
@@ -50,6 +39,6 @@ npm run build    # outputs static bundle to dist/
 npm run preview  # previews production build
 ```
 
-## Honesty & Attribution Policy
+## Honesty, Privacy & Attribution Policy
 
-Every claim, metric, caveat, failed benchmark, conceptual render, upstream fork (`NoSpeaker`), and pending hardware roadmap item (`BPW34` photodiodes, cloud SKY130 GDSII) is labeled explicitly. No personal IDs, private emails, or secrets are included.
+Every claim, metric, caveat, failed benchmark (`CYC=4` turbo sweep), conceptual render (`PRADYUT-SoC` floorplan, `dhara_hud.jpg`), source-derived schematic (explicitly labeled when no capture exists), upstream fork (`NoSpeaker`), earlier-vs-final audit note (`CHAKRA` v3 plot vs v10 metrics), and pending hardware roadmap item (`BPW34` photodiodes, cloud SKY130 GDSII) is labeled explicitly. **Dhara** and **Samvaad** source repositories remain strictly private — zero private code, repo links, credentials, or personal IDs are published.

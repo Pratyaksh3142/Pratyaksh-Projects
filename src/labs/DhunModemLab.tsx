@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Volume2, Radio } from 'lucide-react';
 
-// Exact constants from /Users/pi3.142/Documents/Dhun/js/modem-config.js
+// Exact constants from Dhun/js/modem-config.js
 const PROFILES = {
   audible: {
     label: 'Audible Demo (1.4–3.8 kHz)',

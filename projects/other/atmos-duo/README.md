@@ -14,4 +14,4 @@ Dual-Mac mDNS + 4-timestamp NTP clock-synced 3D Dolby Atmos soundstage with Haas
 
 ## Visuals
 
-- [pradyut_48x48.png](../../../public/assets/pradyut_48x48.png)
+- [atmos_duo_arch.png](../../../public/assets/atmos_duo_arch.png) *(source-derived schematic)*

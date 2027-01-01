@@ -47,18 +47,21 @@ status = ESCALATE_SAR`,
     label: 'OmniSim · Physics',
     badge: 'SI unit parser · LBM/Euler/PINN',
     src: `[simulation]
-title = Starship_Hypersonic_Reentry
-solver = RUSANOV_COMPRESSIBLE_EULER
+name = Starship Hypersonic Reentry
+regime = hypersonic_reentry
+duration = 0.02s
+cfl = 0.45
 
 [domain]
-length_x = 4m
-length_y = 2m
-duration = 20s
+size = 36.0m, 18.0m
+resolution = 180, 90
 
-[flow]
-mach_number = 15.0
-stagnation_temp = 4991K
-ambient_pressure = 120Pa`,
+[atmosphere]
+gas = air
+ambient_temperature = 220.0K
+ambient_pressure = 120.0Pa
+inflow_velocity = 4500.0, 0.0
+gamma = 1.4`,
   },
 } as const;
 

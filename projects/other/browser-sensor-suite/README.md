@@ -13,4 +13,4 @@ Zero-install single-file HTTPS smartphone sensing suite: AcousticLiDAR 3D Pro (F
 
 ## Visuals
 
-- [pradyut_blueprint.png](../../../public/assets/pradyut_blueprint.png)
+- [sensor_suite_arch.png](../../../public/assets/sensor_suite_arch.png) *(source-derived schematic)*

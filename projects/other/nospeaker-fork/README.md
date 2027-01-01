@@ -13,7 +13,7 @@ Explicitly attributed fork of upstream **a90.com / Cody Collier** Force Touch tr
 
 ## Visuals
 
-- [wave_onn.png](../../../public/assets/wave_onn.png)
+- [nospeaker_arch.png](../../../public/assets/nospeaker_arch.png) *(source-derived schematic)*
 
 ## Honesty & Scope Note
 

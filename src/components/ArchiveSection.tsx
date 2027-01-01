@@ -31,10 +31,14 @@ const LIGHT_CHART_IDS = new Set([
   'rocket-geometry',
   'fold-and-cut',
   'wave-state-ai',
-  'mayday-abhigyan-agents',
   'predictive-anc',
   'sensor-suite',
   'atmos-duo',
+  'astro-station',
+  'nospeaker',
+  'paarth-awakens',
+  'wild-horizon',
+  'maayaa-rainforest',
 ]);
 
 export const ArchiveSection: React.FC<{ onJumpVideo: (t: number) => void }> = ({ onJumpVideo }) => {

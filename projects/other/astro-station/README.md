@@ -13,4 +13,4 @@ Rust `eframe` GUI + Python OpenCV 2× Drizzle multi-lens Android astrophotograph
 
 ## Visuals
 
-- [pratyaksh_comet.png](../../../public/assets/pratyaksh_comet.png)
+- [astro_station_arch.png](../../../public/assets/astro_station_arch.png) *(source-derived schematic; raw preview omitted due to person edge)*

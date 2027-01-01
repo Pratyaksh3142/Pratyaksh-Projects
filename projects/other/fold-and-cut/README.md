@@ -13,4 +13,4 @@ React 18 + Three.js + jsPDF computational origami studio with straight-skeleton 
 
 ## Visuals
 
-- [buddha_no3_plot.png](../../../public/assets/buddha_no3_plot.png)
+- [fold_cut_arch.png](../../../public/assets/fold_cut_arch.png) *(source-derived schematic)*

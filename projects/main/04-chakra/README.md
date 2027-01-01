@@ -20,4 +20,4 @@ Built with **Sanskar Raj** for the **PSB Cybersecurity, Fraud & AI Hackathon (Ba
 
 - [chakra_roc.png](../../../public/assets/chakra_roc.png)
 
-> Co-built with Sanskar Raj. Earlier v3 doc tested TabDDPM (AUROC `0.9906` → `0.9957`).
+> Co-built with Sanskar Raj. Table metrics reflect the real 9,082-row v10 audit (`v10_complete_model_and_feature_audit.md`). Note: `chakra_roc.png` plots the earlier v3 Red-Team experiment (Diffusion AUC `0.998` / DAE AUC `1.000` vs old `0.961`).

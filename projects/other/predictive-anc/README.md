@@ -13,4 +13,4 @@ Python real-time predictive active noise cancellation targeting Bluetooth earbud
 
 ## Visuals
 
-- [wave_onn.png](../../../public/assets/wave_onn.png)
+- [anc_cancellation.png](../../../public/assets/anc_cancellation.png) *(measured from `predictive_anc/sim_results/*.wav` — 3.9 dB RMS overall)*
