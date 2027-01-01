@@ -93,7 +93,7 @@ def page_header(kicker: str, title_html: str, badge_text: str, badge_kind: str =
     </div>"""
 
 
-def page_footer(section_label: str, page_no: int, total: int = 22) -> str:
+def page_footer(section_label: str, page_no: int, total: int = 23) -> str:
     return f"""
     <div class="pftr">
       <span>PRATYAKSH RAJ · MAKER PORTFOLIO 2026 · {esc(section_label)}</span>
@@ -234,7 +234,7 @@ def build_html() -> str:
     background: #030407; border: 0.2mm solid rgba(255,255,255,0.10); border-radius: 2mm;
     padding: 2.6mm 3.2mm; font-family: "Geist Mono", monospace; font-size: 5.6pt; line-height: 1.42; color: #cfe4ff; white-space: pre-wrap; word-break: break-word; overflow: hidden;
   }}
-  .fig {{ background: var(--card); border: 0.25mm solid var(--line); border-radius: 2.5mm; overflow: hidden; display: flex; flex-direction: column; }}
+  .fig {{ background: var(--card); border: 0.25mm solid var(--line); border-radius: 2.5mm; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }}
   .fig-img {{ width: 100%; background: #040508; overflow: hidden; display: flex; align-items: center; justify-content: center; flex: 1; min-height: 0; }}
   .fig-img img {{ width: 100%; height: 100%; display: block; }}
   .light-mat {{ background: #f5f4f0; padding: 1.8mm; }}
@@ -286,12 +286,12 @@ def build_html() -> str:
       <span class="serif ice-soft" style="display:block; font-size:48pt; margin-top:1mm;">and here is what I built.</span>
     </h1>
     <p style="font-size:10.5pt; color:#b8c0cc; font-weight:300; line-height:1.6; max-width:155mm; margin:5mm auto 0;">
-      Complete visual dossier embedding <strong style="color:#f5f4f0;">all 66 verified screenshots &amp; plates</strong> and digesting <strong style="color:#f5f4f0;">all 32 project documents</strong> — strictly separated by context with zero cross-project mixing.
+      Complete visual dossier embedding <strong style="color:#f5f4f0;">all 74 verified screenshots, bench photos &amp; plates</strong> and digesting <strong style="color:#f5f4f0;">all 32 project documents</strong> — strictly separated by context with zero cross-project mixing.
     </p>
     <div class="kpi-grid-4" style="margin:9mm auto 0; max-width:185mm;">
       <div class="kpi"><div class="v ice">Top 3</div><div class="k">Pradyut · Dhara · Pratyaksh</div></div>
       <div class="kpi"><div class="v" style="color:#e8b996;">2 Films</div><div class="k">Bihar Chronicles · LET THERE</div></div>
-      <div class="kpi"><div class="v">66 Plates</div><div class="k">Zero Omitted · Strict Context</div></div>
+      <div class="kpi"><div class="v">74 Plates</div><div class="k">Incl. 8 Real Bench Photos</div></div>
       <div class="kpi"><div class="v">32 Docs</div><div class="k">29 READMEs · 3 .lipi Files</div></div>
     </div>
     <div class="mono" style="margin-top:8mm; font-size:6.4pt; color:rgba(255,255,255,0.48); letter-spacing:0.14em;">
@@ -302,21 +302,21 @@ def build_html() -> str:
 
 <!-- PAGE 02: COMPLETE INDEX -->
 <section class="page">
-  {page_header("Index & Verification Standard", 'Complete <span class="serif ice-soft">dossier map</span>', "22 Spreads · Audited", "ice")}
+  {page_header("Index & Verification Standard", 'Complete <span class="serif ice-soft">dossier map</span>', "23 Spreads · Audited", "ice")}
   <div class="content">
     <div class="card" style="padding:2.5mm 3.5mm;">
       <div class="toc-row" style="border-bottom-color:rgba(145,196,255,0.3); font-weight:600; color:#91c4ff; font-family:'Geist Mono',monospace; font-size:5.6pt;">
         <span>PAGES</span><span>SECTION</span><span>INCLUDED BUILDS &amp; VISUALS</span><span style="text-align:right;">STATUS</span>
       </div>
-      <div class="toc-row"><span class="toc-pg">03–05</span><strong>Top 01 · Pradyut (Optical + SoC)</strong><span class="body">9 PRADYUT 3×3 hardware photos/schematics + 6 PRADYUT-SoC RTL &amp; die plates</span><span class="toc-tag">HW + RTL</span></div>
-      <div class="toc-row"><span class="toc-pg">06</span><strong>Top 02 · Dhara (.lipi DSL)</strong><span class="body">Live wildfire vector globe + verbatim wildfire_vectors.lipi &amp; pratyaksh_showcase.lipi</span><span class="toc-tag">PRIVATE IP</span></div>
-      <div class="toc-row"><span class="toc-pg">07–08</span><strong>Top 03 · Pratyaksh Framework</strong><span class="body">Zenodo DOI 23012055, 5 Lean 4 theorems, all 6 Dahlquist / scaling / state plates</span><span class="toc-tag">PUBLISHED</span></div>
-      <div class="toc-row"><span class="toc-pg">09–10</span><strong>Art Films · Cinema Studio</strong><span class="body">Bihar Chronicles (4 monument plates) · LET THERE (2 plates) · 3 companion shorts (6 plates)</span><span class="toc-tag">12 PLATES</span></div>
-      <div class="toc-row"><span class="toc-pg">11–12</span><strong>Private IP Captures Only</strong><span class="body">Dhara UI captures (4 images, zero repo) &amp; Samvaad brand/identity (3 images, zero repo)</span><span class="toc-tag">SOURCE CLOSED</span></div>
-      <div class="toc-row"><span class="toc-pg">13–14</span><strong>Featured Archive · CHAKRA &amp; Dhun</strong><span class="body">CHAKRA v10 audit &amp; v3 ROC · Dhun 16-MFSK spectrogram, packet frame &amp; CRC-16</span><span class="toc-tag">PROTOTYPE/HW</span></div>
-      <div class="toc-row"><span class="toc-pg">15–19</span><strong>Extended Archive (21 Builds)</strong><span class="body">Buddha (4), Rocket (1), ApexHorizon (4), OmniSim/WebGPU/Origami (6), Sensing/Audio/ONN (6), Systems (2)</span><span class="toc-tag">23 PLATES</span></div>
-      <div class="toc-row"><span class="toc-pg">20–21</span><strong>Complete Document Appendix</strong><span class="body">All 29 repository READMEs + 3 .lipi files faithfully indexed &amp; excerpted verbatim</span><span class="toc-tag">32 DOCS</span></div>
-      <div class="toc-row" style="border-bottom:none;"><span class="toc-pg">22</span><strong>Chronology &amp; Colophon</strong><span class="body">15-month build ledger (Sep 2025 → Dec 2026), Sanskrit definition &amp; live links</span><span class="toc-tag">COLOPHON</span></div>
+      <div class="toc-row"><span class="toc-pg">03–06</span><strong>Top 01 · Pradyut (Optical + Bench + SoC)</strong><span class="body">9 hardware CAD/proof plates + 8 real LED/fiber/UNO bench photos + 6 SoC RTL plates</span><span class="toc-tag">HW + RTL</span></div>
+      <div class="toc-row"><span class="toc-pg">07</span><strong>Top 02 · Dhara (.lipi DSL)</strong><span class="body">Live wildfire vector globe + verbatim wildfire_vectors.lipi &amp; pratyaksh_showcase.lipi</span><span class="toc-tag">PRIVATE IP</span></div>
+      <div class="toc-row"><span class="toc-pg">08–09</span><strong>Top 03 · Pratyaksh Framework</strong><span class="body">Zenodo DOI 23012055, 5 Lean 4 theorems, all 6 Dahlquist / scaling / state plates</span><span class="toc-tag">PUBLISHED</span></div>
+      <div class="toc-row"><span class="toc-pg">10–11</span><strong>Art Films · Cinema Studio</strong><span class="body">Bihar Chronicles (4 monument plates) · LET THERE (2 plates) · 3 companion shorts (6 plates)</span><span class="toc-tag">12 PLATES</span></div>
+      <div class="toc-row"><span class="toc-pg">12–13</span><strong>Private IP Captures Only</strong><span class="body">Dhara UI captures (4 images, zero repo) &amp; Samvaad brand/identity (3 images, zero repo)</span><span class="toc-tag">SOURCE CLOSED</span></div>
+      <div class="toc-row"><span class="toc-pg">14–15</span><strong>Featured Archive · CHAKRA &amp; Dhun</strong><span class="body">CHAKRA v10 audit &amp; v3 ROC · Dhun 16-MFSK spectrogram, packet frame &amp; CRC-16</span><span class="toc-tag">PROTOTYPE/HW</span></div>
+      <div class="toc-row"><span class="toc-pg">16–20</span><strong>Extended Archive (21 Builds)</strong><span class="body">Buddha (4), Rocket (1), ApexHorizon (4), OmniSim/WebGPU/Origami (6), Sensing/Audio/ONN (6), Systems (2)</span><span class="toc-tag">23 PLATES</span></div>
+      <div class="toc-row"><span class="toc-pg">21–22</span><strong>Complete Document Appendix</strong><span class="body">All 29 repository READMEs + 3 .lipi files faithfully indexed &amp; excerpted verbatim</span><span class="toc-tag">32 DOCS</span></div>
+      <div class="toc-row" style="border-bottom:none;"><span class="toc-pg">23</span><strong>Chronology &amp; Colophon</strong><span class="body">15-month build ledger (Sep 2025 → Dec 2026), Sanskrit definition &amp; live links</span><span class="toc-tag">COLOPHON</span></div>
     </div>
     <div class="grid4" style="margin-top:1mm;">
       <div class="card"><div class="pill pill-ice"><span class="dot"></span>HW / RTL VERIFIED</div><p class="body" style="margin-top:2mm; font-size:6.3pt;">Backed by real oscilloscope/UART/acoustic bench runs (PRADYUT 3×3, Dhun) or Verilator/Icarus RTL pass suites (PRADYUT-SoC).</p></div>
@@ -377,7 +377,25 @@ def build_html() -> str:
   {page_footer("TOP 01 · PRADYUT 3×3 PROOF GALLERY", 4)}
 </section>
 
-<!-- PAGE 05: TOP 01 — PRADYUT-SoC SILICON ASIC -->
+<!-- PAGE 05: TOP 01 — REAL BENCH PHOTOS (ACTUAL LEDS, FIBERS & WIRING) -->
+<section class="page">
+  {page_header("Top 01 / 03 · Real Bench Hardware Photos", 'Actual LEDs, Fibers &amp; <span class="serif ice-soft">Connections</span>', "8 REAL PHONE PHOTOS", "amber")}
+  <div class="content">
+    <div style="display:grid; grid-template-columns:repeat(4, 1fr); grid-template-rows:repeat(2, 74mm); gap:3mm;">
+      {fig("pradyut_bench_red_uno.jpg", "Bare Red TX LED + UNO Driver", height="64mm", badge="BENCH")}
+      {fig("pradyut_bench_red_rx_couple.jpg", "Red TX ↔ Clear RX Coupling", height="64mm", badge="BENCH")}
+      {fig("pradyut_bench_rx_resistor.jpg", "RX LED + 100 kΩ Resistor", height="64mm", badge="WIRING")}
+      {fig("pradyut_bench_green_uno.jpg", "Green Channel TX ↔ RX Rig", height="64mm", badge="BENCH")}
+      {fig("pradyut_bench_fiber_white.jpg", "Stripped Fiber Core (White)", height="64mm", badge="PMMA")}
+      {fig("pradyut_bench_fiber_green.jpg", "Green Beam Out of Fiber Tip", height="64mm", badge="ALIGN")}
+      {fig("pradyut_bench_lm324n_bb.jpg", "LM324N on Breadboard (WIP)", height="64mm", badge="PENDING")}
+      {fig("pradyut_bench_live_wave.jpg", "Live 1.1 V Trace (+43.4)", contain=True, height="64mm", badge="TRACE")}
+    </div>
+  </div>
+  {page_footer("TOP 01 · REAL BENCH PHOTOS", 5)}
+</section>
+
+<!-- PAGE 06: TOP 01 — PRADYUT-SoC SILICON ASIC -->
 <section class="page">
   {page_header("Top 01 / 03 · Synthesizable SystemVerilog", 'PRADYUT-SoC <span class="serif ice-soft">Optical ASIC</span>', "RTL VERIFIED · 121/121", "ice")}
   <div class="content">
@@ -404,7 +422,7 @@ def build_html() -> str:
       {fig("soc_waveform.png", "Digital Timing & Handshake Waveforms", light=True, height="64mm", badge="VCD TRACE")}
     </div>
   </div>
-  {page_footer("TOP 01 · PRADYUT-SOC RTL", 5)}
+  {page_footer("TOP 01 · PRADYUT-SOC RTL", 6)}
 </section>
 
 <!-- PAGE 06: TOP 02 — DHARA OVERVIEW + VERBATIM .LIPI EXAMPLES -->
@@ -432,7 +450,7 @@ def build_html() -> str:
       </div>
     </div>
   </div>
-  {page_footer("TOP 02 · DHARA & .LIPI DSL", 6)}
+  {page_footer("TOP 02 · DHARA & .LIPI DSL", 7)}
 </section>
 
 <!-- PAGE 07: TOP 03 — THE PRATYAKSH FRAMEWORK OVERVIEW -->
@@ -464,7 +482,7 @@ y_next = y + (k1 + 2*k2 + 2*k3 + k4) / (6.0 + D)</pre>
       {fig("pratyaksh_card.png", "Pratyaksh Framework Summary Research Card", contain=True, height="46mm", badge="PREPRINT")}
     </div>
   </div>
-  {page_footer("TOP 03 · PRATYAKSH FRAMEWORK", 7)}
+  {page_footer("TOP 03 · PRATYAKSH FRAMEWORK", 8)}
 </section>
 
 <!-- PAGE 08: TOP 03 — PRATYAKSH FRAMEWORK VISUAL GALLERY -->
@@ -477,7 +495,7 @@ y_next = y + (k1 + 2*k2 + 2*k3 + k4) / (6.0 + D)</pre>
       {fig("pratyaksh_comet.png", "Stiff Trajectory & Shock Capture Stress Test", light=True, height="142mm", badge="STRESS TEST")}
     </div>
   </div>
-  {page_footer("TOP 03 · PRATYAKSH GALLERY", 8)}
+  {page_footer("TOP 03 · PRATYAKSH GALLERY", 9)}
 </section>
 
 <!-- PAGE 09: ART FILM 01 — BIHAR CHRONICLES -->
@@ -495,7 +513,7 @@ y_next = y + (k1 + 2*k2 + 2*k3 + k4) / (6.0 + D)</pre>
       {fig("bihar_kumhrar.jpg", "Kumhrar — Ancient Mauryan Pillared Hall Reconstruction", height="61mm", badge="ARCHIVAL 3D")}
     </div>
   </div>
-  {page_footer("ART FILM 01 · BIHAR CHRONICLES", 9)}
+  {page_footer("ART FILM 01 · BIHAR CHRONICLES", 10)}
 </section>
 
 <!-- PAGE 10: ART FILM 02 — LET THERE + COMPANION SHORTS -->
@@ -517,7 +535,7 @@ y_next = y + (k1 + 2*k2 + 2*k3 + k4) / (6.0 + D)</pre>
       {fig("pataliputra_dolphin.jpg", "Pāṭaliputra — Gangetic River Dolphin & Rajghat Ghats", height="42mm", badge="6.3 MB GLB")}
     </div>
   </div>
-  {page_footer("ART FILM 02 · LET THERE & SHORTS", 10)}
+  {page_footer("ART FILM 02 · LET THERE & SHORTS", 11)}
 </section>
 
 <!-- PAGE 11: PRIVATE IP — DHARA CAPTURES ONLY -->
@@ -532,7 +550,7 @@ y_next = y + (k1 + 2*k2 + 2*k3 + k4) / (6.0 + D)</pre>
       {fig("dhara_hud.jpg", "Planetary Orbital HUD — Multi-Target Telemetry Arcs Visualization", height="67mm", badge="CONCEPT RENDER")}
     </div>
   </div>
-  {page_footer("PRIVATE IP · DHARA CAPTURES", 11)}
+  {page_footer("PRIVATE IP · DHARA CAPTURES", 12)}
 </section>
 
 <!-- PAGE 12: PRIVATE IP — SAMVAAD CAPTURES ONLY -->
@@ -549,7 +567,7 @@ y_next = y + (k1 + 2*k2 + 2*k3 + k4) / (6.0 + D)</pre>
       {fig("samvad_logo.png", "Geometric S / Speech-Bubble App Mark", light=True, height="114mm", badge="APP MARK")}
     </div>
   </div>
-  {page_footer("PRIVATE IP · SAMVAAD ASSETS", 12)}
+  {page_footer("PRIVATE IP · SAMVAAD ASSETS", 13)}
 </section>
 
 <!-- PAGE 13: FEATURED ARCHIVE — CHAKRA -->
@@ -582,7 +600,7 @@ pii_exposed_to_llm = false
       </div>
     </div>
   </div>
-  {page_footer("FEATURED ARCHIVE · CHAKRA", 13)}
+  {page_footer("FEATURED ARCHIVE · CHAKRA", 14)}
 </section>
 
 <!-- PAGE 14: FEATURED ARCHIVE — DHUN / SONICLINK -->
@@ -612,7 +630,7 @@ pii_exposed_to_llm = false
 function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&lt; 8; for (let j = 0; j &lt; 8; j++) c = (c &amp; 0x8000) ? ((c &lt;&lt; 1) ^ 0x1021) &amp; 0xFFFF : (c &lt;&lt; 1) &amp; 0xFFFF; }} return c; }}</pre>
     </div>
   </div>
-  {page_footer("FEATURED ARCHIVE · DHUN / SONICLINK", 14)}
+  {page_footer("FEATURED ARCHIVE · DHUN / SONICLINK", 15)}
 </section>
 
 <!-- PAGE 15: ARCHIVE — PROJECT BUDDHA & ROCKET GEOMETRY -->
@@ -632,7 +650,7 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
       {fig("rocket_shapes.png", "Rocket Geometry — Wetted Area Study (Sears-Haack 100.6 m²)", light=True, height="62mm", badge="SIMULATED")}
     </div>
   </div>
-  {page_footer("ARCHIVE · BUDDHA & ROCKET GEOMETRY", 15)}
+  {page_footer("ARCHIVE · BUDDHA & ROCKET GEOMETRY", 16)}
 </section>
 
 <!-- PAGE 16: ARCHIVE — APEXHORIZON -->
@@ -649,7 +667,7 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
       {fig("apex_closeup.jpg", "Material Close-Up — Clearcoat & Anisotropic Metals", height="63mm", badge="YCoCg TAA")}
     </div>
   </div>
-  {page_footer("ARCHIVE · APEXHORIZON", 16)}
+  {page_footer("ARCHIVE · APEXHORIZON", 17)}
 </section>
 
 <!-- PAGE 17: ARCHIVE — OMNISIM, WEBGPU WORLDS & ORIGAMI -->
@@ -671,7 +689,7 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
       <pre class="code" style="font-size:5.1pt; line-height:1.3;">{esc(lipi_reentry[:660])}</pre>
     </div>
   </div>
-  {page_footer("ARCHIVE · OMNISIM, WEBGPU & ORIGAMI", 17)}
+  {page_footer("ARCHIVE · OMNISIM, WEBGPU & ORIGAMI", 18)}
 </section>
 
 <!-- PAGE 18: ARCHIVE — AUDIO, SENSING & PHYSICS -->
@@ -687,7 +705,7 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
       {fig("wave_onn.png", "Wave-State AI — Kuramoto ONN Spin Lattice (100 Trials)", light=True, height="63mm", badge="SIMULATED")}
     </div>
   </div>
-  {page_footer("ARCHIVE · AUDIO, SENSING & ONN", 18)}
+  {page_footer("ARCHIVE · AUDIO, SENSING & ONN", 19)}
 </section>
 
 <!-- PAGE 19: ARCHIVE — SYSTEMS, AGENTS & APPLIED SUITES -->
@@ -704,7 +722,7 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
       <div class="card"><div class="kicker" style="font-size:5.3pt;">Explicit PoC Caveat</div><h3 style="font-size:9.5pt; margin:1.2mm 0;">dLLM-CFD Prototype</h3><p class="body" style="font-size:6.3pt;">MercurySolver.js is transparently documented as a simulated denoising PoC rather than a live diffusion language model.</p></div>
     </div>
   </div>
-  {page_footer("ARCHIVE · SYSTEMS & AGENTS", 19)}
+  {page_footer("ARCHIVE · SYSTEMS & AGENTS", 20)}
 </section>
 
 <!-- PAGE 20: COMPLETE DOCUMENT APPENDIX (PART 1 — 8 CORE READMEs) -->
@@ -715,7 +733,7 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
       {part1_html}
     </div>
   </div>
-  {page_footer("DOCUMENT APPENDIX · CORE READMEs", 20)}
+  {page_footer("DOCUMENT APPENDIX · CORE READMEs", 21)}
 </section>
 
 <!-- PAGE 21: COMPLETE DOCUMENT APPENDIX (PART 2 — ALL 21 ARCHIVE READMEs) -->
@@ -730,7 +748,7 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
       <span style="color:#e8b996;">ALL 32 DOCS INDEXED</span>
     </div>
   </div>
-  {page_footer("DOCUMENT APPENDIX · ARCHIVE READMEs", 21)}
+  {page_footer("DOCUMENT APPENDIX · ARCHIVE READMEs", 22)}
 </section>
 
 <!-- PAGE 22: CHRONOLOGY & COLOPHON -->
@@ -757,12 +775,12 @@ function crc16(bytes) {{ let c = 0xFFFF; for (const b of bytes) {{ c ^= b &lt;&l
           <div style="color:#e8b996;">Dhara &amp; Samvaad · Private Intellectual Property (Source Closed)</div>
         </div>
         <div class="mono" style="font-size:6pt; color:rgba(255,255,255,0.4); border-top:0.2mm solid rgba(255,255,255,0.08); padding-top:2.5mm;">
-          66 / 66 assets embedded · 32 / 32 docs indexed · Zero cross-project image reuse
+          66+8 (74 / 74) assets embedded · 32 / 32 docs indexed · Zero cross-project image reuse
         </div>
       </div>
     </div>
   </div>
-  {page_footer("COLOPHON · END OF MASTER EDITION", 22)}
+  {page_footer("COLOPHON · END OF MASTER EDITION", 23)}
 </section>
 
 </body>

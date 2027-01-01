@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { HeroDomeIntro } from './components/HeroDomeIntro';
 import { ArtifactStage3D } from './components/ArtifactStage3D';
+import { PradyutBenchGallery } from './components/PradyutBenchGallery';
 import { DepthCard3D } from './components/DepthCard3D';
 import { OrbitalEvidenceStage } from './components/OrbitalEvidenceStage';
 import { ArtFilmsSection } from './components/ArtFilmsSection';
@@ -271,6 +272,8 @@ export function App() {
                   </div>
                 </div>
               </div>
+
+              <PradyutBenchGallery />
             </div>
           </article>
 
